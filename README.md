@@ -1,0 +1,44 @@
+# Finance Planner
+
+A client-side financial planning app for modelling savings, loans, property and scheduled events. Plan data and calculator inputs are stored locally in the browser.
+
+## Development
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the app at `http://localhost:5173/finance-planner/`.
+
+## Static files and production build
+
+Put static files that should be served unchanged in `public/`; Vite copies them into the root of the production output. Run `npm run build` to generate the deployable site in `dist/` (the `build` script is a command, not a folder). Do not edit `dist/` directly; it is generated output.
+
+## Quality checks
+
+```sh
+npm test
+npm run build
+npm run preview
+```
+
+## Main workflows
+
+- Enter accounts, loans and property in the Planner.
+- Schedule transfers, payment plans, mortgage changes, property purchases/sales and other events.
+- Calculate monthly results, inspect detailed rows, and export CSV or HTML.
+- Save, compare, import and export plans from Plans.
+- Use the mortgage payment, amortization and accumulation calculators in Tools.
+
+The app uses React 19, React Router 7, Vite 8 and Vitest 5. It is configured for deployment under `/finance-planner/`.
+
+## Migration Notes
+
+Implemented the migrated app. The staging-to-target comparison is clean, and the legacy repository's 22 pre-existing status entries were unchanged.
+
+- Migrated to React 19.3.1, React Router 7.18.7, Vite 8.4.0, and Vitest 5.1.2.
+- Preserved the planner, results, saved plans, import/export, help, and calculator flows.
+- Updated the React entry point and routing, modernized navigation, popup, inputs and calculators, and fixed zero-interest calculations, month-end date handling, and clearing saved plans without erasing current or calculator data.
+- Verification: 22 tests passed; production build succeeded; production-preview smoke tests passed on all six routes. A sample planner forecast matched the legacy output. Zero-interest mortgage calculation displayed £1,000/month with £0 interest.
+- The domain-heavy planner calculation and editing components remain class-based to preserve their existing behavior; they run under React 19 and were smoke-tested.

@@ -1,0 +1,163 @@
+
+.article {
+  padding: 8px;
+  display: block;
+  overflow: auto;
+}
+
+.context_help_container {
+  min-height: 70px;
+  padding-right: 8px;
+}
+
+.form {
+  margin-top: -3px;
+  margin-right: -2px;
+  margin-bottom: -2px;
+  margin-left: -1px;
+}
+
+.form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  width: 90%;
+}
+
+.form li {
+  text-align: right;
+  list-style-type: none; /* Remove bullets */
+  width: 99%;
+}
+
+.form input,
+.form select {
+  width: 160px;
+  padding: 3px;
+}
+
+.form input[type=number] {
+  width: 75px;
+  margin-right: 85px;
+}
+
+.form input[type=checkbox] {
+  width: 24px;
+  margin: 0px;
+  margin-right: 136px;
+
+  -ms-transform: scale(1.5); /* IE */
+  -moz-transform: scale(1.5); /* FF */
+  -webkit-transform: scale(1.5); /* Safari and Chrome */
+  -o-transform: scale(1.5); /* Opera */
+  transform: scale(1.5);
+}
+
+.form input[data-type=currency] {
+  width: 100px;
+  margin-right: 60px;
+}
+
+.form input[data-type=info] {
+  width: 75px;
+  margin-right: 85px;
+  border: none;
+  background: none;
+}
+
+.form input.wide, textarea.wide {
+  width: 60%;
+}
+
+.form input.dataval.wide {
+  width: 296px;
+  margin-right: 0px;
+  padding: 3px;
+}
+
+.form textarea {
+  vertical-align: top;
+  min-height: 60px;
+}
+
+.actions {
+  /* margin-top: 0.5rem; */
+  text-align: right;
+  float: right;
+}
+
+.actions button {
+  font: inherit;
+  cursor: pointer;
+  background-color: #77002e;
+  color: white;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid #77002e;
+  border-radius: 4px;
+  font-weight: bold;
+  margin: 0.2rem;
+  min-width: 36px;
+  height: 33px;
+}
+
+.actions button.increaseFont {
+  font-size: 1.5rem;
+  padding-top: 0px;
+  vertical-align: top;
+  height: 33px;
+}
+
+.actions button:hover,
+.actions button:active {
+  background-color: #a50e48;
+  border-color: #a50e48;
+}
+
+.actions button:disabled {
+  background-color: grey; /* rgb(255,99,71); */
+}
+
+.form input.inline_edit {
+  border-style: hidden;
+  font-family: 'Open Sans', sans-serif;
+  outline: none;
+  background: none;
+  color: #2c292b;
+  width: 90%;
+}
+
+.form input.inline_edit:hover {
+  cursor: pointer;
+}
+
+.form input[id=scenario_name] {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1.6rem;
+  font-weight: bold;
+  width: 100%;
+  margin: 0rem;
+  margin-left: 2px;
+  margin-bottom: 0.1rem;
+}
+
+.form input[data-inline="true"] {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 0rem;
+  margin-bottom: 0.1rem;
+}
+
+ul.event_list {
+  padding-left: 0px;
+}
+ul.event_list li {
+  /* list-style-type: revert; */  
+  text-align: left;
+}
+
+div.msgIcon {
+  float: left;
+  margin: 1px;
+  margin-right: 6px;
+}

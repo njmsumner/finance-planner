@@ -1,0 +1,56 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import Scenarios from './Scenarios.jsx';
+
+const savedPlan = {
+  user: {
+    safe_name: 'SavedPlan',
+    scenario_name: 'Saved plan',
+    startdate: '2024-01-01',
+    description: '',
+    accounts: [],
+    loans: [],
+    properties: [],
+    events: [],
+  },
+  result_data: {
+    final_total: 1000,
+    gain_total: 100,
+    gain_month: 10,
+    months: 12,
+    failedMsg: '',
+    data_end: { newDate: '01/01/2025', gain_month: 10 },
+  },
+};
+
+beforeEach(() => {
+  localStorage.clear();
+  localStorage.setItem('cfg_SavedPlan', JSON.stringify(savedPlan));
+  localStorage.setItem('user', '{"scenario_name":"Current plan"}');
+  localStorage.setItem('account1', '{"balance":1000}');
+  localStorage.setItem('tool_Panel', '{"loan_amount":"25000"}');
+  localStorage.setItem('sortOrder', 'startdate');
+});
+
+describe('Saved plans', () => {
+  it('clears saved plans without erasing current plan or calculator data', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    render(
+      <>
+        <Scenarios />
+        <div id="statusbar" />
+      </>,
+    );
+
+    expect(await screen.findByText('Saved plan')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Clear' }));
+
+    expect(localStorage.getItem('cfg_SavedPlan')).toBeNull();
+    expect(localStorage.getItem('user')).toBe('{"scenario_name":"Current plan"}');
+    expect(localStorage.getItem('account1')).toBe('{"balance":1000}');
+    expect(localStorage.getItem('tool_Panel')).toBe('{"loan_amount":"25000"}');
+    expect(localStorage.getItem('sortOrder')).toBe('startdate');
+  });
+});
