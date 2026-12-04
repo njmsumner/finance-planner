@@ -10,5 +10,6 @@
 
 - Keep changes focused and follow the surrounding code's formatting and patterns.
 - Add focused regression tests alongside the related code. Use Vitest for unit tests and React Testing Library for component behavior; shared test setup is in `src/test/setup.js`.
+- The shared test setup runs axe-core against rendered test output after each test. Fix reported accessibility violations rather than disabling the checks; wrap standalone page renders in their expected landmark context, such as `<main>`.
 - For financial calculations, cover relevant boundary cases, such as zero interest and invalid durations.
 - Run `npm test` and `npm run build` when practical for code changes. The development server and production preview are available through `npm run dev` and `npm run preview`.

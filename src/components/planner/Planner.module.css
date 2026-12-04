@@ -24,9 +24,9 @@
   width: 90%;
 }
 
-.form li {
+.form li,
+.form_item {
   text-align: right;
-  list-style-type: none; /* Remove bullets */
   width: 99%;
 }
 

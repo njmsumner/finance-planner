@@ -421,7 +421,7 @@ class PlannerAdvanced extends React.Component {
 									X{' '}
 								</button>
 							</div>
-							<h3>Event Types</h3>
+							<h2>Event Types</h2>
 							<div className={classes.context_help_container}>
 								<ShowHtml filename="events1" />
 							</div>

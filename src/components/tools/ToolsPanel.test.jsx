@@ -8,7 +8,11 @@ beforeEach(() => localStorage.clear());
 describe('ToolsPanel mortgage calculator', () => {
   it('shows the correct payment for a zero-interest loan', async () => {
     const user = userEvent.setup();
-    render(<ToolsPanel />);
+    render(
+      <main>
+        <ToolsPanel />
+      </main>,
+    );
 
     const form = screen.getByRole('heading', { name: 'Mortgage Payment Calculator' }).closest('form');
     await user.type(within(form).getByLabelText(/Initial Loan Amount/), '12000');

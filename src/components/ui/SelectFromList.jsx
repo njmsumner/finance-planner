@@ -1,4 +1,5 @@
 import React from 'react';
+import classes from '../planner/Planner.module.css';
 
 class SelectFromList extends React.Component {
 	constructor(props) {
@@ -16,7 +17,7 @@ class SelectFromList extends React.Component {
 	render() {
 		const isRequired = this.props.optBlank ? '' : 'required';
 		return (
-			<li ref={this.innerRef} data-help={this.props['data-help']}>
+			<div className={classes.form_item} ref={this.innerRef} data-help={this.props['data-help']}>
 				<label>
 					{' '}
 					{this.props.title}: &nbsp;
@@ -44,7 +45,7 @@ class SelectFromList extends React.Component {
 						))}
 					</select>
 				</label>
-			</li>
+			</div>
 		);
 	}
 }

@@ -50,31 +50,31 @@ function AmortizationTool({ sharedData, handleChange }) {
       <form className={classes.form} onSubmit={(event) => event.preventDefault()}>
         <h3>Amortization Calculator</h3>
         <NumberInput data-id="loan_amount" title="Initial Loan Amount" required val={sharedData.loan_amount} inputChangeHandler={updateShared} />
-        <li>
+        <div className={classes.form_item}>
           <label>
             Interest Rate: &nbsp;
             <input type="number" data-id="interest_rate" required min="0" max="100" step="0.01" value={sharedData.interest_rate} onChange={(event) => updateShared('interest_rate', event.target.value)} />
           </label>
-        </li>
+        </div>
         <NumberInput data-id="monthly_payment" title="Monthly Payment" required val={sharedData.monthly_payment} inputChangeHandler={updateShared} />
-        <li>
+        <div className={classes.form_item}>
           <label>
             Start Date: &nbsp;
             <input type="date" required data-id="start_date" min="1970-01-01" max="2099-12-31" value={term.start_date} onChange={(event) => updateTerm('start_date', event.target.value)} />
           </label>
-        </li>
-        <li>
+        </div>
+        <div className={classes.form_item}>
           <label>
             Years Remaining: &nbsp;
             <input type="number" data-id="num_years" min="0" max="99" step="1" value={term.num_years} onChange={(event) => updateTerm('num_years', event.target.value)} />
           </label>
-        </li>
-        <li>
+        </div>
+        <div className={classes.form_item}>
           <label>
             Or Months Remaining: &nbsp;
             <input type="number" data-id="num_payments" required min="1" max="999" step="1" value={term.num_payments} onChange={(event) => updateTerm('num_payments', event.target.value)} />
           </label>
-        </li>
+        </div>
         <DataValue data-type="info" title="Amount Paid" id="amount_paid" value={result ? formatResult(result.amountPaid) : ''} />
         <DataValue data-type="info" title="Amount Remaining" id="amount_remaining" value={result ? formatResult(result.amountRemaining) : ''} />
         <div className={classes.actions}>

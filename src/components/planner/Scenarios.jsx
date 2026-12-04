@@ -278,14 +278,16 @@ class Scenarios extends React.Component {
 				<form className={classes.form}>
 					<div className="panelWide">
 						<div className="panelitem search">
-							Sort:{' '}
-							<select onChange={this.sortHandler} value={this.state.sortOrder}>
-								<option value="scenario_name"> Plan Name </option>
-								<option value="startdate"> Start Date </option>
-								<option value="final_total"> Final Total </option>
-								<option value="gain_total"> Total Gain </option>
-								<option value="gain_month"> Gain/Month </option>
-							</select>
+							<label>
+								Sort:{' '}
+								<select onChange={this.sortHandler} value={this.state.sortOrder}>
+									<option value="scenario_name"> Plan Name </option>
+									<option value="startdate"> Start Date </option>
+									<option value="final_total"> Final Total </option>
+									<option value="gain_total"> Total Gain </option>
+									<option value="gain_month"> Gain/Month </option>
+								</select>
+							</label>
 						</div>
 					</div>
 				</form>

@@ -63,12 +63,12 @@ class Account extends React.Component {
         <NumberInput data-id="balance" title="Balance" required="required" inputChangeHandler={this.inputChangeHandler} val={this.state.balance} />
         <NumberInput data-id="save_rate" title="Save Rate" required="required" inputChangeHandler={this.inputChangeHandler} val={this.state.save_rate} />
 
-        <li>
+        <div className={classes.form_item}>
           <label> Interest Rate: &nbsp;
             <input type="number" data-id="interest_rate" required="required" min="0"  max="100" step="0.1" data-type="percent" onChange={this.onChangeStored}
             value={this.state.interest_rate} />
           </label>
-        </li>
+        </div>
       </div>
     );
   }

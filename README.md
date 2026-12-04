@@ -23,6 +23,8 @@ npm run build
 npm run preview
 ```
 
+Vitest uses axe-core to check rendered test output for accessibility violations.
+
 ## Main workflows
 
 - Enter accounts, loans and property in the Planner.

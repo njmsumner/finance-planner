@@ -48,24 +48,24 @@ function AccumulationTool({ sharedData, handleChange }) {
       <form className={classes.form} onSubmit={(event) => event.preventDefault()}>
         <h3>Accumulation Calculator</h3>
         <NumberInput data-id="amount" title="Initial Amount" required val={sharedData.amount} inputChangeHandler={updateShared} />
-        <li>
+        <div className={classes.form_item}>
           <label>
             Rate: &nbsp;
             <input type="number" data-id="rate" required min="-100" max="100" step="0.01" value={sharedData.rate} onChange={(event) => updateShared('rate', event.target.value)} />
           </label>
-        </li>
-        <li>
+        </div>
+        <div className={classes.form_item}>
           <label>
             Years: &nbsp;
             <input type="number" data-id="num_years" min="0" max="99" step="1" value={term.num_years} onChange={(event) => updateTerm('num_years', event.target.value)} />
           </label>
-        </li>
-        <li>
+        </div>
+        <div className={classes.form_item}>
           <label>
             Or Months: &nbsp;
             <input type="number" data-id="num_payments" required min="0" max="999" step="1" value={term.num_payments} onChange={(event) => updateTerm('num_payments', event.target.value)} />
           </label>
-        </li>
+        </div>
         <DataValue data-type="info" title="Increase" id="increase" value={result ? formatResult(result.increase) : ''} />
         <DataValue data-type="info" title="Amount" id="accumulated_amount" value={result ? formatResult(result.amount) : ''} />
         <div className={classes.actions}>

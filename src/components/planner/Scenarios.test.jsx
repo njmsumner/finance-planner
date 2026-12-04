@@ -38,10 +38,10 @@ describe('Saved plans', () => {
     const user = userEvent.setup();
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     render(
-      <>
+      <main>
         <Scenarios />
         <div id="statusbar" />
-      </>,
+      </main>,
     );
 
     expect(await screen.findByText('Saved plan')).toBeInTheDocument();

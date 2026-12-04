@@ -48,24 +48,24 @@ function MortgagePaymentTool({ sharedData, handleChange }) {
       <form className={classes.form} onSubmit={(event) => event.preventDefault()}>
         <h3>Mortgage Payment Calculator</h3>
         <NumberInput data-id="loan_amount" title="Initial Loan Amount" required val={sharedData.loan_amount} inputChangeHandler={updateShared} />
-        <li>
+        <div className={classes.form_item}>
           <label>
             Interest Rate: &nbsp;
             <input type="number" data-id="interest_rate" required min="0" max="100" step="0.01" value={sharedData.interest_rate} onChange={(event) => updateShared('interest_rate', event.target.value)} />
           </label>
-        </li>
-        <li>
+        </div>
+        <div className={classes.form_item}>
           <label>
             Mortgage Term Years: &nbsp;
             <input type="number" data-id="num_years" min="0" max="99" step="1" value={term.num_years} onChange={(event) => updateTerm('num_years', event.target.value)} />
           </label>
-        </li>
-        <li>
+        </div>
+        <div className={classes.form_item}>
           <label>
             Or Mortgage Term Months: &nbsp;
             <input type="number" data-id="num_payments" required min="1" max="999" step="1" value={term.num_payments} onChange={(event) => updateTerm('num_payments', event.target.value)} />
           </label>
-        </li>
+        </div>
         <DataValue data-type="info" title="Monthly Payment" id="monthly_payment" value={result ? formatResult(result.monthlyPayment) : ''} />
         <DataValue data-type="info" title="Total Interest" id="total_interest" value={result ? formatResult(result.totalInterest) : ''} />
         <div className={classes.actions}>

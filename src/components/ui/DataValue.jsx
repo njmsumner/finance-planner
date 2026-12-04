@@ -15,7 +15,7 @@ function DataValue({
   const valueProps = value === undefined ? { defaultValue: val ?? '' } : { value: value ?? '' };
 
   return (
-    <li>
+    <div className={classes.form_item}>
       <label>
         {title}: &nbsp;
         <input
@@ -31,7 +31,7 @@ function DataValue({
           {...valueProps}
         />
       </label>
-    </li>
+    </div>
   );
 }
 

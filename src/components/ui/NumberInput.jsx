@@ -1,4 +1,5 @@
 import { forwardRef, useRef } from 'react';
+import classes from '../planner/Planner.module.css';
 
 function formatCurrencyInput(value, blur = false) {
   if (value === '') return '';
@@ -54,7 +55,7 @@ const NumberInput = forwardRef(function NumberInput({
   }
 
   return (
-    <li data-help={dataHelp}>
+    <div className={classes.form_item} data-help={dataHelp}>
       <label>
         <span>{title}</span>: &nbsp;
         <input
@@ -71,7 +72,7 @@ const NumberInput = forwardRef(function NumberInput({
           onBlur={(event) => handleValueChange(event, true)}
         />
       </label>
-    </li>
+    </div>
   );
 });
 

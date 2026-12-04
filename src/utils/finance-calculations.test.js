@@ -24,6 +24,14 @@ describe('mortgage payment calculations', () => {
   it('rejects a non-positive term', () => {
     expect(() => calculateMortgagePayment(12_000, 5, 0)).toThrow(RangeError);
   });
+
+  it.each([-1, 0, 1.5])('rejects invalid term duration %s months', (months) => {
+    expect(() => calculateMortgagePayment(12_000, 5, months)).toThrow(RangeError);
+  });
+
+  it('rejects a negative interest rate', () => {
+    expect(() => calculateMortgagePayment(12_000, -1, 12)).toThrow(RangeError);
+  });
 });
 
 describe('amortization calculations', () => {
@@ -39,6 +47,14 @@ describe('amortization calculations', () => {
       amountPaid: 86800,
       amountRemaining: 13200,
     });
+  });
+
+  it.each([-1, 0, 1.5])('rejects invalid remaining duration %s months', (months) => {
+    expect(() => calculateAmortization(100_000, 5, 1100, months)).toThrow(RangeError);
+  });
+
+  it('rejects a negative interest rate', () => {
+    expect(() => calculateAmortization(100_000, -1, 1100, 12)).toThrow(RangeError);
   });
 });
 
