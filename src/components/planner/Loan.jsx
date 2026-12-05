@@ -104,7 +104,7 @@ class Loan extends React.Component {
 		return (
 			<div className="panelitem highlight" data-id={this.loanId} data-help="loan">
 				<div className={classes.actions}>
-					<button id="delete_button" type="button" data-id={this.props.num} onClick={this.props.removeLoan}>
+					<button id="delete_button" type="button" data-id={this.props.num} aria-label={`Delete loan ${this.props.num}`} onClick={this.props.removeLoan}>
 						{' '}
 						X{' '}
 					</button>
@@ -115,6 +115,7 @@ class Loan extends React.Component {
 					data-inline="true"
 					data-id="loan_name"
 					placeholder="Enter Name"
+					aria-label={`Loan ${this.props.num} name`}
 					className={classes.inline_edit}
 					onChange={this.onChangeStored}
 					value={this.state.loan_name}
@@ -136,7 +137,7 @@ class Loan extends React.Component {
 					val={this.state.monthly_payment}
 				/>
 
-				<li>
+				<div className={classes.form_item}>
 					<label>
 						{' '}
 						Number of Months: &nbsp;
@@ -151,7 +152,7 @@ class Loan extends React.Component {
 							value={this.state.num_months}
 						/>
 					</label>
-				</li>
+				</div>
 
 				<NumberInput
 					data-key={this.loanId}

@@ -65,7 +65,7 @@ class Property extends React.Component {
 		return (
 			<div className="panelitem highlight" data-id={this.propertyId} data-help="property">
 				<div className={classes.actions}>
-					<button id="delete_button" type="button" data-id={this.props.num} onClick={this.props.removeProperty}>
+					<button id="delete_button" type="button" data-id={this.props.num} aria-label={`Delete property ${this.props.num}`} onClick={this.props.removeProperty}>
 						{' '}
 						X{' '}
 					</button>
@@ -76,6 +76,7 @@ class Property extends React.Component {
 					data-inline="true"
 					data-id="property_name"
 					placeholder="Enter Name"
+					aria-label={`Property ${this.props.num} name`}
 					className={classes.inline_edit}
 					onChange={this.onChangeStored}
 					value={this.state.property_name}

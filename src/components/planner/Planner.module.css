@@ -120,7 +120,6 @@
 .form input.inline_edit {
   border-style: hidden;
   font-family: 'Open Sans', sans-serif;
-  outline: none;
   background: none;
   color: #2c292b;
   width: 90%;

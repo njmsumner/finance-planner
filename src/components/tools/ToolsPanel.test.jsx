@@ -23,3 +23,42 @@ describe('ToolsPanel mortgage calculator', () => {
     expect(form.querySelector('#total_interest')).toHaveValue('0');
   });
 });
+
+describe('ToolsPanel amortization calculator', () => {
+  it('shows the balance represented by the remaining zero-interest payments', async () => {
+    const user = userEvent.setup();
+    render(
+      <main>
+        <ToolsPanel />
+      </main>,
+    );
+
+    const form = screen.getByRole('heading', { name: 'Amortization Calculator' }).closest('form');
+    await user.type(within(form).getByLabelText(/Initial Loan Amount/), '100000');
+    await user.type(within(form).getByLabelText(/Interest Rate/), '0');
+    await user.type(within(form).getByLabelText(/Monthly Payment/), '1100');
+    await user.type(within(form).getByLabelText(/Or Months Remaining/), '12');
+
+    expect(form.querySelector('#amount_paid')).toHaveValue('86,800');
+    expect(form.querySelector('#amount_remaining')).toHaveValue('13,200');
+  });
+});
+
+describe('ToolsPanel accumulation calculator', () => {
+  it('shows the compounded balance after two years', async () => {
+    const user = userEvent.setup();
+    render(
+      <main>
+        <ToolsPanel />
+      </main>,
+    );
+
+    const form = screen.getByRole('heading', { name: 'Accumulation Calculator' }).closest('form');
+    await user.type(within(form).getByLabelText(/Initial Amount/), '1000');
+    await user.type(within(form).getByLabelText(/^Rate/), '12');
+    await user.type(within(form).getByLabelText(/Or Months/), '24');
+
+    expect(form.querySelector('#increase')).toHaveValue('254');
+    expect(form.querySelector('#accumulated_amount')).toHaveValue('1,254');
+  });
+});

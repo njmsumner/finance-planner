@@ -53,4 +53,23 @@ describe('Saved plans', () => {
     expect(localStorage.getItem('tool_Panel')).toBe('{"loan_amount":"25000"}');
     expect(localStorage.getItem('sortOrder')).toBe('startdate');
   });
+
+  it('exports saved plans as a JSON download', async () => {
+    const user = userEvent.setup();
+    let download;
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function () {
+      download = { filename: this.download, url: this.getAttribute('href') };
+    });
+    render(
+      <main>
+        <Scenarios />
+        <div id="statusbar" />
+      </main>,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Export' }));
+
+    expect(download.filename).toBe('plans.json');
+    expect(JSON.parse(decodeURIComponent(download.url.slice(download.url.indexOf(',') + 1)))).toEqual([savedPlan]);
+  });
 });

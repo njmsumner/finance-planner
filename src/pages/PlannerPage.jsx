@@ -64,7 +64,13 @@ class PlannerPage extends React.Component {
 						<h1>{scenario_name}</h1>
 						<Card>
 							<div className="panelWide">
-								<div id="results" className={classes.article} dangerouslySetInnerHTML={{ __html: this.state.tbl }} />
+								<div
+									id="results"
+									className={classes.article}
+									role="region"
+									aria-label="Calculated plan results"
+									dangerouslySetInnerHTML={{ __html: this.state.tbl }}
+								/>
 
 								<div className="spacer_50"></div>
 								<div className={classes.actions}>
@@ -93,7 +99,9 @@ class PlannerPage extends React.Component {
 					</section>
 				)}
 				<Card>
-					<div id="statusbar">Ready</div>
+					<div id="statusbar" role="status" aria-live="polite">
+						Ready
+					</div>
 				</Card>
 				<div className="spacer_50"></div>
 			</div>

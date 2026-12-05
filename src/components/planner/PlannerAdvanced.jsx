@@ -416,7 +416,7 @@ class PlannerAdvanced extends React.Component {
 					<div className="panel">
 						<div className="panelitem hide" id="help_panel" data-help="help">
 							<div className={classes.actions}>
-								<button data-id="close_button" type="button" onClick={PlannerUtils().closeHelp}>
+								<button data-id="close_button" type="button" aria-label="Close event types help" onClick={PlannerUtils().closeHelp}>
 									{' '}
 									X{' '}
 								</button>

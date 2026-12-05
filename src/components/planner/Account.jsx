@@ -54,10 +54,10 @@ class Account extends React.Component {
     return (
       <div className="panelitem highlight" data-id={this.accountId} data-help="account">
         <div className={classes.actions}>
-          <button id="delete_button" type="button" data-id={this.props.num} onClick={this.props.removeAccount}> X </button>
+          <button id="delete_button" type="button" data-id={this.props.num} aria-label={`Delete account ${this.props.num}`} onClick={this.props.removeAccount}> X </button>
         </div>
 
-        <input type="text" data-inline="true" data-id="account_name" placeholder="Enter Name" className={classes.inline_edit} onChange={this.onChangeStored} value={this.state.account_name} />
+        <input type="text" data-inline="true" data-id="account_name" placeholder="Enter Name" aria-label={`Account ${this.props.num} name`} className={classes.inline_edit} onChange={this.onChangeStored} value={this.state.account_name} />
         <div className="clearfix"></div>
 
         <NumberInput data-id="balance" title="Balance" required="required" inputChangeHandler={this.inputChangeHandler} val={this.state.balance} />

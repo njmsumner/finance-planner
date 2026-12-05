@@ -162,7 +162,7 @@ export function Utils() {
 					cols = element.querySelectorAll('td, th');
 				for (const elem of cols) {
 					// Clean innertext to remove multiple spaces and jumpline (break csv)
-					let data = elem.innerText.replace(/(\r\n|\n|\r)/gm, '').replace(/(\s\s)/gm, ' ');
+					let data = (elem.innerText ?? elem.textContent).replace(/(\r\n|\n|\r)/gm, '').replace(/(\s\s)/gm, ' ');
 					// Escape double-quote with double-double-quote (see https://stackoverflow.com/questions/17808511/properly-escape-a-double-quote-in-csv)
 					data = data.replace(/"/g, '""');
 					// Push escaped string

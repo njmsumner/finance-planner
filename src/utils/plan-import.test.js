@@ -19,6 +19,10 @@ describe('parsePlanImport', () => {
     expect(() => parsePlanImport('{broken')).toThrow(SyntaxError);
     expect(() => parsePlanImport(JSON.stringify([{ user: {} }]))).toThrow(/safe[_ ]name/i);
   });
+
+  it('rejects an empty plan collection', () => {
+    expect(() => parsePlanImport('[]')).toThrow(/does not contain any saved plans/i);
+  });
 });
 
 describe('importPlans', () => {

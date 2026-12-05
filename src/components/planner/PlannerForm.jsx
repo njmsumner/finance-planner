@@ -1286,7 +1286,7 @@ class PlannerForm extends React.Component {
 	};
 
 	createTable = () => {
-		let tbl = '<table id="result_table" border="1" cellspacing="0" cellpadding="2">';
+		let tbl = '<table id="result_table" aria-label="Monthly financial results" border="1" cellspacing="0" cellpadding="2">';
 
 		tbl += this.createHdr('newDate', this.fieldNames['newDate']);
 		tbl += this.createRow(null, 0, 'counter', this.fieldNames['counter'], 'divider');
@@ -1354,6 +1354,7 @@ class PlannerForm extends React.Component {
 					data-help="plan"
 					data-id="scenario_name"
 					placeholder="Enter Plan Name"
+					aria-label="Plan name"
 					className={classes.inline_edit}
 					onChange={this.onChangeStored}
 					value={this.state.scenario_name}
@@ -1364,7 +1365,7 @@ class PlannerForm extends React.Component {
 							<div className="panel">
 								<div className="panelitem" data-help="accounts">
 									<div className={classes.actions}>
-										<button data-id="add_button" type="button" className={classes.increaseFont} onClick={this.addAccount}>
+										<button data-id="add_button" type="button" aria-label="Add account" className={classes.increaseFont} onClick={this.addAccount}>
 											+
 										</button>
 									</div>
@@ -1386,6 +1387,7 @@ class PlannerForm extends React.Component {
 											data-id="add_button"
 											data-requires="account1"
 											type="button"
+											aria-label="Add loan"
 											className={classes.increaseFont}
 											onClick={this.addLoan}
 										>
@@ -1409,6 +1411,7 @@ class PlannerForm extends React.Component {
 											data-id="add_button"
 											data-requires="account1"
 											type="button"
+											aria-label="Add property"
 											className={classes.increaseFont}
 											onClick={this.addProperty}
 										>

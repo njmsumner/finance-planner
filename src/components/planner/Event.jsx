@@ -235,7 +235,7 @@ class Event extends React.Component {
 			<div>
 				<div className="panelitem wide highlight" ref={this.elMain} data-help="event">
 					<div className={classes.actions}>
-						<button id="delete_button" type="button" data-id={this.props.num} onClick={this.props.removeEvent}>
+						<button id="delete_button" type="button" data-id={this.props.num} aria-label={`Delete event ${this.props.num}`} onClick={this.props.removeEvent}>
 							{' '}
 							X{' '}
 						</button>
@@ -247,6 +247,7 @@ class Event extends React.Component {
 						data-inline="true"
 						data-id="event_name"
 						placeholder="Enter Name"
+						aria-label={`Event ${this.props.num} name`}
 						className={classes.inline_edit}
 						onChange={this.onChangeStored}
 						value={this.state.event_name}
