@@ -1,0 +1,224 @@
+/*
+ * Design Tokens — finance-planner
+ *
+ * Naming convention:
+ *   --color-{category}-{purpose}       → color tokens (primitive & semantic)
+ *   --space-{scale}                    → spacing scale (primitive pixel/rem values)
+ *   --space-{semantic}                 → semantic spacing aliases
+ *   --size-{dimension}-{purpose}       → width/height/min-max dimensions
+ *   --font-{property}-{variant}        → typography tokens
+ *   --radius-{scale}                   → border-radius tokens
+ *   --shadow-{scale}                   → box-shadow tokens
+ *
+ * All values preserved from existing CSS to ensure zero visual change.
+ * Import this file FIRST (before index.css) so tokens are available globally.
+ */
+
+/* ==========================================================================
+   COLOR PRIMITIVES — Raw brand & UI colors
+   ========================================================================== */
+:root {
+  /* Brand */
+  --color-brand-primary: #77002e;
+  --color-brand-primary-hover: #a50e48;
+  --color-brand-badge: #cc2062;
+  --color-brand-link: #fcb8d2;
+
+  /* Text */
+  --color-text-primary: #2c292b;
+
+  /* Surface / Background */
+  --color-surface: #ffffff;
+  --color-bg-subtle: #fcf3f6;
+
+  /* Borders / Dividers */
+  --color-border-light: #cccccc;        /* consolidates #ccc / #ddd */
+  --color-border-medium: #4f4f4f;       /* popup border */
+  --color-divider: #000000;
+
+  /* State / Feedback */
+  --color-focus: #005fcc;
+  --color-error: #ff0000;
+  --color-error-bg: #ffc0c0;
+  --color-disabled: #808080;
+  --color-interactive-hover: #eeeeee;
+  --color-row-hover: #f5f5f5;
+
+  /* Shadows */
+  --color-shadow-subtle: rgba(0, 0, 0, 0.2);
+  --color-shadow-strong: #888888;
+
+  /* Utility */
+  --color-white: #ffffff;
+}
+
+/* ==========================================================================
+   COLOR SEMANTIC ALIASES — Purpose-driven names mapped to primitives
+   ========================================================================== */
+:root {
+  /* Primary action (buttons, header bar) */
+  --color-primary: var(--color-brand-primary);
+  --color-primary-hover: var(--color-brand-primary-hover);
+
+  /* Text hierarchy */
+  --color-text: var(--color-text-primary);
+  --color-text-on-primary: var(--color-white);
+  --color-text-link: var(--color-brand-link);
+
+  /* Surfaces */
+  --color-surface-primary: var(--color-surface);
+  --color-surface-subtle: var(--color-bg-subtle);
+
+  /* Borders */
+  --color-border: var(--color-border-light);
+  --color-border-strong: var(--color-border-medium);
+  --color-border-focus: var(--color-focus);
+  --color-border-error: var(--color-error);
+
+  /* Status */
+  --color-badge: var(--color-brand-badge);
+  --color-error-surface: var(--color-error-bg);
+  --color-disabled-surface: var(--color-disabled);
+
+  /* Overlay / Elevation */
+  --color-overlay-backdrop: var(--color-shadow-strong);
+  --color-elevation-low: var(--color-shadow-subtle);
+  --color-elevation-high: var(--color-shadow-strong);
+
+  /* Interactive states */
+  --color-hover-subtle: var(--color-interactive-hover);
+  --color-hover-row: var(--color-row-hover);
+}
+
+/* ==========================================================================
+   SPACING PRIMITIVES — Base scale (px / rem / %)
+   ========================================================================== */
+:root {
+  /* Zero */
+  --space-0: 0;
+
+  /* Pixel scale */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-6: 12px;
+  --space-50: 50px;
+  --space-500: 500px;
+
+  /* Rem scale */
+  --space-0-2: 0.2rem;
+  --space-0-5: 0.5rem;
+  --space-1rem: 1rem;
+  --space-2rem: 2rem;
+
+  /* Percentage scale (widths) */
+  --space-2pct: 2%;
+  --space-32pct: 32%;
+  --space-32-5pct: 32.5%;
+  --space-60pct: 60%;
+  --space-90pct: 90%;
+  --space-99pct: 99%;
+  --space-100pct: 100%;
+}
+
+/* ==========================================================================
+   SPACING SEMANTIC ALIASES — Purpose-driven spacing
+   ========================================================================== */
+:root {
+  /* Layout */
+  --space-layout-margin: var(--space-0-5);
+  --space-layout-margin-auto: 0.5rem auto;
+  --space-container-max: var(--space-500);
+  --space-panel-gap: var(--space-1);
+
+  /* Component internal */
+  --space-panel-padding: var(--space-2);
+  --space-panel-margin: var(--space-2);
+  --space-card-padding: var(--space-4);
+  --space-popup-padding: var(--space-3);
+  --space-popup-bar-padding: var(--space-1);
+  --space-form-label-gap: var(--space-0-5);
+  --space-form-input-padding: var(--space-1);
+  --space-btn-padding: 0.2rem 0.6rem;
+  --space-btn-gap: var(--space-0-5);
+  --space-table-cell-padding: var(--space-2);
+
+  /* Spacers */
+  --space-spacer-sm: var(--space-50);
+  --space-spacer-lg: var(--space-500);
+}
+
+/* ==========================================================================
+   SIZE TOKENS — Explicit width / height / min-max values
+   ========================================================================== */
+:root {
+  /* Heights */
+  --height-header: 4rem;
+  --height-popup-bar: 28px;
+  --height-btn: 33px;
+  --height-spacer-sm: 50px;
+  --height-spacer-lg: 500px;
+  --height-help-container: 70px;
+  --height-textarea-min: 60px;
+  --height-error-container: 45px;
+  --height-panel-min: 230px;
+  --height-iframe-help: 360px;
+  --height-popup-max: 400px;
+
+  /* Widths */
+  --width-input-default: 160px;
+  --width-input-number: 75px;
+  --width-input-currency: 100px;
+  --width-input-dataval-wide: 296px;
+  --width-popup-max: 500px;
+  --width-panel-filter: 320px;
+  --width-checkbox-scale: 24px;
+  --width-main: 97%;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-pill: 12px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 8px var(--color-elevation-low);
+  --shadow-popup: 6px 6px 5px var(--color-elevation-high);
+  --shadow-focus: 0 0 0 3px var(--color-border-focus);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY PRIMITIVES
+   ========================================================================== */
+:root {
+  /* Font family */
+  --font-family-base: 'Open Sans', sans-serif;
+
+  /* Font sizes */
+  --font-size-h1: 1.6rem;
+  --font-size-h2: 1.2rem;
+  --font-size-h3: 1.1rem;
+  --font-size-logo: 2rem;
+  --font-size-btn-lg: 1.5rem;
+
+  /* Font weights */
+  --font-weight-bold: bold;
+  --font-weight-semi-bold: 600;
+  --font-weight-normal: 400;
+  --font-weight-inherit: inherit;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY SEMANTIC ALIASES
+   ========================================================================== */
+:root {
+  --font-family: var(--font-family-base);
+  --font-size-heading-xl: var(--font-size-logo);
+  --font-size-heading-lg: var(--font-size-h1);
+  --font-size-heading-md: var(--font-size-h2);
+  --font-size-heading-sm: var(--font-size-h3);
+  --font-size-btn-lg: var(--font-size-btn-lg);
+  --font-weight-heading: var(--font-weight-bold);
+  --font-weight-label: var(--font-weight-semi-bold);
+  --font-weight-body: var(--font-weight-normal);
+}
