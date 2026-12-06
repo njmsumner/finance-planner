@@ -73,20 +73,25 @@ export function PlannerUtils() {
 			}
 		},
 
-		cleanStorage: function () {
-			const items = { ...localStorage };
-			for (let key in items) {
-				if (!key.startsWith('cfg_')) {
-					if (!key.startsWith('tool_')) {
-						if (!key.startsWith('sortOrder')) {
-							localStorage.removeItem(key);
+				cleanStorage: function () {
+						const items = { ...localStorage };
+						for (let key in items) {
+							if (!key.startsWith('cfg_')) {
+								if (!key.startsWith('tool_')) {
+									if (!key.startsWith('sortOrder')) {
+										localStorage.removeItem(key);
+									}
+								}
+							}
 						}
-					}
-				}
-			}
-		},
+					},
 
-		getStorageUsage: function () {
+					closeContextHelp: function () {
+						const panel = document.getElementById('context_help_panel');
+						if (panel) panel.style.display = 'none';
+					},
+
+					getStorageUsage: function () {
 			let size = 0;
 			const items = { ...localStorage };
 			for (let key in items) {

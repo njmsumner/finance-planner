@@ -24,6 +24,7 @@ npm run preview
 ```
 
 Vitest uses axe-core to check rendered test output for accessibility violations.
+Vitest discovery is scoped to `src/**/*.test.{js,jsx,ts,tsx}`; Playwright specs under `e2e/` are not run by `npm test`.
 
 ## Main workflows
 
@@ -44,3 +45,7 @@ Implemented the migrated app. The staging-to-target comparison is clean, and the
 - Updated the React entry point and routing, modernized navigation, popup, inputs and calculators, and fixed zero-interest calculations, month-end date handling, and clearing saved plans without erasing current or calculator data.
 - Verification: 22 tests passed; production build succeeded; production-preview smoke tests passed on all six routes. A sample planner forecast matched the legacy output. Zero-interest mortgage calculation displayed £1,000/month with £0 interest.
 - The domain-heavy planner calculation and editing components remain class-based to preserve their existing behavior; they run under React 19 and were smoke-tested.
+
+## e2e Testing - Playwright
+
+In this repository, npm test runs Vitest only; it won’t run the Playwright spec. package.json doesn’t currently declare a Playwright script or @playwright/test dependency. To run smoke-test.spec.ts: install it with npm install --save-dev @playwright/test, install the browser with npx playwright install chromium, start the app in one terminal using npm run dev, then in another run npx playwright test e2e/smoke-test.spec.ts. The spec expects the app at http://localhost:5173/finance-planner/.

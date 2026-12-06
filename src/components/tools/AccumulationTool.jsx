@@ -46,7 +46,7 @@ function AccumulationTool({ sharedData, handleChange }) {
   return (
     <div className="panelitem">
       <form className={classes.form} onSubmit={(event) => event.preventDefault()}>
-        <h3>Accumulation Calculator</h3>
+        <h2>Accumulation Calculator</h2>
         <NumberInput data-id="amount" title="Initial Amount" required val={sharedData.amount} inputChangeHandler={updateShared} />
         <div className={classes.form_item}>
           <label>

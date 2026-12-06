@@ -46,7 +46,7 @@ function MortgagePaymentTool({ sharedData, handleChange }) {
   return (
     <div className="panelitem">
       <form className={classes.form} onSubmit={(event) => event.preventDefault()}>
-        <h3>Mortgage Payment Calculator</h3>
+        <h2>Mortgage Payment Calculator</h2>
         <NumberInput data-id="loan_amount" title="Initial Loan Amount" required val={sharedData.loan_amount} inputChangeHandler={updateShared} />
         <div className={classes.form_item}>
           <label>

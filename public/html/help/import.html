@@ -1,0 +1,7 @@
+<h3>Import plans</h3>
+
+<p>Import restores plan data from JSON. The easiest way to get a compatible file is to choose <strong>Export</strong> on the <a href="plans.html">Plans</a> page, then paste the contents of that downloaded JSON file into the Saved plan JSON box and select <strong>Import</strong>.</p>
+
+<p>The importer accepts one saved plan object or an array of saved plan objects. Each plan must include the saved-plan key used by the app; a missing key produces an error. It reports how many plans were imported, while invalid JSON produces a separate error message.</p>
+
+<p>Import writes plans into this browser's local storage. If an imported plan has the same identifier as an existing saved plan, it replaces that entry rather than merging it. Export a backup first if you are unsure. Return to <a href="plans.html">Plans</a> to find imported entries.</p>

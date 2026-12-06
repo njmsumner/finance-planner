@@ -48,7 +48,7 @@ function AmortizationTool({ sharedData, handleChange }) {
   return (
     <div className="panelitem">
       <form className={classes.form} onSubmit={(event) => event.preventDefault()}>
-        <h3>Amortization Calculator</h3>
+        <h2>Amortization Calculator</h2>
         <NumberInput data-id="loan_amount" title="Initial Loan Amount" required val={sharedData.loan_amount} inputChangeHandler={updateShared} />
         <div className={classes.form_item}>
           <label>

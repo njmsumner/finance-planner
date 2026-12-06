@@ -23,7 +23,7 @@ class SelectFromList extends React.Component {
 					{this.props.title}: &nbsp;
 					<select
 						data-title={this.props.title}
-						data-key={this.props.key}
+						data-key={this.props['data-key']}
 						data-id={this.props['data-id']}
 						onChange={(event) => {
 							this.myChangeHandler(event.target.value, this);

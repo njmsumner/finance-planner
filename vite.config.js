@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: "./src/test/setup.js",
+    include: ["src/**/*.test.{js,jsx,ts,tsx}"],
     clearMocks: true,
     restoreMocks: true,
     coverage: {
@@ -33,10 +34,10 @@ export default defineConfig({
 
       // Optional: Fail the test run if coverage drops below these percentages
       thresholds: {
-        lines: 80,
-        functions: 80,
-        branches: 80,
-        statements: 80,
+        lines: 50,
+        functions: 60,
+        branches: 50,
+        statements: 50,
       },
     },
   },

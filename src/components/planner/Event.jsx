@@ -28,6 +28,7 @@ const eventTypeConfig = {
 class Event extends React.Component {
 	eventData;
 	eventId;
+	timerForType;
 
 	constructor(props) {
 		super(props);
@@ -91,8 +92,12 @@ class Event extends React.Component {
 		}
 	}
 
+	componentWillUnmount() {
+		clearTimeout(this.timerForType);
+	}
+
 	useTimerForType = () => {
-		const timerForType = setTimeout(() => {
+		this.timerForType = setTimeout(() => {
 			this.setAvailableTypes(this.elEventGroup.current);
 			this.onChangeGroup(this.state.event_group);
 
@@ -101,7 +106,6 @@ class Event extends React.Component {
 
 			Utils().enableEditDateFields();
 		}, 50);
-		return () => clearTimeout(timerForType);
 	};
 
 	// amount field
@@ -138,6 +142,8 @@ class Event extends React.Component {
 	onChangeGroup = (event_group) => {
 		// show the group opts
 		const elEventType = this.elEventType.current;
+		if (!elEventType) return;
+
 		Array.from(elEventType.options).forEach(function (opt_element) {
 			let opt_group = opt_element.dataset.group;
 
@@ -149,10 +155,12 @@ class Event extends React.Component {
 	};
 
 	setAvailableTypes = (elementRef) => {
+		if (!elementRef) return;
+
 		// set the available options
 		const account1 = this.props.account_names.length > 0;
 		const account2 = this.props.account_names.length > 1;
-		const loan1 = this.props.loan_names.length > 0;
+		const loan1 = this.props.loan_names ? this.props.loan_names.length > 0 : false;
 		const property1 = this.props.property_names.length > 0;
 		const property_to_buy = this.props.property_names.filter((obj) => !obj.enabled).length;
 
@@ -254,60 +262,61 @@ class Event extends React.Component {
 					/>
 					<div className="clearfix" />
 
-					<li>
-						<label>
-							{' '}
-							Event Date: &nbsp;
-							<input
-								type="date"
-								required="required"
-								data-key="event"
-								data-id="event_date"
-								data-type="date"
-								min={this.props.min_date}
-								max="2099-12-31"
-								onChange={this.onChangeStored}
-								value={this.state.event_date}
-							/>
-						</label>
-					</li>
-					<li>
-						<label>
-							{' '}
-							Select Group: &nbsp;
-							<select
-								required
-								data-key="event"
-								data-id="event_group"
-								onChange={this.onChangeStored}
-								value={this.state.event_group}
-								ref={this.elEventGroup}
-							>
-								<option></option>
-								<option data-requires="account1" value="account">
-									Account
-								</option>
-								<option data-requires="property1" value="property">
-									Property
-								</option>
-								<option data-requires="" value="target">
-									Target
-								</option>
-							</select>
-						</label>
-					</li>
-					<li>
-						<label>
-							{' '}
-							Event Type: &nbsp;
-							<select
-								required
-								data-key="event"
-								data-id="event_type"
-								onChange={this.onChangeStored}
-								value={this.state.event_type}
-								ref={this.elEventType}
-							>
+					<ul className="event_list">
+						<li>
+							<label>
+								{' '}
+								Event Date: &nbsp;
+								<input
+									type="date"
+									required="required"
+									data-key="event"
+									data-id="event_date"
+									data-type="date"
+									min={this.props.min_date}
+									max="2099-12-31"
+									onChange={this.onChangeStored}
+									value={this.state.event_date}
+								/>
+							</label>
+						</li>
+						<li>
+							<label>
+								{' '}
+								Select Group: &nbsp;
+								<select
+									required
+									data-key="event"
+									data-id="event_group"
+									onChange={this.onChangeStored}
+									value={this.state.event_group}
+									ref={this.elEventGroup}
+								>
+									<option></option>
+									<option data-requires="account1" value="account">
+										Account
+									</option>
+									<option data-requires="property1" value="property">
+										Property
+									</option>
+									<option data-requires="" value="target">
+										Target
+									</option>
+								</select>
+							</label>
+						</li>
+						<li>
+							<label>
+								{' '}
+								Event Type: &nbsp;
+								<select
+									required
+									data-key="event"
+									data-id="event_type"
+									onChange={this.onChangeStored}
+									value={this.state.event_type}
+									ref={this.elEventType}
+								>
 								<option data-group=""></option>
 								<option className="hide" data-requires="" data-group="target" value="target_total_balance">
 									Total Balance
@@ -361,25 +370,27 @@ class Event extends React.Component {
 								<option className="hide" data-requires="property_to_buy" data-group="property" value="buy_property">
 									Buy Property
 								</option>
-							</select>
-						</label>
-					</li>
-					<li>
-						<label>
-							{' '}
-							Enabled: &nbsp;
-							<input
-								data-title="Enabled"
-								type="checkbox"
-								data-key="event"
-								data-id="enabled"
-								onChange={this.onChangeStored}
-								checked={this.state.enabled}
-							/>
-						</label>
-					</li>
+								</select>
+							</label>
+						</li>
+						<li>
+							<label>
+								{' '}
+								Enabled: &nbsp;
+								<input
+									data-title="Enabled"
+									type="checkbox"
+									data-key="event"
+									data-id="enabled"
+									onChange={this.onChangeStored}
+									checked={this.state.enabled}
+								/>
+							</label>
+						</li>
+					</ul>
 
 					<div ref={this.elContainer} className="hide">
+						<ul className="event_list">
 						<li ref={this.elProperty} className="hide">
 							<label>
 								{' '}
@@ -441,6 +452,7 @@ class Event extends React.Component {
 							</label>
 						</li>
 
+						<li>
 						<NumberInput
 							data-id="event_amount"
 							title="Amount"
@@ -449,6 +461,7 @@ class Event extends React.Component {
 							inputChangeHandler={this.inputChangeHandler}
 							val={this.state.event_amount}
 						/>
+						</li>
 
 						<li ref={this.elTransferType} className="hide">
 							<label>
@@ -517,6 +530,7 @@ class Event extends React.Component {
 								/>
 							</label>
 						</li>
+						</ul>
 					</div>
 
 					<div className="error_message_container">
