@@ -2,6 +2,10 @@
 
 A client-side financial planning app for modelling savings, loans, property and scheduled events. Plan data and calculator inputs are stored locally in the browser.
 
+## GitHub Pages
+
+Your site is live at https://njmsumner.github.io/finance-planner/
+
 ## Development
 
 ```sh
