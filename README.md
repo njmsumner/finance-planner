@@ -29,6 +29,7 @@ npm run preview
 
 Vitest uses axe-core to check rendered test output for accessibility violations.
 Vitest discovery is scoped to `src/**/*.test.{js,jsx,ts,tsx}`; Playwright specs under `e2e/` are not run by `npm test`.
+Vitest uses the `vmThreads` pool to reuse jsdom per worker while retaining per-file isolation.
 
 ## Main workflows
 
@@ -37,6 +38,12 @@ Vitest discovery is scoped to `src/**/*.test.{js,jsx,ts,tsx}`; Playwright specs 
 - Calculate monthly results, inspect detailed rows, and export CSV or HTML.
 - Save, compare, import and export plans from Plans.
 - Use the mortgage payment, amortization and accumulation calculators in Tools.
+
+## Plan storage and backups
+
+Saved plans are stored in the browser's local storage, not on a server or in a user account. Storage belongs to the browser profile and site origin, so it is not shared across devices, profiles, or different origins; clearing site data can remove it. The `/finance-planner/` path does not create a separate storage area from other paths on the same origin.
+
+Export plans from the Plans page to keep a backup, and import that JSON file to restore them. A plan snapshot is saved when results are calculated; edits made afterward may not be reflected in the saved snapshot until results are calculated again.
 
 The app uses React 19, React Router 7, Vite 8 and Vitest 5. It is configured for deployment under `/finance-planner/`.
 
