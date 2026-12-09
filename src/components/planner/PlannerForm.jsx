@@ -21,6 +21,13 @@ function transferCash(event_transfer_type, accTo, acc, amt) {
 	}
 }
 
+function escapeHtml(value) {
+	return value.replace(/[&<>"']/g, (character) => {
+		const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+		return entities[character];
+	});
+}
+
 class PlannerForm extends React.Component {
 	eventData = [];
 	defaultState = {};
@@ -1294,9 +1301,12 @@ class PlannerForm extends React.Component {
 
 		if (this.state.accounts.length > 0) {
 			for (const i of this.state.accounts) {
-				tbl += this.createRow('accounts', i, 'balance', 'Account ' + i + ' Balance');
-				tbl += this.createRow('accounts', i, 'interest_rate', 'Account ' + i + ' Interest Rate', 'detail');
-				tbl += this.createRow('accounts', i, 'save_rate', 'Account ' + i + ' Save Rate', 'divider');
+				const account = Utils().findObjectWithKey(this.newData.accounts, 'num', i);
+				const accountName = account?.account_name || 'Account ' + i;
+				const escapedAccountName = escapeHtml(accountName);
+				tbl += this.createRow('accounts', i, 'balance', escapedAccountName + ' Balance');
+				tbl += this.createRow('accounts', i, 'interest_rate', escapedAccountName + ' Interest Rate', 'detail');
+				tbl += this.createRow('accounts', i, 'save_rate', escapedAccountName + ' Save Rate', 'divider');
 			}
 			tbl += this.createRow(null, 0, 'total_save', this.fieldNames['total_save'], '');
 			tbl += this.createRow(null, 0, 'total_balance', this.fieldNames['total_balance'], 'divider bold');

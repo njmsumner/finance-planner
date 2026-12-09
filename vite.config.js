@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [react({ include: /\.[jt]sx?$/ })],
   test: {
     environment: "jsdom",
+    pool: "vmThreads",
     setupFiles: "./src/test/setup.js",
     include: ["src/**/*.test.{js,jsx,ts,tsx}"],
     clearMocks: true,
