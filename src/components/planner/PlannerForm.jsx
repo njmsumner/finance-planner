@@ -89,7 +89,7 @@ class PlannerForm extends React.Component {
 			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
 				const hasError = total_balance <= amt;
 				const statusImg = hasError ? 'error' : 'info';
-				PlannerUtils().addMessage(data, statusImg, PlannerUtils().getEventName(event), event.event_date);
+				this.addMessage(data, statusImg, PlannerUtils().getEventName(event), event.event_date);
 				return false; // Prevent further processing
 			},
 		},
@@ -97,7 +97,7 @@ class PlannerForm extends React.Component {
 			process: (data, event, total, amt, accTo, accFrom, propObj) => {
 				const hasError = total <= amt;
 				const statusImg = hasError ? 'error' : 'info';
-				PlannerUtils().addMessage(data, statusImg, PlannerUtils().getEventName(event), event.event_date);
+				this.addMessage(data, statusImg, PlannerUtils().getEventName(event), event.event_date);
 				return false; // Prevent further processing
 			},
 		},
@@ -105,7 +105,7 @@ class PlannerForm extends React.Component {
 			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
 				const hasError = propObj.loan_amount > 0;
 				const statusImg = hasError ? 'error' : 'info';
-				PlannerUtils().addMessage(data, statusImg, event.event_type_name + ' ' + propObj.property_name, event.event_date);
+				this.addMessage(data, statusImg, event.event_type_name + ' ' + propObj.property_name, event.event_date);
 				return false; // Prevent further processing
 			},
 		},
@@ -164,11 +164,10 @@ class PlannerForm extends React.Component {
 		},
 		remortgage: {
 			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
-				console.log('remortgage', event);
 				if (!propObj.enabled) {
-					PlannerUtils().addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
+					this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
 				} else if (propObj.loan_amount <= 0) {
-					PlannerUtils().addMessage(data, 'error', 'Mortgage already settled ' + event.event_desc);
+					this.addMessage(data, 'error', 'Mortgage already settled ' + event.event_desc);
 				} else {
 					const prev_monthly_payment = propObj.monthly_payment;
 
@@ -186,11 +185,11 @@ class PlannerForm extends React.Component {
 		overpayment: {
 			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
 				if (!propObj.enabled) {
-					PlannerUtils().addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
+					this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
 				} else if (propObj.loan_amount <= 0) {
-					PlannerUtils().addMessage(data, 'error', 'Mortgage already settled ' + event.event_desc);
+					this.addMessage(data, 'error', 'Mortgage already settled ' + event.event_desc);
 				} else if (propObj.loan_amount < amt) {
-					PlannerUtils().addMessage(data, 'error', 'Overpayment exceeds loan amount ' + event.event_desc);
+					this.addMessage(data, 'error', 'Overpayment exceeds loan amount ' + event.event_desc);
 				} else {
 					accFrom.balance -= amt;
 					propObj.loan_amount -= amt;
@@ -200,11 +199,11 @@ class PlannerForm extends React.Component {
 		overpayment_plan: {
 			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
 				if (!propObj.enabled) {
-					PlannerUtils().addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
+					this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
 				} else if (propObj.loan_amount <= 0) {
-					PlannerUtils().addMessage(data, 'error', 'Mortgage already settled ' + event.event_desc);
+					this.addMessage(data, 'error', 'Mortgage already settled ' + event.event_desc);
 				} else if (propObj.loan_amount < amt) {
-					PlannerUtils().addMessage(data, 'error', 'Overpayment exceeds loan amount ' + event.event_desc);
+					this.addMessage(data, 'error', 'Overpayment exceeds loan amount ' + event.event_desc);
 				} else {
 					const prev_monthly_overpayment = propObj.monthly_overpayment || 0;
 
@@ -227,7 +226,7 @@ class PlannerForm extends React.Component {
 		revalue_property: {
 			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
 				if (!propObj.enabled) {
-					PlannerUtils().addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
+					this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
 				} else {
 					const prev_value = propObj.property_value;
 					propObj.property_value = amt;
@@ -244,7 +243,7 @@ class PlannerForm extends React.Component {
 		sell_property: {
 			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
 				if (!propObj.enabled) {
-					PlannerUtils().addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
+					this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
 				} else if (propObj.property_value <= 0) {
 					this.addMessage(data, 'error', 'Property already sold ' + event.event_desc);
 				} else {
@@ -270,13 +269,13 @@ class PlannerForm extends React.Component {
 		let_property: {
 			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
 				if (!propObj.enabled) {
-					PlannerUtils().addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
+					this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
 				} else if (propObj.property_value <= 0) {
-					PlannerUtils().addMessage(data, 'error', 'Property not owned ' + event.event_desc);
+					this.addMessage(data, 'error', 'Property not owned ' + event.event_desc);
 				} else if (amt === 0) {
-					PlannerUtils().addMessage(data, 'error', 'Rent value not set ' + event.event_desc);
+					this.addMessage(data, 'error', 'Rent value not set ' + event.event_desc);
 				} else if (propObj.rent_value) {
-					PlannerUtils().addMessage(data, 'error', 'Property already let ' + event.event_desc);
+					this.addMessage(data, 'error', 'Property already let ' + event.event_desc);
 				} else {
 					propObj.rent_value = amt;
 					accTo.save_rate += amt;
@@ -286,9 +285,9 @@ class PlannerForm extends React.Component {
 		let_property_stop: {
 			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
 				if (!propObj.enabled) {
-					PlannerUtils().addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
+					this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
 				} else if (propObj.property_value <= 0) {
-					PlannerUtils().addMessage(data, 'error', 'Property not owned ' + event.event_desc);
+					this.addMessage(data, 'error', 'Property not owned ' + event.event_desc);
 				} else {
 					propObj.rent_value = 0;
 					accTo.save_rate -= propObj.rent_value;
@@ -298,9 +297,9 @@ class PlannerForm extends React.Component {
 		buy_property: {
 			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
 				if (propObj.enabled) {
-					PlannerUtils().addMessage(data, 'error', 'Property already purchased ' + event.event_desc);
+					this.addMessage(data, 'error', 'Property already purchased ' + event.event_desc);
 				} else if (accFrom.balance < amt) {
-					PlannerUtils().addMessage(data, 'error', 'Not enough funds to buy property ' + event.event_desc);
+					this.addMessage(data, 'error', 'Not enough funds to buy property ' + event.event_desc);
 				} else {
 					// prop details were cleared to show 0 value in results
 					const propId = event.event_property;

@@ -29,6 +29,25 @@ const EVENT_GROUP_OPTIONS = [
 	{ value: 'property', label: 'Property' },
 	{ value: 'target', label: 'Target' },
 ];
+const QUICK_ADD_EVENT_OPTIONS = [
+	{ group: 'account', value: 'cash_payment', label: 'Cash Payment' },
+	{ group: 'account', value: 'cash_receipt', label: 'Cash Receipt' },
+	{ group: 'account', value: 'cash_transfer', label: 'Cash Transfer' },
+	{ group: 'account', value: 'change_save_rate', label: 'Change Save Rate' },
+	{ group: 'account', value: 'start_payment_plan', label: 'Start Payment Plan' },
+	{ group: 'property', value: 'remortgage', label: 'Remortgage' },
+	{ group: 'property', value: 'overpayment', label: 'Overpayment' },
+	{ group: 'property', value: 'overpayment_plan', label: 'Overpayment Plan' },
+	{ group: 'property', value: 'settle_mortgage', label: 'Settle Mortgage' },
+	{ group: 'property', value: 'revalue_property', label: 'Revalue Property' },
+	{ group: 'property', value: 'sell_property', label: 'Sell Property' },
+	{ group: 'property', value: 'let_property', label: 'Let Property' },
+	{ group: 'property', value: 'let_property_stop', label: 'Stop Property Let' },
+	{ group: 'property', value: 'buy_property', label: 'Buy Property' },
+	{ group: 'target', value: 'target_total_balance', label: 'Total Balance' },
+	{ group: 'target', value: 'target_total', label: 'Total' },
+	{ group: 'target', value: 'target_property_own', label: 'Own Property' },
+];
 
 const eventValidationConfig = {
 	target_total: { skip: true },
@@ -335,18 +354,24 @@ class PlannerAdvanced extends React.Component {
 		return this.property_names.find((property) => parseIntegerId(property.id) === propertyId) || null;
 	};
 
-	addEvent = () => {
+	addEvent = (eventGroup = '', eventType = '') => {
 		this.setOthersInactive();
 
 		const events = Array.isArray(this.state.events) ? this.state.events : [];
 		const newKey = events.length ? 1 + Math.max(...events) : 1;
 		try {
-			localStorage.setItem('event' + newKey, JSON.stringify({}));
+			localStorage.setItem('event' + newKey, JSON.stringify({ event_group: eventGroup, event_type: eventType }));
 		} catch (error) {
 			console.warn('Could not initialize event data for event: ' + newKey, error);
 			return;
 		}
 		this.setState({ events: [...events, newKey] });
+	};
+
+	quickAddEvent = (e) => {
+		const selectedOption = QUICK_ADD_EVENT_OPTIONS.find(({ value }) => value === e.currentTarget.value);
+		e.currentTarget.value = '';
+		if (selectedOption) this.addEvent(selectedOption.group, selectedOption.value);
 	};
 
 	removeEventKey = (key, updateState) => {
@@ -481,6 +506,24 @@ class PlannerAdvanced extends React.Component {
 								optBlank={true}
 							/>
 						</div>
+
+						<div className={classes.quickAddFilter}>
+							<label>
+								Quick Add Event: &nbsp;
+								<select aria-label="Quick Add Event" defaultValue="" onChange={this.quickAddEvent}>
+									<option value="">Choose an event</option>
+									{['account', 'property', 'target'].map((group) => (
+										<optgroup key={group} label={group === 'property' ? 'Property' : group[0].toUpperCase() + group.slice(1)}>
+											{QUICK_ADD_EVENT_OPTIONS.filter((option) => option.group === group).map(({ value, label }) => (
+												<option key={value} value={value}>
+													{label}
+												</option>
+											))}
+										</optgroup>
+									))}
+								</select>
+							</label>
+						</div>
 					</div>
 					<div className="clearfix"></div>
 
@@ -519,7 +562,7 @@ class PlannerAdvanced extends React.Component {
 						<button className="hide" data-id="check_button" data-action="dosort">
 							Check
 						</button>
-						<button data-id="add_event_button" type="button" onClick={this.addEvent}>
+						<button data-id="add_event_button" type="button" onClick={() => this.addEvent()}>
 							{' '}
 							Add{' '}
 						</button>

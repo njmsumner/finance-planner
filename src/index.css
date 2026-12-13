@@ -223,7 +223,7 @@ div.spacer_500 {
   border-radius: 4px;
   display: none;
   position: absolute;
-  z-index: 1; /* Sit on top */
-  background-color: #ffffff;
+  z-index: 1; /* Sit on top */ 
   text-align: left;
+  background-color: lightyellow;
 }

@@ -80,6 +80,34 @@ describe('PlannerAdvanced', () => {
 		expect(JSON.parse(localStorage.getItem('event1'))).toEqual(expect.objectContaining({ event_num: 1 }));
 	});
 
+	it('quick adds an event with its group and type selected', () => {
+		localStorage.setItem('advanced', JSON.stringify({ events: [] }));
+		localStorage.setItem(
+			'user',
+			JSON.stringify({ scenario_name: 'Plan', startdate: '2025-01-01', max_months: 12, accounts: [], properties: [] }),
+		);
+
+		render(
+			<main>
+				<PlannerAdvanced togglePaneEdit={() => {}} />
+				<div id="statusbar" />
+			</main>,
+		);
+
+		expect(screen.getByRole('group', { name: 'Account' }).querySelectorAll('option')).toHaveLength(5);
+		expect(screen.getByRole('group', { name: 'Property' }).querySelectorAll('option')).toHaveLength(9);
+		expect(screen.getByRole('group', { name: 'Target' }).querySelectorAll('option')).toHaveLength(3);
+
+		fireEvent.change(screen.getByRole('combobox', { name: 'Quick Add Event' }), { target: { value: 'cash_receipt' } });
+
+		expect(screen.getByLabelText('Event 1 name')).toBeInTheDocument();
+		expect(JSON.parse(localStorage.getItem('event1'))).toEqual(expect.objectContaining({
+			event_num: 1,
+			event_group: 'account',
+			event_type: 'cash_receipt',
+		}));
+	});
+
 	it('renders safely when saved event data is malformed', () => {
 		const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
 		localStorage.setItem('advanced', JSON.stringify({ events: [1] }));
