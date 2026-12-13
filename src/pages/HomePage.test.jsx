@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+import { MemoryRouter } from 'react-router-dom';
 import HomePage from './HomePage.jsx';
 
 describe('HomePage', () => {
   it('renders the home content and version status bar', () => {
     render(
-      <main>
-        <HomePage />
-      </main>,
+      <MemoryRouter>
+        <main>
+          <HomePage />
+        </main>
+      </MemoryRouter>,
     );
 
     expect(screen.getByRole('heading', { name: 'Finance Planner' })).toBeInTheDocument();
