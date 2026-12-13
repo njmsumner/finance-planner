@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import PlannerPage from './PlannerPage.jsx';
@@ -23,6 +23,20 @@ describe('PlannerPage', () => {
     expect(screen.getByRole('button', { name: 'Add account' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Delete account 1' })).toBeInTheDocument();
   });
+
+  it.each(['{invalid', JSON.stringify({ modified: 'yes' }), 'null'])(
+    'renders the planner when saved state is invalid (%s)',
+    (savedState) => {
+      localStorage.setItem('current_plan', savedState);
+      const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+      renderPlannerPage();
+
+      expect(screen.getByRole('textbox', { name: 'Plan name' })).toBeInTheDocument();
+      expect(warning).toHaveBeenCalled();
+      warning.mockRestore();
+    },
+  );
 
   it('renders the advanced events pane', async () => {
     const user = userEvent.setup();

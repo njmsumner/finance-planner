@@ -5,24 +5,110 @@ import { DateUtils } from '../../utils/date-utils.js';
 import { clearSavedPlans } from '../../utils/storage.js';
 import classes from './Planner.module.css';
 
+const DEFAULT_SORT_ORDER = 'scenario_name';
+const SAVED_PLAN_PREFIX = 'cfg_';
+const INVALID_SAVED_PLAN_WARNING = 'Could not load saved plan: ';
+const SORT_FIELDS = {
+	scenario_name: ['user.scenario_name', 'alpha'],
+	startdate: ['user.startdate', 'date'],
+	final_total: ['result_data.final_total', 'numeric-desc'],
+	gain_total: ['result_data.gain_total', 'numeric-desc'],
+	gain_month: ['result_data.gain_month', 'numeric-desc'],
+};
+
+function isRecord(value) {
+	return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isValidReferences(plan, ids, prefix) {
+	return ids.every((id) => {
+		if (typeof id !== 'string' && typeof id !== 'number') return false;
+		return isRecord(plan[prefix + id]);
+	});
+}
+
+function normalizeSavedPlan(plan) {
+	if (!isRecord(plan) || !isRecord(plan.user) || !isRecord(plan.result_data) || !isRecord(plan.result_data.data_end)) {
+		return null;
+	}
+
+	const { user, result_data: resultData } = plan;
+	const collections = [
+		[user.accounts, 'account'],
+		[user.loans, 'loan'],
+		[user.properties, 'property'],
+		[user.events, 'event'],
+	];
+	if (
+		typeof user.safe_name !== 'string' ||
+		!user.safe_name ||
+		typeof resultData.data_end.newDate !== 'string' ||
+		collections.some(([items]) => !Array.isArray(items)) ||
+		collections.some(([items, prefix]) => !isValidReferences(plan, items, prefix))
+	) {
+		return null;
+	}
+
+	const displayValue = (value) =>
+		typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value)) ? value : '0';
+
+	return {
+		...plan,
+		user: {
+			...user,
+			scenario_name: typeof user.scenario_name === 'string' ? user.scenario_name : '',
+			startdate: typeof user.startdate === 'string' ? user.startdate : '',
+			description: typeof user.description === 'string' ? user.description : '',
+		},
+		result_data: {
+			...resultData,
+			final_total: displayValue(resultData.final_total),
+			gain_total: displayValue(resultData.gain_total),
+			gain_month: displayValue(resultData.gain_month),
+			months: displayValue(resultData.months),
+			failedMsg: typeof resultData.failedMsg === 'string' ? resultData.failedMsg : '',
+			data_end: {
+				...resultData.data_end,
+				gain_month: displayValue(resultData.data_end.gain_month),
+			},
+		},
+	};
+}
+
+function parseSavedPlan(key, rawValue) {
+	let parsedPlan;
+	try {
+		parsedPlan = JSON.parse(rawValue);
+	} catch (error) {
+		console.warn(INVALID_SAVED_PLAN_WARNING + key, error);
+		return null;
+	}
+
+	const plan = normalizeSavedPlan(parsedPlan);
+	if (!plan) console.warn(INVALID_SAVED_PLAN_WARNING + key);
+	return plan;
+}
+
+function getSavedPlanEntries() {
+	return Object.keys(localStorage)
+		.filter((key) => key.startsWith(SAVED_PLAN_PREFIX))
+		.map((key) => ({ key, plan: parseSavedPlan(key, localStorage.getItem(key)) }))
+		.filter(({ plan }) => plan !== null);
+}
+
 class Scenarios extends React.Component {
 	constructor(props) {
 		super(props);
 		this.state = {
 			plans: [],
-			sortOrder: 'scenario_name',
+			sortOrder: DEFAULT_SORT_ORDER,
 		};
 	}
 
 	componentDidMount() {
-		// set sort order
-		let sortOrder = this.state.sortOrder;
-		if (localStorage.getItem('sortOrder')) {
-			sortOrder = localStorage.getItem('sortOrder');
-			this.setState({ sortOrder: sortOrder });
-		}
-
-		// load plans from storage
+		const storedSortOrder = localStorage.getItem('sortOrder');
+		const sortOrder = Object.hasOwn(SORT_FIELDS, storedSortOrder) ? storedSortOrder : DEFAULT_SORT_ORDER;
+		if (sortOrder !== this.state.sortOrder) this.setState({ sortOrder });
 		this.loadPlansFromCfg(sortOrder);
 	}
 
@@ -40,64 +126,50 @@ class Scenarios extends React.Component {
 
 	// change sort order
 	sortHandler = (e) => {
-		this.loadPlansFromCfg(e.target.value);
-		this.setState({ sortOrder: e.target.value });
+		const sortOrder = Object.hasOwn(SORT_FIELDS, e.target.value) ? e.target.value : DEFAULT_SORT_ORDER;
+		this.loadPlansFromCfg(sortOrder);
+		this.setState({ sortOrder });
 	};
 
 	loadPlansFromCfg = (sortBy) => {
-		// load user active plan name
-		let safe_name = '';
-		if (localStorage.getItem('user')) {
-			const user = JSON.parse(localStorage.getItem('user'));
-			safe_name = user.safe_name;
-		}
-
-		// load plans
-		let objs = [];
-		const items = { ...localStorage };
-
-		for (const key in items) {
-			if (key.startsWith('cfg_')) {
-				const obj = JSON.parse(items[key]);
-				const i = objs.length;
-				objs[i] = this.loadPlanFromCfg(obj, i, safe_name);
+		const storedUser = localStorage.getItem('user');
+		let activeSafeName = '';
+		if (storedUser !== null) {
+			try {
+				const user = JSON.parse(storedUser);
+				if (isRecord(user) && typeof user.safe_name === 'string') activeSafeName = user.safe_name;
+			} catch (error) {
+				console.warn('Could not parse active plan settings.', error);
 			}
 		}
 
-		if (sortBy === 'scenario_name') {
-			objs = Utils().sortObjectsByKey(objs, 'user.scenario_name', 'alpha');
-		} else if (sortBy === 'startdate') {
-			objs = Utils().sortObjectsByKey(objs, 'user.startdate', 'date');
-		} else if (sortBy === 'final_total') {
-			objs = Utils().sortObjectsByKey(objs, 'result_data.final_total', 'numeric-desc');
-		} else if (sortBy === 'gain_total') {
-			objs = Utils().sortObjectsByKey(objs, 'result_data.gain_total', 'numeric-desc');
-		} else if (sortBy === 'gain_month') {
-			objs = Utils().sortObjectsByKey(objs, 'result_data.gain_month', 'numeric-desc');
-		}
+		const plans = getSavedPlanEntries().map(({ plan }, index) => this.loadPlanFromCfg(plan, index, activeSafeName));
+		const sortField = SORT_FIELDS[sortBy] || SORT_FIELDS[DEFAULT_SORT_ORDER];
+		Utils().sortObjectsByKey(plans, sortField[0], sortField[1]);
 
-		this.setState({ plans: objs });
+		this.setState({ plans });
 	};
 
 	loadPlanFromCfg = (obj, i, safe_name) => {
-		obj.key = i;
-
-		// get active plan
 		const isActive = safe_name === obj.user.safe_name;
-		obj.activeClass = isActive ? 'active' : '';
-		obj.active = isActive;
+		const plan = {
+			...obj,
+			key: i,
+			activeClass: isActive ? 'active' : '',
+			active: isActive,
+		};
 
-		obj.account_names = PlannerUtils().createNamesDesc(obj, obj.user.accounts, 'account', 'accounts', 'account_name');
-		obj.loan_names = PlannerUtils().createNamesDesc(obj, obj.user.loans, 'loan', 'loans', 'loan_name');
-		obj.property_names = PlannerUtils().createNamesDesc(obj, obj.user.properties, 'property', 'properties', 'property_name');
+		plan.account_names = PlannerUtils().createNamesDesc(plan, plan.user.accounts, 'account', 'accounts', 'account_name');
+		plan.loan_names = PlannerUtils().createNamesDesc(plan, plan.user.loans, 'loan', 'loans', 'loan_name');
+		plan.property_names = PlannerUtils().createNamesDesc(plan, plan.user.properties, 'property', 'properties', 'property_name');
 
 		const names_ary = [];
-		if (obj.account_names.length > 0) names_ary.push(obj.account_names);
-		if (obj.loan_names.length > 0) names_ary.push(obj.loan_names);
-		if (obj.property_names.length > 0) names_ary.push(obj.property_names);
-		obj.names = names_ary.join(', ');
+		if (plan.account_names.length > 0) names_ary.push(plan.account_names);
+		if (plan.loan_names.length > 0) names_ary.push(plan.loan_names);
+		if (plan.property_names.length > 0) names_ary.push(plan.property_names);
+		plan.names = names_ary.join(', ');
 
-		return obj;
+		return plan;
 	};
 
 	import = (e) => {
@@ -105,15 +177,7 @@ class Scenarios extends React.Component {
 	};
 
 	exportAll = (e) => {
-		let items = { ...localStorage };
-		let plans = [];
-		for (const key in items) {
-			if (key.startsWith('cfg_')) {
-				const obj = JSON.parse(items[key]);
-				plans.push(obj);
-			}
-		}
-
+		const plans = getSavedPlanEntries().map(({ plan }) => plan);
 		const json = JSON.stringify(plans, null, 2);
 		Utils().triggerDownload('application/json', json, 'plans.json');
 	};
@@ -126,7 +190,7 @@ class Scenarios extends React.Component {
 	};
 
 	removePlan = (e) => {
-		const key = e.target.dataset.id;
+		const key = e.currentTarget.dataset.id;
 
 		const objs = [];
 		let scenario_name = '';
@@ -192,14 +256,15 @@ class Scenarios extends React.Component {
 			return;
 		}
 		const config_name = item.user.safe_name;
-
-		PlannerUtils().cleanStorage();
-		const jsonData = JSON.parse(localStorage.getItem('cfg_' + config_name));
-		if (!localStorage.getItem('cfg_' + config_name)) {
+		const rawConfig = localStorage.getItem(SAVED_PLAN_PREFIX + config_name);
+		if (rawConfig === null) {
 			console.warn('Could not find cfg: ' + config_name);
 			return;
 		}
+		const jsonData = parseSavedPlan(SAVED_PLAN_PREFIX + config_name, rawConfig);
+		if (!jsonData) return;
 
+		PlannerUtils().cleanStorage();
 		PlannerUtils().saveConfigItem(jsonData, jsonData.user.accounts, 'account');
 		PlannerUtils().saveConfigItem(jsonData, jsonData.user.properties, 'property');
 		PlannerUtils().saveConfigItem(jsonData, jsonData.user.loans, 'loan');

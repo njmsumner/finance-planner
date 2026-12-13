@@ -5,11 +5,10 @@ import Content from './Content';
 import classes from '../components/planner/Planner.module.css';
 
 function HomePage() {
-
   return (
-    <div>
+    <>
       <section>
-        <h1>Home Page</h1>
+        <h1>Finance Planner</h1>
         <Card>
           <div className="panelWide">
             <div className={classes.article}>
@@ -17,16 +16,16 @@ function HomePage() {
             </div>
           </div>
 
-          <div className="clearfix"></div>
+          <div className="clearfix" />
         </Card>
       </section>
       <Card>
-         <div id="statusbar" >
-           <Version/>
-         </div>
+        <div id="statusbar">
+          <Version />
+        </div>
       </Card>
-      <div className="spacer_50"></div>
-    </div>
+      <div className="spacer_50" />
+    </>
   );
 }
 

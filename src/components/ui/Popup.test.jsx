@@ -50,6 +50,26 @@ describe('Popup', () => {
     expect(document.getElementById('popup_content').textContent).toBe('');
   });
 
+  it('binds interactions to its own elements when matching ids already exist', () => {
+    const externalElements = document.createElement('main');
+    externalElements.innerHTML = `
+      <div id="popup_bar"></div>
+      <span id="popup_title">External title</span>
+      <button id="btn_close" type="button">External close</button>
+      <div id="popup_content">External content</div>
+    `;
+    document.body.appendChild(externalElements);
+
+    const { container } = renderPopup();
+    const popup = container.querySelector('#popup');
+
+    fireEvent.click(container.querySelector('#btn_close'));
+
+    expect(popup.style.display).toBe('none');
+    expect(externalElements.querySelector('#popup_title').textContent).toBe('External title');
+    expect(externalElements.querySelector('#popup_content').textContent).toBe('External content');
+  });
+
   it('moves popup when dragging the bar', () => {
     renderPopup();
 
@@ -76,6 +96,24 @@ describe('Popup', () => {
     window.dispatchEvent(moveEvent);
 
     expect(popup.style.position).toBe('');
+  });
+
+  it('ignores drag events with invalid pointer coordinates', () => {
+    renderPopup();
+
+    const popup = document.getElementById('popup');
+    const bar = document.getElementById('popup_bar');
+
+    const mouseDownEvent = new MouseEvent('mousedown', { clientX: 0, clientY: 100 });
+    Object.defineProperty(mouseDownEvent, 'clientX', { value: Number.NaN });
+    bar.dispatchEvent(mouseDownEvent);
+
+    const mouseMoveEvent = new MouseEvent('mousemove', { clientX: 0, clientY: 200, buttons: 1 });
+    Object.defineProperty(mouseMoveEvent, 'clientX', { value: Number.NaN });
+    window.dispatchEvent(mouseMoveEvent);
+
+    expect(popup.style.left).toBe('');
+    expect(popup.style.top).toBe('');
   });
 
   it('closes popup on Escape key', () => {

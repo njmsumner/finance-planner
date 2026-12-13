@@ -3,9 +3,9 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Layout from './Layout.jsx';
 
-function renderLayout(children) {
+function renderLayout(children, initialEntries = ['/']) {
   return render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={initialEntries}>
       <Layout>{children}</Layout>
     </MemoryRouter>,
   );
@@ -26,5 +26,15 @@ describe('Layout', () => {
     renderLayout(null);
 
     expect(screen.getByRole('main')).toBeEmptyDOMElement();
+  });
+
+  it('marks the matching navigation route as active', () => {
+    renderLayout(null, ['/planner']);
+
+    expect(screen.getByRole('link', { name: 'Planner' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Home', exact: true })).not.toHaveAttribute(
+      'aria-current',
+    );
+    expect(screen.getByRole('link', { name: 'Planner' })).toHaveAttribute('id', 'menu_planner');
   });
 });

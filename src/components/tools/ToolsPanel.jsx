@@ -12,19 +12,46 @@ const DEFAULT_DATA = {
   amount: '',
   rate: '',
 };
+const SHARED_DATA_KEYS = Object.keys(DEFAULT_DATA);
+
+function isDataObject(data) {
+  return data !== null && typeof data === 'object' && !Array.isArray(data);
+}
+
+function isSharedValue(value) {
+  return typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value));
+}
+
+function normalizeSharedData(data) {
+  if (!isDataObject(data)) return { ...DEFAULT_DATA };
+
+  return SHARED_DATA_KEYS.reduce((normalized, key) => {
+    const value = data[key];
+    normalized[key] = isSharedValue(value) ? value : DEFAULT_DATA[key];
+    return normalized;
+  }, {});
+}
 
 function ToolsPanel() {
-  const [sharedData, setSharedData] = useState(() => ({
-    ...DEFAULT_DATA,
-    ...readJson(STORAGE_KEY, {}),
-  }));
+  const [sharedData, setSharedData] = useState(() => normalizeSharedData(readJson(STORAGE_KEY, {})));
 
   useEffect(() => {
     writeJson(STORAGE_KEY, sharedData);
   }, [sharedData]);
 
   function handleChange(nextData) {
-    setSharedData((currentData) => ({ ...currentData, ...nextData }));
+    if (!isDataObject(nextData)) return;
+
+    const updates = {};
+    for (const key of SHARED_DATA_KEYS) {
+      if (Object.prototype.hasOwnProperty.call(nextData, key) && isSharedValue(nextData[key])) {
+        updates[key] = nextData[key];
+      }
+    }
+
+    if (Object.keys(updates).length > 0) {
+      setSharedData((currentData) => ({ ...currentData, ...updates }));
+    }
   }
 
   return (

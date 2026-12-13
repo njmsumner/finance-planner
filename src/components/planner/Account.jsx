@@ -2,34 +2,71 @@ import React from 'react';
 import NumberInput from '../ui/NumberInput';
 import classes from './Planner.module.css';
 
+const ACCOUNT_ID_PREFIX = 'account';
+const INVALID_ACCOUNT_WARNING = 'Could not load saved account: ';
+const DEFAULT_ACCOUNT_DATA = Object.freeze({
+  account_name: '',
+  balance: '0',
+  save_rate: '0',
+  interest_rate: '0'
+});
+const ACCOUNT_FIELDS = new Set(Object.keys(DEFAULT_ACCOUNT_DATA));
+
+function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function normalizeAccountData(value) {
+  const savedData = isRecord(value) ? value : {};
+
+  return Object.fromEntries(
+    Object.entries(DEFAULT_ACCOUNT_DATA).map(([field, fallback]) => {
+      const savedValue = savedData[field];
+      if (field === 'account_name') {
+        return [field, typeof savedValue === 'string' ? savedValue : fallback];
+      }
+
+      if (typeof savedValue === 'string') return [field, savedValue];
+      if (typeof savedValue === 'number' && Number.isFinite(savedValue)) {
+        return [field, String(savedValue)];
+      }
+      return [field, fallback];
+    })
+  );
+}
+
+function loadSavedAccount(accountId) {
+  const rawData = localStorage.getItem(accountId);
+  if (rawData === null) return { ...DEFAULT_ACCOUNT_DATA };
+
+  let savedData;
+  try {
+    savedData = JSON.parse(rawData);
+  } catch (error) {
+    console.warn(INVALID_ACCOUNT_WARNING + accountId, error);
+    return { ...DEFAULT_ACCOUNT_DATA };
+  }
+
+  if (!isRecord(savedData)) {
+    console.warn(INVALID_ACCOUNT_WARNING + accountId);
+  }
+  return normalizeAccountData(savedData);
+}
+
 class Account extends React.Component {
-  accountData;
   accountId;
 
   constructor(props) {
     super(props);
 
     this.onChangeStored = this.onChangeStored.bind(this);
-    this.accountId = 'account' + this.props.num;
-
-    this.defaultState = {
-      account_name: '',
-      balance: '0',
-      save_rate: '0',
-      interest_rate: '0'
-    };
-
-    this.state = { ...this.defaultState };
+    this.accountId = ACCOUNT_ID_PREFIX + this.props.num;
+    this.state = { ...DEFAULT_ACCOUNT_DATA };
   }
 
   // React Life Cycle
   componentDidMount() {
-      this.accountData = JSON.parse(localStorage.getItem(this.accountId));
-      if (localStorage.getItem(this.accountId)) {
-          this.setState({...this.accountData});
-      } else {
-          this.setState({...this.defaultState});
-      }
+    this.setState(loadSavedAccount(this.accountId));
   }
 
   componentDidUpdate(prevProps, prevState) {
@@ -41,12 +78,18 @@ class Account extends React.Component {
   // Form Events
 
   onChangeStored(e) {
-      this.setState({ [e.target.dataset.id]: e.target.value });
+    const field = e?.target?.dataset?.id;
+    const value = e?.target?.value;
+    if (!ACCOUNT_FIELDS.has(field) || typeof value !== 'string') return;
+    this.setState({ [field]: value });
   }
 
   // amount field
   inputChangeHandler = (id, val) => {
-     this.setState({ [id] : val });
+    if (!ACCOUNT_FIELDS.has(id) || (typeof val !== 'string' && !(typeof val === 'number' && Number.isFinite(val)))) {
+      return;
+    }
+    this.setState({ [id]: String(val) });
   }
 
   render() {

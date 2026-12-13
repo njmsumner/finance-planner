@@ -5,6 +5,88 @@ import { Utils } from '../../utils/utils.js';
 import NumberInput from '../ui/NumberInput';
 import classes from './Planner.module.css';
 
+const EVENT_ID_PREFIX = 'event';
+const EMPTY_VALUE = '';
+const INVALID_EVENT_WARNING = 'Could not load saved event: ';
+const EVENT_SAVE_WARNING = 'Could not save event: ';
+const EVENT_GROUPS = new Set(['', 'account', 'property', 'target']);
+const EVENT_TEXT_FIELDS = [
+	'event_name',
+	'event_date',
+	'event_group',
+	'event_type',
+	'event_account_to',
+	'event_account_from',
+	'event_amount',
+	'event_transfer_type',
+	'event_property',
+	'event_interest',
+	'num_years',
+	'num_months',
+];
+
+function isRecord(value) {
+	return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function getOptionItems(value) {
+	if (!Array.isArray(value)) return [];
+
+	return value.filter(
+		(item) =>
+			isRecord(item) &&
+			(typeof item.id === 'string' || (typeof item.id === 'number' && Number.isFinite(item.id))) &&
+			typeof item.name === 'string'
+	);
+}
+
+function normalizeText(value, fallback) {
+	if (typeof value === 'string') return value;
+	if (typeof value === 'number' && Number.isFinite(value)) return String(value);
+	return fallback;
+}
+
+function normalizeEventData(value, defaultState) {
+	if (!isRecord(value)) return { ...defaultState };
+
+	const eventData = { ...defaultState };
+	EVENT_TEXT_FIELDS.forEach((field) => {
+		eventData[field] = normalizeText(value[field], defaultState[field]);
+	});
+
+	if (!EVENT_GROUPS.has(eventData.event_group)) eventData.event_group = defaultState.event_group;
+	if (!EVENT_TYPES.has(eventData.event_type)) eventData.event_type = defaultState.event_type;
+	if (!['send', 'keep'].includes(eventData.event_transfer_type)) {
+		eventData.event_transfer_type = defaultState.event_transfer_type;
+	}
+	eventData.enabled = typeof value.enabled === 'boolean' ? value.enabled : defaultState.enabled;
+
+	return eventData;
+}
+
+function loadSavedEvent(eventId, defaultState) {
+	let rawData;
+	try {
+		rawData = localStorage.getItem(eventId);
+	} catch (error) {
+		console.warn(INVALID_EVENT_WARNING + eventId, error);
+		return { ...defaultState };
+	}
+
+	if (rawData === null) return { ...defaultState };
+
+	let savedData;
+	try {
+		savedData = JSON.parse(rawData);
+	} catch (error) {
+		console.warn(INVALID_EVENT_WARNING + eventId, error);
+		return { ...defaultState };
+	}
+
+	if (!isRecord(savedData)) console.warn(INVALID_EVENT_WARNING + eventId);
+	return normalizeEventData(savedData, defaultState);
+}
+
 const eventTypeConfig = {
 	target_total: { amountDesc: 'Target Total', elements: ['elAmount'] },
 	target_total_balance: { amountDesc: 'Target Total Balance', elements: ['elAmount'] },
@@ -24,6 +106,7 @@ const eventTypeConfig = {
 	let_property: { amountDesc: 'Rent Amount', elements: ['elAccountTo', 'elAmount', 'elProperty'] },
 	let_property_stop: { elements: ['elProperty'] },
 };
+const EVENT_TYPES = new Set(Object.keys(eventTypeConfig));
 
 class Event extends React.Component {
 	eventData;
@@ -35,27 +118,29 @@ class Event extends React.Component {
 
 		this.onChangeStored = this.onChangeStored.bind(this);
 
-		let num = this.props.num;
-		this.eventId = 'event' + num;
+		const num = this.props.num;
+		this.eventId = EVENT_ID_PREFIX + num;
 
-		const def_account = this.props.account_names.length > 0 ? this.props.account_names[0].id : '';
-		const def_property = this.props.property_names.length > 0 ? this.props.property_names[0].id : '';
+		const accounts = getOptionItems(this.props.account_names);
+		const properties = getOptionItems(this.props.property_names);
+		const defaultAccount = accounts.length > 0 ? String(accounts[0].id) : EMPTY_VALUE;
+		const defaultProperty = properties.length > 0 ? String(properties[0].id) : EMPTY_VALUE;
 
 		this.defaultState = {
 			enabled: true,
 			event_num: num,
-			event_name: '',
+			event_name: EMPTY_VALUE,
 			event_date: DateUtils().getNextMonth(),
-			onChangeType: '',
-			event_type: '',
-			event_account_to: def_account,
-			event_account_from: def_account,
-			event_amount: '',
+			event_group: EMPTY_VALUE,
+			event_type: EMPTY_VALUE,
+			event_account_to: defaultAccount,
+			event_account_from: defaultAccount,
+			event_amount: EMPTY_VALUE,
 			event_transfer_type: 'send',
-			event_property: def_property,
-			event_interest: '',
-			num_years: '',
-			num_months: '',
+			event_property: defaultProperty,
+			event_interest: EMPTY_VALUE,
+			num_years: EMPTY_VALUE,
+			num_months: EMPTY_VALUE,
 		};
 		this.state = { ...this.defaultState };
 
@@ -75,20 +160,17 @@ class Event extends React.Component {
 
 	// React Life Cycle
 	componentDidMount = () => {
-		this.eventData = JSON.parse(localStorage.getItem(this.eventId));
-		if (localStorage.getItem(this.eventId)) {
-			this.setState({ ...this.eventData });
-		} else {
-			this.setState({ ...this.defaultState });
-		}
-
+		this.setState(loadSavedEvent(this.eventId, this.defaultState));
 		this.useTimerForType();
 	};
 
 	componentDidUpdate(prevProps, prevState) {
-		if (prevState !== this.state) {
-			const event = { ...this.state };
-			localStorage.setItem(this.eventId, JSON.stringify(event));
+		if (prevState === this.state) return;
+
+		try {
+			localStorage.setItem(this.eventId, JSON.stringify(this.state));
+		} catch (error) {
+			console.warn(EVENT_SAVE_WARNING + this.eventId, error);
 		}
 	}
 
@@ -110,7 +192,8 @@ class Event extends React.Component {
 
 	// amount field
 	inputChangeHandler = (id, val) => {
-		this.setState({ [id]: val });
+		if (id !== 'event_amount' || typeof val !== 'string') return;
+		this.setState({ event_amount: val });
 
 		this.setActiveClass();
 	};
@@ -118,22 +201,31 @@ class Event extends React.Component {
 	// Form Events
 
 	onChangeStored = (e) => {
-		const val = e.target.value;
-		const id = e.target.dataset.id;
+		const target = e?.target;
+		const id = target?.dataset?.id;
+		if (!EVENT_TEXT_FIELDS.includes(id) && id !== 'enabled') return;
 
 		if (id === 'enabled') {
-			this.setState({ enabled: e.target.checked });
+			if (typeof target.checked !== 'boolean') return;
+			this.setState({ enabled: target.checked });
 		} else {
-			this.setState({ [id]: val });
+			if (typeof target.value !== 'string') return;
+
+			if (
+				(id === 'event_group' && !EVENT_GROUPS.has(target.value)) ||
+				(id === 'event_type' && target.value !== EMPTY_VALUE && !EVENT_TYPES.has(target.value))
+			) {
+				return;
+			}
+			this.setState({ [id]: target.value });
 		}
 
 		if (id === 'event_group') {
-			this.setState({ event_type: '' });
-			this.onChangeType('');
-
-			this.onChangeGroup(val);
+			this.setState({ event_type: EMPTY_VALUE });
+			this.onChangeType(EMPTY_VALUE);
+			this.onChangeGroup(target.value);
 		} else if (id === 'event_type') {
-			this.onChangeType(val);
+			this.onChangeType(target.value);
 		}
 
 		this.setActiveClass();
@@ -142,7 +234,7 @@ class Event extends React.Component {
 	onChangeGroup = (event_group) => {
 		// show the group opts
 		const elEventType = this.elEventType.current;
-		if (!elEventType) return;
+		if (!elEventType?.options) return;
 
 		Array.from(elEventType.options).forEach(function (opt_element) {
 			let opt_group = opt_element.dataset.group;
@@ -155,38 +247,30 @@ class Event extends React.Component {
 	};
 
 	setAvailableTypes = (elementRef) => {
-		if (!elementRef) return;
+		if (!elementRef?.options) return;
 
 		// set the available options
-		const account1 = this.props.account_names.length > 0;
-		const account2 = this.props.account_names.length > 1;
-		const loan1 = this.props.loan_names ? this.props.loan_names.length > 0 : false;
-		const property1 = this.props.property_names.length > 0;
-		const property_to_buy = this.props.property_names.filter((obj) => !obj.enabled).length;
+		const accounts = getOptionItems(this.props.account_names);
+		const properties = getOptionItems(this.props.property_names);
+		const availability = {
+			account1: accounts.length > 0,
+			account2: accounts.length > 1,
+			loan1: Array.isArray(this.props.loan_names) && this.props.loan_names.length > 0,
+			property1: properties.length > 0,
+			property_to_buy: properties.some((property) => !property.enabled),
+		};
 
-		Array.from(elementRef.options).forEach(function (opt_element) {
-			let opt_requires = opt_element.dataset.requires;
-
-			if (opt_requires === 'account1' && !account1) {
-				opt_element.setAttribute('disabled', true);
-			}
-			if (opt_requires === 'account2' && !account2) {
-				opt_element.setAttribute('disabled', true);
-			}
-			if (opt_requires === 'loan1' && !loan1) {
-				opt_element.setAttribute('disabled', true);
-			}
-			if (opt_requires === 'property1' && !property1) {
-				opt_element.setAttribute('disabled', true);
-			}
-			if (opt_requires === 'property_to_buy' && !property_to_buy) {
-				opt_element.setAttribute('disabled', true);
+		Array.from(elementRef.options).forEach((option) => {
+			const requirement = option.dataset.requires;
+			if (Object.prototype.hasOwnProperty.call(availability, requirement)) {
+				option.disabled = !availability[requirement];
 			}
 		});
 	};
 
 	onChangeType = (event_type) => {
 		const elContainer = this.elContainer.current;
+		if (!elContainer) return;
 
 		elContainer.querySelectorAll('input,select').forEach(function (elem) {
 			elem.removeAttribute('required');
@@ -203,7 +287,7 @@ class Event extends React.Component {
 			this.elNumYears,
 			this.elNumMonths,
 		];
-		allElements.forEach((el) => el.current.classList.add('hide'));
+		allElements.forEach((el) => el.current?.classList.add('hide'));
 
 		// Get the configuration for the selected event type
 		const config = eventTypeConfig[event_type];
@@ -211,16 +295,20 @@ class Event extends React.Component {
 		if (config) {
 			// Show the relevant elements
 			config.elements.forEach((el) => {
-				this[el].current.classList.remove('hide');
-				this[el].current.querySelectorAll('input,select').forEach(function (elem) {
+				const element = this[el]?.current;
+				if (!element) return;
+				element.classList.remove('hide');
+				element.querySelectorAll('input,select').forEach(function (elem) {
 					elem.setAttribute('required', true);
 				});
 			});
 
 			// Set the amount description
-			if (config.amountDesc && this.elAmount.current) {
-				this.elAmount.current.querySelector('span').innerHTML = config.amountDesc;
-				this.elAmount.current.querySelector('input').dataset.title = config.amountDesc;
+			if (config.amountDesc) {
+				const amountLabel = this.elAmount.current?.querySelector('span');
+				const amountInput = this.elAmount.current?.querySelector('input');
+				if (amountLabel) amountLabel.textContent = config.amountDesc;
+				if (amountInput) amountInput.dataset.title = config.amountDesc;
 			}
 		}
 
@@ -228,15 +316,18 @@ class Event extends React.Component {
 	};
 
 	setActiveClass = () => {
-		this.props.setOthersInactive();
+		if (typeof this.props.setOthersInactive === 'function') this.props.setOthersInactive();
 
 		const elMain = this.elMain.current;
+		if (!elMain) return;
 		elMain.classList.add('active');
 
 		PlannerUtils().clearWarnings();
 	};
 
 	render() {
+		const accounts = getOptionItems(this.props.account_names);
+		const properties = getOptionItems(this.props.property_names);
 		const msg_elem = 'event_message' + this.props.num;
 
 		return (
@@ -396,7 +487,7 @@ class Event extends React.Component {
 								{' '}
 								Property: &nbsp;
 								<select data-key="event" data-id="event_property" onChange={this.onChangeStored} value={this.state.event_property} required>
-									{this.props.property_names.map((item) => (
+									{properties.map((item) => (
 										<option key={item.id} value={item.id}>
 											{' '}
 											{item.name}{' '}
@@ -417,18 +508,18 @@ class Event extends React.Component {
 									value={this.state.event_account_from}
 									required
 								>
-									{this.props.account_names.map((item) => (
+									{accounts.map((item) => (
 										<option key={item.id} value={item.id}>
 											{' '}
 											{item.name}{' '}
 										</option>
 									))}
-									{this.props.account_names.length > 2 && this.state.event_type === 'cash_transfer' && (
+									{accounts.length > 2 && this.state.event_type === 'cash_transfer' && (
 										<option key="all" value={'All'}>
 											All
 										</option>
 									)}
-									{this.props.account_names.length > 1 && this.state.event_type === 'overpayment' && (
+									{accounts.length > 1 && this.state.event_type === 'overpayment' && (
 										<option disabled key="any" value={'Any'}>
 											Any
 										</option>
@@ -442,7 +533,7 @@ class Event extends React.Component {
 								{' '}
 								To Account: &nbsp;
 								<select data-key="event" data-id="event_account_to" onChange={this.onChangeStored} value={this.state.event_account_to} required>
-									{this.props.account_names.map((item) => (
+									{accounts.map((item) => (
 										<option key={item.id} value={item.id}>
 											{' '}
 											{item.name}{' '}
@@ -452,12 +543,11 @@ class Event extends React.Component {
 							</label>
 						</li>
 
-						<li>
+						<li ref={this.elAmount} className="hide">
 						<NumberInput
 							data-id="event_amount"
 							title="Amount"
 							required="required"
-							ref={this.elAmount}
 							inputChangeHandler={this.inputChangeHandler}
 							val={this.state.event_amount}
 						/>

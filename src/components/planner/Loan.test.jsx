@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Loan from './Loan.jsx';
 
@@ -9,6 +9,7 @@ const accounts = [
 ];
 
 beforeEach(() => localStorage.clear());
+afterEach(() => vi.restoreAllMocks());
 
 function renderLoan(removeLoan = vi.fn()) {
   render(
@@ -38,6 +39,56 @@ describe('Loan', () => {
     expect(screen.getByLabelText(/Account From/)).toHaveValue('2');
     expect(screen.getByLabelText(/Monthly Payment/)).toHaveValue('250');
     expect(screen.getByLabelText(/Total Loan Amount/)).toHaveValue('6,000');
+  });
+
+  it('falls back to defaults when saved JSON is malformed', () => {
+    localStorage.setItem('loan1', '{');
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    renderLoan();
+
+    expect(screen.getByRole('textbox', { name: 'Loan 1 name' })).toHaveValue('');
+    expect(screen.getByLabelText(/Account From/)).toHaveValue('1');
+    expect(warning).toHaveBeenCalledWith('Could not load saved loan: loan1', expect.any(SyntaxError));
+  });
+
+  it('normalizes invalid saved fields before rendering', () => {
+    localStorage.setItem(
+      'loan1',
+      JSON.stringify({
+        loan_name: null,
+        account_from: {},
+        monthly_payment: 250,
+        num_months: [],
+        loan_amount: null,
+      }),
+    );
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    renderLoan();
+
+    expect(screen.getByRole('textbox', { name: 'Loan 1 name' })).toHaveValue('');
+    expect(screen.getByLabelText(/Account From/)).toHaveValue('1');
+    expect(screen.getByLabelText(/Monthly Payment/)).toHaveValue('250');
+    expect(screen.getByLabelText(/Number of Months/)).toHaveValue(null);
+    expect(screen.getByLabelText(/Total Loan Amount/)).toHaveValue('');
+    expect(warning).not.toHaveBeenCalled();
+  });
+
+  it('recalculates safely when saved numeric fields are invalid', () => {
+    localStorage.setItem(
+      'loan1',
+      JSON.stringify({
+        monthly_payment: '-',
+        num_months: 'not-a-number',
+      }),
+    );
+
+    renderLoan();
+    fireEvent.change(screen.getByRole('textbox', { name: 'Loan 1 name' }), { target: { value: 'Car loan' } });
+
+    expect(screen.getByLabelText(/Total Loan Amount/)).toHaveValue('0');
+    expect(JSON.parse(localStorage.getItem('loan1')).loan_amount).toBe('0');
   });
 
   it('recalculates the loan amount from monthly payment and term', async () => {

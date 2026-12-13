@@ -1,19 +1,49 @@
+import classes from './Content.module.css';
+
+const HOME_CONTENT_ID = 'home1';
+const HOME_CONTENT = {
+  productName: 'Predict your finances',
+  description:
+    'based on your current balances, rate of savings, loans and mortgages.',
+  instructionsHeading: 'How to use Finance Planner',
+  steps: [
+    {
+      title: 'Enter your finances',
+      description: 'Add bank balances, savings amounts, loans and properties.',
+    },
+    {
+      title: 'Set up your plan',
+      description: 'Select time periods and give your plan a name and description.',
+    },
+    {
+      title: 'Explore your reports',
+      description:
+        'View financial projections in a table and export reports as CSV or HTML.',
+    },
+    {
+      title: 'Compare scenarios',
+      description: 'Adjust assumptions and review scenario comparisons.',
+    },
+  ],
+};
+
 function Content({ contentid }) {
-  if (contentid !== 'home1') return null;
+  if (contentid !== HOME_CONTENT_ID) return null;
 
   return (
     <div>
       <p>
-        <strong>Finance Planner</strong> enables you to predict your finances, based on your current rate of savings and mortgages.
+        <strong>{HOME_CONTENT.productName}</strong> {HOME_CONTENT.description}
       </p>
-      <p>How to use Finance Planner</p>
-      <ul>
-        <li>Enter starting details for bank accounts, loans/payment plans and properties</li>
-        <li>Create scheduled future cash transfers, remortgages, overpayments, settling a mortgage, buying/selling of property</li>
-        <li>View a summary of financial outcome or view monthly figures as a table</li>
-        <li>Download table of monthly figures to CSV/Excel</li>
-        <li>Save and compare plans</li>
-      </ul>
+      <p>{HOME_CONTENT.instructionsHeading}</p>
+      <div className={classes.steps}>
+        {HOME_CONTENT.steps.map(({ title, description }) => (
+          <article className={classes.step} key={title}>
+            <h2>{title}</h2>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
     </div>
   );
 }

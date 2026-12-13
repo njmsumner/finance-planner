@@ -62,3 +62,31 @@ describe('ToolsPanel accumulation calculator', () => {
     expect(form.querySelector('#accumulated_amount')).toHaveValue('1,254');
   });
 });
+
+describe('ToolsPanel saved shared data', () => {
+  it('uses defaults for invalid field values and preserves valid saved values', () => {
+    localStorage.setItem('tool_Panel', JSON.stringify({
+      loan_amount: { value: '1000' },
+      interest_rate: '4.5',
+      monthly_payment: null,
+      amount: ['1000'],
+      rate: '3',
+    }));
+
+    render(
+      <main>
+        <ToolsPanel />
+      </main>,
+    );
+
+    const mortgageForm = screen.getByRole('heading', { name: 'Mortgage Payment Calculator' }).closest('form');
+    const amortizationForm = screen.getByRole('heading', { name: 'Amortization Calculator' }).closest('form');
+    const accumulationForm = screen.getByRole('heading', { name: 'Accumulation Calculator' }).closest('form');
+
+    expect(mortgageForm.querySelector('[data-id="loan_amount"]')).toHaveValue('');
+    expect(mortgageForm.querySelector('[data-id="interest_rate"]')).toHaveValue(4.5);
+    expect(amortizationForm.querySelector('[data-id="monthly_payment"]')).toHaveValue('');
+    expect(accumulationForm.querySelector('[data-id="amount"]')).toHaveValue('');
+    expect(accumulationForm.querySelector('[data-id="rate"]')).toHaveValue(3);
+  });
+});

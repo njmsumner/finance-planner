@@ -3,34 +3,69 @@ import { Utils } from "../utils/utils.js";
 import { PlannerUtils } from "../utils/planner-utils.js";
 import classes from "../components/planner/Planner.module.css";
 
-function ResultsPage() {
-	let html = "Results not calculated";
-	let statusTxt = "Ready";
-	let hideStatusCls = "";
+const STORAGE_KEYS = {
+	resultsHtml: "results_html",
+	dataEnd: "data_end",
+};
+const RESULTS_NOT_CALCULATED = "Results not calculated";
+const READY_STATUS = "Ready";
+const SUCCESS_STATUS = "Success";
+const FAILED_STATUS_PREFIX = "Failed: ";
+const STATUS_UNAVAILABLE = "Failed: Results status unavailable";
+const HIDDEN_CLASS_NAME = "hide";
+const PLANNER_MENU_ID = "menu_planner";
+const INVALID_RESULTS_STATUS_WARNING = "Calculation result status is missing or invalid.";
+const INVALID_RESULTS_JSON_WARNING = "Could not parse calculation result status.";
+const MISSING_PLANNER_MENU_WARNING = "Could not find the planner menu item.";
 
-	const results_html = localStorage.getItem("results_html");
-	if (results_html) {
-		html = results_html;
-
-		const data_end = JSON.parse(localStorage.getItem("data_end"));
-		if (localStorage.getItem("data_end")) {
-			const failedMsg = data_end.failedMsg;
-			statusTxt = failedMsg === "" ? "Success" : "Failed: " + failedMsg;
-		}
-	} else {
-		hideStatusCls = "hide";
+function getResultsStatus(dataEndJson) {
+	if (typeof dataEndJson !== "string" || dataEndJson.length === 0) {
+		console.warn(INVALID_RESULTS_STATUS_WARNING);
+		return STATUS_UNAVAILABLE;
 	}
 
-	const scenario_name = PlannerUtils().getPlanName();
+	let dataEnd;
+	try {
+		dataEnd = JSON.parse(dataEndJson);
+	} catch (error) {
+		console.warn(INVALID_RESULTS_JSON_WARNING, error);
+		return STATUS_UNAVAILABLE;
+	}
+
+	if (
+		!dataEnd ||
+		typeof dataEnd !== "object" ||
+		Array.isArray(dataEnd) ||
+		typeof dataEnd.failedMsg !== "string"
+	) {
+		console.warn(INVALID_RESULTS_STATUS_WARNING);
+		return STATUS_UNAVAILABLE;
+	}
+
+	return dataEnd.failedMsg === "" ? SUCCESS_STATUS : FAILED_STATUS_PREFIX + dataEnd.failedMsg;
+}
+
+function ResultsPage() {
+	const resultsHtml = localStorage.getItem(STORAGE_KEYS.resultsHtml);
+	const hasResults = Boolean(resultsHtml);
+	const html = hasResults ? resultsHtml : RESULTS_NOT_CALCULATED;
+	const statusText = hasResults ? getResultsStatus(localStorage.getItem(STORAGE_KEYS.dataEnd)) : READY_STATUS;
+	const statusClassName = hasResults ? "" : HIDDEN_CLASS_NAME;
+	const scenarioName = PlannerUtils().getPlanName();
 
 	function gotoPlanner() {
-		document.getElementById("menu_planner").click();
+		const plannerMenu = document.getElementById(PLANNER_MENU_ID);
+		if (!plannerMenu) {
+			console.warn(MISSING_PLANNER_MENU_WARNING);
+			return;
+		}
+		plannerMenu.click();
 	}
 
 	return (
 		<div>
 			<section id="results_section">
-				<h1>{scenario_name}</h1>
+				<h1>{scenarioName}</h1>
 				<Card>
 					<div className="panelWide">
 						<div id="results" className={classes.article} dangerouslySetInnerHTML={{ __html: html }} />
@@ -56,9 +91,9 @@ function ResultsPage() {
 				</Card>
 			</section>
 
-			<div className={hideStatusCls}>
+			<div className={statusClassName}>
 				<Card>
-					<div id="statusbar">{statusTxt}</div>
+					<div id="statusbar">{statusText}</div>
 				</Card>
 			</div>
 
