@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import MortgagePaymentTool from './MortgagePaymentTool';
-import AmortizationTool from './AmortizationTool';
-import AccumulationTool from './AccumulationTool';
 import { readJson, writeJson } from '../../utils/storage.js';
+import AccumulationTool from './AccumulationTool';
+import AmortizationTool from './AmortizationTool';
+import MortgagePaymentTool from './MortgagePaymentTool';
 
 const STORAGE_KEY = 'tool_Panel';
 const DEFAULTS_VERSION_KEY = 'tool_defaults_version';
@@ -72,7 +72,7 @@ function ToolsPanel() {
 
     const updates = {};
     for (const key of SHARED_DATA_KEYS) {
-      if (Object.prototype.hasOwnProperty.call(nextData, key) && isSharedValue(nextData[key])) {
+      if (Object.hasOwn(nextData, key) && isSharedValue(nextData[key])) {
         updates[key] = nextData[key];
       }
     }

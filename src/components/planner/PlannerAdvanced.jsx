@@ -92,7 +92,7 @@ function parseStoredObject(key, warning) {
 
 function isPositiveAmount(value) {
 	if (typeof value !== 'string' && typeof value !== 'number') return false;
-	const normalizedValue = String(value).replace(/,/g, '').trim();
+	const normalizedValue = String(value).replaceAll(",", '').trim();
 	if (!/^-?(?:\d+\.?\d*|\.\d+)$/.test(normalizedValue)) return false;
 
 	const amount = Number(normalizedValue);
@@ -100,7 +100,7 @@ function isPositiveAmount(value) {
 }
 
 function parseIntegerId(value) {
-	if (value === '' || value === null || typeof value === 'undefined') return null;
+	if (value === '' || value === null || value === undefined) return null;
 	const id = Number(value);
 	return Number.isInteger(id) ? id : null;
 }
@@ -142,7 +142,7 @@ class PlannerAdvanced extends React.Component {
 		}
 	}
 
-	componentDidUpdate(prevProps, prevState) {
+	componentDidUpdate(_prevProps, prevState) {
 		if (prevState !== this.state) {
 			localStorage.setItem(ADVANCED_STORAGE_KEY, JSON.stringify(this.state));
 
@@ -213,7 +213,7 @@ class PlannerAdvanced extends React.Component {
 		}
 	};
 
-	setOthersInactive = (e) => {
+	setOthersInactive = () => {
 		const elems = document.querySelectorAll('.panelitem.active');
 		elems.forEach(function (elem) {
 			elem.classList.remove('active');
@@ -406,7 +406,7 @@ class PlannerAdvanced extends React.Component {
 		this.removeEventKey(key, true);
 	};
 
-	removeAll = (e) => {
+	removeAll = () => {
 		const events = Array.isArray(this.state.events) ? this.state.events : [];
 		if (!window.confirm('Delete All Events? ' + events.length)) return;
 		for (const element of events) {
@@ -432,13 +432,13 @@ class PlannerAdvanced extends React.Component {
 
 			if (
 				this.state.account_filter &&
-				parseInt(this.state.account_filter) !== parseInt(eventData.event_account_from) &&
-				parseInt(this.state.account_filter) !== parseInt(eventData.event_account_to)
+				Number.parseInt(this.state.account_filter) !== Number.parseInt(eventData.event_account_from) &&
+				Number.parseInt(this.state.account_filter) !== Number.parseInt(eventData.event_account_to)
 			) {
 				return false;
 			}
 
-			if (this.state.property_filter && parseInt(this.state.property_filter) !== parseInt(eventData.event_property)) {
+			if (this.state.property_filter && Number.parseInt(this.state.property_filter) !== Number.parseInt(eventData.event_property)) {
 				return false;
 			}
 

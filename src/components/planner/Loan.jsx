@@ -1,7 +1,7 @@
 import React from 'react';
+import { Utils } from '../../utils/utils.js';
 import NumberInput from '../ui/NumberInput';
 import SelectFromList from '../ui/SelectFromList';
-import { Utils } from '../../utils/utils.js';
 import classes from './Planner.module.css';
 
 const LOAN_ID_PREFIX = 'loan';
@@ -108,7 +108,7 @@ class Loan extends React.Component {
 		this.setState(loadSavedLoan(this.loanId, this.defaultState));
 	}
 
-	componentDidUpdate(prevProps, prevState) {
+	componentDidUpdate(_prevProps, prevState) {
 		if (prevState === this.state) return;
 
 		try {

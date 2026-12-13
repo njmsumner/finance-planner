@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { describe, expect, it } from 'vitest';
 import Layout from './Layout.jsx';
 
 function renderLayout(children, initialEntries = ['/']) {

@@ -1,8 +1,8 @@
 import React from 'react';
-import { Utils } from '../../utils/utils.js';
-import { PlannerUtils } from '../../utils/planner-utils.js';
 import { DateUtils } from '../../utils/date-utils.js';
+import { PlannerUtils } from '../../utils/planner-utils.js';
 import { clearSavedPlans } from '../../utils/storage.js';
+import { Utils } from '../../utils/utils.js';
 import classes from './Planner.module.css';
 
 const DEFAULT_SORT_ORDER = 'scenario_name';
@@ -112,7 +112,7 @@ class Scenarios extends React.Component {
 		this.loadPlansFromCfg(sortOrder);
 	}
 
-	componentDidUpdate(prevProps, prevState) {
+	componentDidUpdate(_prevProps, prevState) {
 		if (prevState !== this.state) {
 			// save to storage
 			localStorage.setItem('sortOrder', this.state.sortOrder);
@@ -172,11 +172,11 @@ class Scenarios extends React.Component {
 		return plan;
 	};
 
-	import = (e) => {
+	import = () => {
 		window.location.href = '/finance-planner/import';
 	};
 
-	exportAll = (e) => {
+	exportAll = () => {
 		const plans = getSavedPlanEntries().map(({ plan }) => plan);
 		const json = JSON.stringify(plans, null, 2);
 		Utils().triggerDownload('application/json', json, 'plans.json');
@@ -223,14 +223,14 @@ class Scenarios extends React.Component {
 		}
 	};
 
-	newPlan = (e) => {
+	newPlan = () => {
 		PlannerUtils().cleanStorage();
 		document.getElementById('menu_planner').click();
 	};
 
 	loadPlan = (e) => {
 		let elem = e.target;
-		if (typeof elem === 'undefined') return;
+		if (elem === undefined) return;
 
 		if (elem.tagName === 'BUTTON') {
 			if (elem.dataset.action === 'del') {
@@ -239,12 +239,12 @@ class Scenarios extends React.Component {
 		}
 		let id = elem.dataset.id;
 
-		if (typeof id === 'undefined') {
+		if (id === undefined) {
 			elem = elem.parentElement;
 			id = elem.dataset.id;
 		}
 
-		if (typeof id !== 'undefined') {
+		if (id !== undefined) {
 			this.loadPlanKey(id);
 		}
 	};
@@ -323,7 +323,7 @@ class Scenarios extends React.Component {
 						{Utils().formatNumber(item.result_data.data_end.gain_month)}
 					</p>
 					<p> {item.user.description}</p>
-					{typeof item.result_data.failedMsg !== 'undefined' && item.result_data.failedMsg !== '' && (
+					{item.result_data.failedMsg !== undefined && item.result_data.failedMsg !== '' && (
 						<div className="error_message_container">
 							<div className="error_message">{item.result_data.failedMsg}</div>
 						</div>

@@ -86,7 +86,7 @@ class PlannerForm extends React.Component {
 
 	eventProcessConfig = {
 		target_total_balance: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (data, event, total_balance, amt, _accTo, _accFrom, propObj) => {
 				const hasError = total_balance <= amt;
 				const statusImg = hasError ? 'error' : 'info';
 				this.addMessage(data, statusImg, PlannerUtils().getEventName(event), event.event_date);
@@ -94,7 +94,7 @@ class PlannerForm extends React.Component {
 			},
 		},
 		target_total: {
-			process: (data, event, total, amt, accTo, accFrom, propObj) => {
+			process: (data, event, total, amt, _accTo, _accFrom, propObj) => {
 				const hasError = total <= amt;
 				const statusImg = hasError ? 'error' : 'info';
 				this.addMessage(data, statusImg, PlannerUtils().getEventName(event), event.event_date);
@@ -102,7 +102,7 @@ class PlannerForm extends React.Component {
 			},
 		},
 		target_property_own: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (data, event, _total_balance, _amt, accTo, accFrom, propObj) => {
 				const hasError = propObj.loan_amount > 0;
 				const statusImg = hasError ? 'error' : 'info';
 				this.addMessage(data, statusImg, event.event_type_name + ' ' + propObj.property_name, event.event_date);
@@ -110,28 +110,28 @@ class PlannerForm extends React.Component {
 			},
 		},
 		cash_payment: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (_data, _event, total_balance, amt, accTo, accFrom, propObj) => {
 				if (accFrom) {
 					accFrom.balance -= amt;
 				}
 			},
 		},
 		cash_receipt: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (_data, _event, total_balance, amt, accTo, accFrom, propObj) => {
 				if (accTo) {
 					accTo.balance += amt;
 				}
 			},
 		},
 		cash_transfer: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (data, event, _total_balance, amt, accTo, accFrom) => {
 				const accIdTo = event.event_account_to;
 				const accIdFrom = event.event_account_from;
 
 				if (accIdFrom === 'All') {
 					for (let i in data.accounts) {
 						const acc = data.accounts[i];
-						if (parseInt(acc.num) !== parseInt(accIdTo)) {
+						if (Number.parseInt(acc.num) !== Number.parseInt(accIdTo)) {
 							transferCash(event.event_transfer_type, accTo, acc, amt);
 						}
 					}
@@ -142,28 +142,28 @@ class PlannerForm extends React.Component {
 		},
 		// Add other event types here...
 		change_save_rate: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (_data, _event, total_balance, amt, accTo, accFrom, propObj) => {
 				if (accTo) {
 					accTo.save_rate += amt;
 				}
 			},
 		},
 		start_payment_plan: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (_data, _event, total_balance, amt, accTo, accFrom, propObj) => {
 				if (accFrom) {
 					accFrom.save_rate -= amt;
 				}
 			},
 		},
 		stop_payment_plan: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (_data, _event, total_balance, amt, accTo, accFrom, propObj) => {
 				if (accFrom) {
 					accFrom.save_rate += amt;
 				}
 			},
 		},
 		remortgage: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (data, event, _total_balance, _amt, accTo, accFrom, propObj) => {
 				if (!propObj.enabled) {
 					this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
 				} else if (propObj.loan_amount <= 0) {
@@ -172,8 +172,8 @@ class PlannerForm extends React.Component {
 					const prev_monthly_payment = propObj.monthly_payment;
 
 					// pmt
-					let monthly_payment = parseInt(
-						Utils().PMT(event.event_interest / 1200, 12 * parseInt(event.num_years), parseInt(propObj.loan_amount), 0, 0)
+					let monthly_payment = Number.parseInt(
+						Utils().PMT(event.event_interest / 1200, 12 * Number.parseInt(event.num_years), Number.parseInt(propObj.loan_amount), 0, 0)
 					);
 					propObj.monthly_payment = monthly_payment;
 
@@ -183,7 +183,7 @@ class PlannerForm extends React.Component {
 			},
 		},
 		overpayment: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (data, event, _total_balance, amt, _accTo, accFrom, propObj) => {
 				if (!propObj.enabled) {
 					this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
 				} else if (propObj.loan_amount <= 0) {
@@ -197,7 +197,7 @@ class PlannerForm extends React.Component {
 			},
 		},
 		overpayment_plan: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (data, event, _total_balance, amt, _accTo, accFrom, propObj) => {
 				if (!propObj.enabled) {
 					this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
 				} else if (propObj.loan_amount <= 0) {
@@ -213,7 +213,7 @@ class PlannerForm extends React.Component {
 			},
 		},
 		settle_mortgage: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (data, event, _total_balance, _amt, accTo, accFrom, propObj) => {
 				if (!propObj.enabled) {
 					this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
 				} else if (propObj.loan_amount <= 0) {
@@ -224,7 +224,7 @@ class PlannerForm extends React.Component {
 			},
 		},
 		revalue_property: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (data, event, _total_balance, amt, _accTo, accFrom, propObj) => {
 				if (!propObj.enabled) {
 					this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
 				} else {
@@ -241,13 +241,13 @@ class PlannerForm extends React.Component {
 			},
 		},
 		sell_property: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (data, event, _total_balance, _amt, accTo, accFrom, propObj) => {
 				if (!propObj.enabled) {
 					this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
 				} else if (propObj.property_value <= 0) {
 					this.addMessage(data, 'error', 'Property already sold ' + event.event_desc);
 				} else {
-					const sale_price = parseInt(event.event_amount);
+					const sale_price = Number.parseInt(event.event_amount);
 					accTo.balance += sale_price;
 					propObj.property_value = 0;
 					propObj.value_increase = 0;
@@ -267,7 +267,7 @@ class PlannerForm extends React.Component {
 			},
 		},
 		let_property: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (data, event, _total_balance, amt, accTo, _accFrom, propObj) => {
 				if (!propObj.enabled) {
 					this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
 				} else if (propObj.property_value <= 0) {
@@ -283,7 +283,7 @@ class PlannerForm extends React.Component {
 			},
 		},
 		let_property_stop: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (data, event, _total_balance, _amt, accTo, accFrom, propObj) => {
 				if (!propObj.enabled) {
 					this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
 				} else if (propObj.property_value <= 0) {
@@ -295,7 +295,7 @@ class PlannerForm extends React.Component {
 			},
 		},
 		buy_property: {
-			process: (data, event, total_balance, amt, accTo, accFrom, propObj) => {
+			process: (data, event, _total_balance, amt, _accTo, accFrom, propObj) => {
 				if (propObj.enabled) {
 					this.addMessage(data, 'error', 'Property already purchased ' + event.event_desc);
 				} else if (accFrom.balance < amt) {
@@ -363,7 +363,7 @@ class PlannerForm extends React.Component {
 		Utils().enableEditDateFields();
 	}
 
-	componentDidUpdate = (prevProps, prevState) => {
+	componentDidUpdate = (_prevProps, prevState) => {
 		if (prevState !== this.state) {
 			const user = { ...this.state };
 			user.total_months = this.total_months;
@@ -468,7 +468,7 @@ class PlannerForm extends React.Component {
 		});
 	}
 
-	updateStats(trigger) {
+	updateStats(_trigger) {
 		// clr the input fields
 		const elems = document.querySelectorAll('input[data-type="info"]');
 		elems.forEach(function (elem) {
@@ -484,7 +484,7 @@ class PlannerForm extends React.Component {
 		this.startCalc(summary);
 	}
 
-	gotoStep1 = (event) => {
+	gotoStep1 = () => {
 		this.setState({ step: 'step1' });
 
 		this.resetEventData();
@@ -493,7 +493,7 @@ class PlannerForm extends React.Component {
 		this.useTimerForStats();
 	};
 
-	gotoStep2 = (event) => {
+	gotoStep2 = () => {
 		this.setState({ step: 'step2' });
 
 		this.resetEventData();
@@ -503,7 +503,7 @@ class PlannerForm extends React.Component {
 		PopupUtils().openPopup(e.target.dataset.help);
 	};
 
-	newScenario = (e) => {
+	newScenario = () => {
 		PlannerUtils().cleanStorage();
 
 		this.setDefState();
@@ -544,7 +544,7 @@ class PlannerForm extends React.Component {
 
 		for (const event of this.eventData.values()) {
 			const account_id = PlannerUtils().getAffected(event, 'account');
-			if (parseInt(account_id) === parseInt(key)) {
+			if (Number.parseInt(account_id) === Number.parseInt(key)) {
 				count++;
 			}
 		}
@@ -611,7 +611,7 @@ class PlannerForm extends React.Component {
 	addAllVals = (ary, key) => {
 		let sum = 0;
 		for (let i in ary) {
-			const val = parseInt(ary[i][key]);
+			const val = Number.parseInt(ary[i][key]);
 			sum += val;
 		}
 		return sum;
@@ -671,12 +671,12 @@ class PlannerForm extends React.Component {
 		switch (datatype) {
 			case 'currency':
 				if (val !== '') {
-					val = parseInt(val.replace(/,/g, ''));
+					val = Number.parseInt(val.replaceAll(",", ''));
 				}
 				break;
 			case 'percent':
 				if (val !== '') {
-					val = parseFloat(val);
+					val = Number.parseFloat(val);
 				}
 				break;
 			default:
@@ -720,8 +720,8 @@ class PlannerForm extends React.Component {
 			const panelMain = document.querySelector('#form1 div[data-id=main]');
 			data.user = this.getPanelInputs(panelMain);
 
-			this.max_months = data.user.max_months ? parseInt(data.user.max_months) : 0;
-			this.max_years = data.user.max_years ? parseInt(data.user.max_years) : 0;
+			this.max_months = data.user.max_months ? Number.parseInt(data.user.max_months) : 0;
+			this.max_years = data.user.max_years ? Number.parseInt(data.user.max_years) : 0;
 			this.total_months = Math.max(this.max_months, this.max_years * 12);
 
 			if (this.state.step === 'step2') {
@@ -746,7 +746,7 @@ class PlannerForm extends React.Component {
 	// --- processCalc helpers ---
 
 	initCalcFrame = (dataIn) => {
-		let data = JSON.parse(JSON.stringify(dataIn));
+		let data = structuredClone(dataIn);
 		data.counter++;
 		data.messages = [];
 
@@ -815,7 +815,7 @@ class PlannerForm extends React.Component {
 	};
 
 	updateGainsAndMinBalance = (data, prevTotal) => {
-		if (typeof prevTotal === 'undefined') {
+		if (prevTotal === undefined) {
 			data.gain_month = data.total_save + data.total_repayment_month;
 		} else {
 			data.gain_month = data.total - prevTotal;
@@ -855,7 +855,7 @@ class PlannerForm extends React.Component {
 	};
 
 	snapshotCalcFrame = (data, counter) => {
-		this.calcData[counter] = JSON.parse(JSON.stringify(data));
+		this.calcData[counter] = structuredClone(data);
 	};
 
 	processCalc = (dataIn) => {
@@ -881,7 +881,7 @@ class PlannerForm extends React.Component {
 	};
 
 	processLoan = (dataIn, counter, m) => {
-		const data = JSON.parse(JSON.stringify(dataIn));
+		const data = structuredClone(dataIn);
 		const loanObj = data.loans[m];
 		const loan_name = PlannerUtils().getItemName(loanObj);
 
@@ -915,7 +915,7 @@ class PlannerForm extends React.Component {
 	};
 
 	processProperty = (dataIn, counter, m) => {
-		let data = JSON.parse(JSON.stringify(dataIn));
+		let data = structuredClone(dataIn);
 		let propObj = data.properties[m];
 		if (m === 2) {
 			console.log('processProperty', propObj);
@@ -929,7 +929,7 @@ class PlannerForm extends React.Component {
 		}
 
 		if (propObj.enabled) {
-			propObj.value_increase = parseInt(Utils().monthlyIncrease(propObj.property_value, propObj.appreciation_rate));
+			propObj.value_increase = Number.parseInt(Utils().monthlyIncrease(propObj.property_value, propObj.appreciation_rate));
 			propObj = PlannerUtils().getLoanRates(propObj);
 			if (counter > 0) {
 				// update value
@@ -969,7 +969,7 @@ class PlannerForm extends React.Component {
 		if (!propObj.property_value || !propObj.loan_amount) {
 			propObj.ltv = 0;
 		} else {
-			propObj.ltv = parseInt((100 * parseInt(propObj.loan_amount)) / parseInt(propObj.property_value));
+			propObj.ltv = Number.parseInt((100 * parseInt(propObj.loan_amount)) / Number.parseInt(propObj.property_value));
 		}
 
 		if (counter === 0) {
@@ -1003,7 +1003,7 @@ class PlannerForm extends React.Component {
 	};
 
 	processEvent = (dataIn, event) => {
-		let data = JSON.parse(JSON.stringify(dataIn));
+		let data = structuredClone(dataIn);
 		const dt_counter = DateUtils().parseDMY(data.newDate);
 
 		if (event.enabled && !event.complete) {
@@ -1113,7 +1113,7 @@ class PlannerForm extends React.Component {
 
 	showCalc = (showResults) => {
 		const data_start = this.calcData[0];
-		const data_end = this.calcData[this.calcData.length - 1];
+		const data_end = this.calcData.at(-1);
 
 		localStorage.setItem('data_start', JSON.stringify(data_start));
 		localStorage.setItem('data_end', JSON.stringify(data_end));
@@ -1126,7 +1126,7 @@ class PlannerForm extends React.Component {
 
 		let gain_month = 0;
 		if (data_end.counter > 0) {
-			gain_month = parseInt(gain_total / data_end.counter);
+			gain_month = Number.parseInt(gain_total / data_end.counter);
 		}
 
 		// save config
@@ -1236,7 +1236,7 @@ class PlannerForm extends React.Component {
 	buildRowCells = (key, i, id, tag, className, agg) => {
 		let row = '';
 		for (let month = 0; month < this.calcData.length; month++) {
-			let data = JSON.parse(JSON.stringify(this.calcData[month]));
+			let data = structuredClone(this.calcData[month]);
 
 			data = this.prepareMessageAggregation(data, month, id, agg);
 
@@ -1297,8 +1297,8 @@ class PlannerForm extends React.Component {
 					if (typeof val === 'number') {
 						val = val.toFixed(2) || 0;
 					} else if (typeof val === 'string') {
-						val = parseFloat(val);
-						if (isNaN(val)) {
+						val = Number.parseFloat(val);
+						if (Number.isNaN(val)) {
 							val = 0;
 						}
 					} else {
@@ -1306,7 +1306,7 @@ class PlannerForm extends React.Component {
 					}
 				} else {
 					if (val?.toString().indexOf('.') > -1) {
-						val = parseInt(val);
+						val = Number.parseInt(val);
 					}
 					val = Utils().formatNumber(val);
 				}
@@ -1322,7 +1322,7 @@ class PlannerForm extends React.Component {
 
 	createHoverImg = (imgFile, title, month) => {
 		const img = this.createImg(imgFile, '', month);
-		const titleText = title.replace(/\n/g, '<br>');
+		const titleText = title.replaceAll("\n", '<br>');
 
 		return `
 			<div class="tooltip">
@@ -1334,7 +1334,7 @@ class PlannerForm extends React.Component {
 		`;
 	};
 
-	createImg = (imgFile, title, month) => {
+	createImg = (imgFile, title) => {
 		const val =
 			'<img width="20" src="' + import.meta.env.BASE_URL + 'images/' + imgFile + '.png" title="' + title.trim() + '" alt="' + title.trim() + '" />';
 		return val;

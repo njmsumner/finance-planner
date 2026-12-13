@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import NumberInput from '../ui/NumberInput';
-import DataValue from '../ui/DataValue';
-import { Utils } from '../../utils/utils.js';
 import { calculateAccumulation, parseAmount } from '../../utils/finance-calculations.js';
 import { readJson, writeJson } from '../../utils/storage.js';
+import { Utils } from '../../utils/utils.js';
 import classes from '../planner/Planner.module.css';
+import DataValue from '../ui/DataValue';
+import NumberInput from '../ui/NumberInput';
 
 const STORAGE_KEY = 'tool_Accumulation';
 const EMPTY_VALUE = '';
@@ -12,7 +12,7 @@ const AMOUNT_FIELD = 'amount';
 const RATE_FIELD = 'rate';
 const YEAR_FIELD = 'num_years';
 const PAYMENT_FIELD = 'num_payments';
-const SHARED_DATA_FIELDS = [AMOUNT_FIELD, RATE_FIELD];
+const SHARED_DATA_FIELDS = new Set([AMOUNT_FIELD, RATE_FIELD]);
 const MONTHS_PER_YEAR = 12;
 const MAX_MONTHS = 999;
 const MAX_YEARS = Math.floor(MAX_MONTHS / MONTHS_PER_YEAR);
@@ -126,7 +126,7 @@ function AccumulationTool({ sharedData, handleChange }) {
   function updateShared(id, value) {
     if (
       typeof handleChange === 'function'
-      && SHARED_DATA_FIELDS.includes(id)
+      && SHARED_DATA_FIELDS.has(id)
       && typeof value === 'string'
     ) {
       handleChange({ ...safeSharedData, [id]: value });

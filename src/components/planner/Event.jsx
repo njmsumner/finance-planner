@@ -10,7 +10,7 @@ const EMPTY_VALUE = '';
 const INVALID_EVENT_WARNING = 'Could not load saved event: ';
 const EVENT_SAVE_WARNING = 'Could not save event: ';
 const EVENT_GROUPS = new Set(['', 'account', 'property', 'target']);
-const EVENT_TEXT_FIELDS = [
+const EVENT_TEXT_FIELDS = new Set([
 	'event_name',
 	'event_date',
 	'event_group',
@@ -23,7 +23,7 @@ const EVENT_TEXT_FIELDS = [
 	'event_interest',
 	'num_years',
 	'num_months',
-];
+]);
 
 function isRecord(value) {
 	return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -164,7 +164,7 @@ class Event extends React.Component {
 		this.useTimerForType();
 	};
 
-	componentDidUpdate(prevProps, prevState) {
+	componentDidUpdate(_prevProps, prevState) {
 		if (prevState === this.state) return;
 
 		try {
@@ -203,7 +203,7 @@ class Event extends React.Component {
 	onChangeStored = (e) => {
 		const target = e?.target;
 		const id = target?.dataset?.id;
-		if (!EVENT_TEXT_FIELDS.includes(id) && id !== 'enabled') return;
+		if (!EVENT_TEXT_FIELDS.has(id) && id !== 'enabled') return;
 
 		if (id === 'enabled') {
 			if (typeof target.checked !== 'boolean') return;
@@ -262,7 +262,7 @@ class Event extends React.Component {
 
 		Array.from(elementRef.options).forEach((option) => {
 			const requirement = option.dataset.requires;
-			if (Object.prototype.hasOwnProperty.call(availability, requirement)) {
+			if (Object.hasOwn(availability, requirement)) {
 				option.disabled = !availability[requirement];
 			}
 		});

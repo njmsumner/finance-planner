@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import NumberInput from '../ui/NumberInput';
-import DataValue from '../ui/DataValue';
-import { Utils } from '../../utils/utils.js';
 import { calculateMortgagePayment, parseAmount } from '../../utils/finance-calculations.js';
 import { readJson, writeJson } from '../../utils/storage.js';
+import { Utils } from '../../utils/utils.js';
 import classes from '../planner/Planner.module.css';
+import DataValue from '../ui/DataValue';
+import NumberInput from '../ui/NumberInput';
 
 const STORAGE_KEY = 'tool_MortgagePayment';
 const EMPTY_VALUE = '';

@@ -1,6 +1,6 @@
-import MainNavigation from './MainNavigation';
 import Popup from '../ui/Popup';
 import classes from './Layout.module.css';
+import MainNavigation from './MainNavigation';
 
 const POPUP_TITLE = 'Popup Title';
 

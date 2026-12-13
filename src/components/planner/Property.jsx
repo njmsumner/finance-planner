@@ -1,6 +1,6 @@
 import React from 'react';
-import NumberInput from '../ui/NumberInput';
 import DataValue from '../ui/DataValue';
+import NumberInput from '../ui/NumberInput';
 import classes from './Planner.module.css';
 
 const PROPERTY_ID_PREFIX = 'property';
@@ -99,7 +99,7 @@ class Property extends React.Component {
         this.setState(loadPropertyData(this.propertyId));
     }
 
-    componentDidUpdate(prevProps, prevState) {
+    componentDidUpdate(_prevProps, prevState) {
         if (prevState === this.state) return;
 
         try {

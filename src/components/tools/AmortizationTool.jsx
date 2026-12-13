@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import NumberInput from '../ui/NumberInput';
-import DataValue from '../ui/DataValue';
-import { Utils } from '../../utils/utils.js';
 import { DateUtils } from '../../utils/date-utils.js';
 import { calculateAmortization, parseAmount } from '../../utils/finance-calculations.js';
 import { readJson, writeJson } from '../../utils/storage.js';
+import { Utils } from '../../utils/utils.js';
 import classes from '../planner/Planner.module.css';
+import DataValue from '../ui/DataValue';
+import NumberInput from '../ui/NumberInput';
 
 const STORAGE_KEY = 'tool_Amortization';
 const EMPTY_VALUE = '';
@@ -15,7 +15,7 @@ const MONTHLY_PAYMENT_FIELD = 'monthly_payment';
 const YEAR_FIELD = 'num_years';
 const PAYMENT_FIELD = 'num_payments';
 const START_DATE_FIELD = 'start_date';
-const SHARED_DATA_FIELDS = [LOAN_AMOUNT_FIELD, INTEREST_RATE_FIELD, MONTHLY_PAYMENT_FIELD];
+const SHARED_DATA_FIELDS = new Set([LOAN_AMOUNT_FIELD, INTEREST_RATE_FIELD, MONTHLY_PAYMENT_FIELD]);
 const MONTHS_PER_YEAR = 12;
 const MAX_ANNUAL_RATE = 100;
 const MAX_MONTHS = 999;
@@ -159,7 +159,7 @@ function AmortizationTool({ sharedData, handleChange }) {
   );
 
   function updateShared(id, value) {
-    if (typeof handleChange === 'function' && SHARED_DATA_FIELDS.includes(id)) {
+    if (typeof handleChange === 'function' && SHARED_DATA_FIELDS.has(id)) {
       handleChange({ ...safeSharedData, [id]: value });
     }
   }

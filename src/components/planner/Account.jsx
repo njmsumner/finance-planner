@@ -69,7 +69,7 @@ class Account extends React.Component {
     this.setState(loadSavedAccount(this.accountId));
   }
 
-  componentDidUpdate(prevProps, prevState) {
+  componentDidUpdate(_prevProps, prevState) {
     if (prevState !== this.state) {
       localStorage.setItem(this.accountId, JSON.stringify(this.state));
     }
