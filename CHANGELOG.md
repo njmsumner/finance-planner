@@ -13,8 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and a property, while preserving existing saved plans.
 - Added sample starting values to the mortgage, amortization, and accumulation
   calculators, including a one-time migration for previously blank inputs.
-- Replaced the homepage instruction list with four cards introducing financial
-  setup, plan details, reports and exports, and scenario comparisons.
+- Added a grouped Quick Add menu for creating account, property, and target
+  events with the event type preselected.
+- Replaced the homepage instruction list with a four-step guide and planner
+  link covering financial setup, events, reports, exports, and saved-plan comparisons.
 
 ### Changed
 

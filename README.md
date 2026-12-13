@@ -34,7 +34,7 @@ Vitest uses the `vmThreads` pool to reuse jsdom per worker while retaining per-f
 ## Main workflows
 
 - Enter accounts, loans and property in the Planner.
-- Schedule transfers, payment plans, mortgage changes, property purchases/sales and other events.
+- Schedule account, property and target events; use Quick Add to start an event with its type selected.
 - Calculate monthly results, inspect detailed rows, and export CSV or HTML.
 - Save, compare, import and export plans from Plans.
 - Use the mortgage payment, amortization and accumulation calculators in Tools.
