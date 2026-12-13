@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import PlannerAdvanced from './PlannerAdvanced.jsx';
 
 beforeEach(() => {
@@ -58,6 +58,26 @@ describe('PlannerAdvanced', () => {
 
 		expect(previousEvents).toEqual([]);
 		expect(planner.state.events).toEqual([1]);
+	});
+
+	it('renders a new event when Add is clicked', () => {
+		localStorage.setItem('advanced', JSON.stringify({ events: [] }));
+		localStorage.setItem(
+			'user',
+			JSON.stringify({ scenario_name: 'Plan', startdate: '2025-01-01', max_months: 12, accounts: [], properties: [] }),
+		);
+
+		render(
+			<main>
+				<PlannerAdvanced togglePaneEdit={() => {}} />
+				<div id="statusbar" />
+			</main>,
+		);
+
+		fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+
+		expect(screen.getByLabelText('Event 1 name')).toBeInTheDocument();
+		expect(JSON.parse(localStorage.getItem('event1'))).toEqual(expect.objectContaining({ event_num: 1 }));
 	});
 
 	it('renders safely when saved event data is malformed', () => {

@@ -23,8 +23,8 @@ const DEFAULT_SHARED_DATA = {
   [RATE_FIELD]: EMPTY_VALUE,
 };
 const DEFAULT_TERM = {
-  [YEAR_FIELD]: EMPTY_VALUE,
-  [PAYMENT_FIELD]: EMPTY_VALUE,
+  [YEAR_FIELD]: '10',
+  [PAYMENT_FIELD]: '120',
 };
 const CALCULATOR_TITLE = 'Accumulation Calculator';
 const INITIAL_AMOUNT_TITLE = 'Initial Amount';
@@ -73,8 +73,16 @@ function normalizeTerm(data) {
   if (!isObject(data)) return { ...DEFAULT_TERM };
 
   return {
-    [YEAR_FIELD]: normalizeIntegerValue(data[YEAR_FIELD], 0, MAX_YEARS),
-    [PAYMENT_FIELD]: normalizeIntegerValue(data[PAYMENT_FIELD], 0, MAX_MONTHS),
+    [YEAR_FIELD]: normalizeIntegerValue(
+      data[YEAR_FIELD] === undefined ? DEFAULT_TERM[YEAR_FIELD] : data[YEAR_FIELD],
+      0,
+      MAX_YEARS,
+    ),
+    [PAYMENT_FIELD]: normalizeIntegerValue(
+      data[PAYMENT_FIELD] === undefined ? DEFAULT_TERM[PAYMENT_FIELD] : data[PAYMENT_FIELD],
+      0,
+      MAX_MONTHS,
+    ),
   };
 }
 

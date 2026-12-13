@@ -14,7 +14,8 @@ describe('MortgagePaymentTool', () => {
 
     expect(screen.getByLabelText(/Initial Loan Amount/)).toHaveValue('');
     expect(screen.getByLabelText(/Interest Rate/)).toHaveValue(null);
-    expect(screen.getByLabelText(/Or Mortgage Term Months/)).toHaveValue(null);
+    expect(screen.getByLabelText(/Mortgage Term Years/)).toHaveValue(25);
+    expect(screen.getByLabelText(/Or Mortgage Term Months/)).toHaveValue(300);
 
     fireEvent.change(screen.getByLabelText(/Or Mortgage Term Months/), { target: { value: '12' } });
     expect(screen.getByLabelText(/Or Mortgage Term Months/)).toHaveValue(12);

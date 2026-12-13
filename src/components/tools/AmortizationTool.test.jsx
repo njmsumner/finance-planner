@@ -15,7 +15,8 @@ describe('AmortizationTool', () => {
     expect(screen.getByLabelText(/Initial Loan Amount/)).toHaveValue('');
     expect(screen.getByLabelText(/Interest Rate/)).toHaveValue(null);
     expect(screen.getByLabelText(/Monthly Payment/)).toHaveValue('');
-    expect(screen.getByLabelText(/Or Months Remaining/)).toHaveValue(null);
+    expect(screen.getByLabelText(/Years Remaining/)).toHaveValue(25);
+    expect(screen.getByLabelText(/Or Months Remaining/)).toHaveValue(300);
 
     fireEvent.change(screen.getByLabelText(/Or Months Remaining/), { target: { value: '12' } });
     expect(screen.getByLabelText(/Or Months Remaining/)).toHaveValue(12);

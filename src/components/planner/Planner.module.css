@@ -24,6 +24,10 @@
   width: 90%;
 }
 
+.form li {
+  list-style: none;
+}
+
 .form li,
 .form_item {
   text-align: right;

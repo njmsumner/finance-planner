@@ -15,16 +15,28 @@ describe('Content', () => {
     );
     expect(screen.getByText('How to use Finance Planner')).toBeInTheDocument();
     expect(screen.getAllByRole('article')).toHaveLength(4);
-    expect(screen.getByText(/bank balances, savings amounts, loans and properties/)).toBeInTheDocument();
+    expect(screen.getByText('bank balances').tagName).toBe('STRONG');
+    expect(screen.getByText('planning period').tagName).toBe('STRONG');
+    expect(screen.getByText('account events').tagName).toBe('STRONG');
+    expect(screen.getByText('loan payment events').tagName).toBe('STRONG');
+    expect(screen.getByText('mortgage events').tagName).toBe('STRONG');
+    expect(screen.getByText('target event').tagName).toBe('STRONG');
+    expect(screen.getByText('monthly table').tagName).toBe('STRONG');
+    expect(screen.getByText('scenario comparisons').tagName).toBe('STRONG');
     expect(
-      screen.getByText(/time periods and give your plan a name and description/),
-    ).toBeInTheDocument();
+      screen.getByRole('heading', { name: 'Enter your finances' }).closest('article'),
+    ).toHaveTextContent(/Add bank balances and savings amounts, plus loans and properties/);
     expect(
-      screen.getByText(/table and export reports as CSV or HTML/),
-    ).toBeInTheDocument();
+      screen.getByRole('heading', { name: 'Set up your plan' }).closest('article'),
+    ).toHaveTextContent(
+      /Select your planning period, then give your plan a name and description\. Schedule account events such as payments, receipts, transfers and savings changes; loan payment events such as starting a payment plan; and mortgage events such as remortgaging, overpayments and settling a mortgage\. A target event shows whether your projection reaches a chosen total or balance, or has a property owned outright\./,
+    );
     expect(
-      screen.getByText(/Adjust assumptions and review scenario comparisons/),
-    ).toBeInTheDocument();
+      screen.getByRole('heading', { name: 'Explore your reports' }).closest('article'),
+    ).toHaveTextContent(/View financial projections in a monthly table and export reports as CSV or HTML/);
+    expect(
+      screen.getByRole('heading', { name: 'Compare scenarios' }).closest('article'),
+    ).toHaveTextContent(/Adjust assumptions and review scenario comparisons/);
   });
 
   it.each([null, '', 'unsupported', {}])(

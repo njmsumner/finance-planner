@@ -28,8 +28,8 @@ const EMPTY_SHARED_DATA = {
   [MONTHLY_PAYMENT_FIELD]: EMPTY_VALUE,
 };
 const DEFAULT_TERM = {
-  [YEAR_FIELD]: EMPTY_VALUE,
-  [PAYMENT_FIELD]: EMPTY_VALUE,
+  [YEAR_FIELD]: '25',
+  [PAYMENT_FIELD]: '300',
   [START_DATE_FIELD]: DateUtils().formatDateForInput(),
 };
 const CALCULATOR_TITLE = 'Amortization Calculator';
@@ -96,8 +96,16 @@ function normalizeTerm(data) {
   if (!isObject(data)) return { ...DEFAULT_TERM };
 
   return {
-    [YEAR_FIELD]: normalizeIntegerValue(data[YEAR_FIELD], 0, MAX_YEARS),
-    [PAYMENT_FIELD]: normalizeIntegerValue(data[PAYMENT_FIELD], 1, MAX_MONTHS),
+    [YEAR_FIELD]: normalizeIntegerValue(
+      data[YEAR_FIELD] === undefined ? DEFAULT_TERM[YEAR_FIELD] : data[YEAR_FIELD],
+      0,
+      MAX_YEARS,
+    ),
+    [PAYMENT_FIELD]: normalizeIntegerValue(
+      data[PAYMENT_FIELD] === undefined ? DEFAULT_TERM[PAYMENT_FIELD] : data[PAYMENT_FIELD],
+      1,
+      MAX_MONTHS,
+    ),
     [START_DATE_FIELD]: isValidDate(data[START_DATE_FIELD])
       ? data[START_DATE_FIELD]
       : DEFAULT_TERM[START_DATE_FIELD],

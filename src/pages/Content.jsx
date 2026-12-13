@@ -9,20 +9,51 @@ const HOME_CONTENT = {
   steps: [
     {
       title: 'Enter your finances',
-      description: 'Add bank balances, savings amounts, loans and properties.',
+      description: (
+        <>
+          <p>Enter details of your starting circumstances:</p>
+          <ul>
+            <li>Bank balances.</li>
+            <li>Savings/ISA amounts - current balances and interest rates.</li>
+            <li>Loans - amount, interest rate, monthly payment.</li>
+            <li>Properties - value, mortgage amount and interest rate, monthly payment.</li>
+            <li>Other Incomes/Pensions</li>
+          </ul>
+        </>
+      ),
     },
     {
       title: 'Set up your plan',
-      description: 'Select time periods and give your plan a name and description.',
+      description: (
+        <>
+        <p>Enter plan name, description, planning period and events:</p>
+          <ul>
+            <li>Select your planning period, then give your plan a name and description.</li>
+            <li>Schedule account events such as payments, receipts, transfers and savings changes.</li>
+            <li>Loan payment events such as starting a payment plan.</li>
+            <li>Mortgage events such as remortgaging, overpayments and settling a mortgage.</li>
+            <li>A target event shows whether your projection reaches a chosen total or balance, or has a property owned outright.</li>
+          </ul>
+        </>
+      ),
     },
     {
       title: 'Explore your reports',
-      description:
-        'View financial projections in a table and export reports as CSV or HTML.',
+      description: (
+        <ul>
+            <li>View financial projections in a monthly or annual table</li>
+            <li>Export reports as CSV or HTML.</li>
+        </ul> 
+      ),
     },
     {
       title: 'Compare scenarios',
-      description: 'Adjust assumptions and review scenario comparisons.',
+      description: (
+        <ul>
+            <li>Adjust assumptions</li>
+            <li>Review scenario comparisons.</li>
+        </ul>
+      ),
     },
   ],
 };
@@ -40,7 +71,7 @@ function Content({ contentid }) {
         {HOME_CONTENT.steps.map(({ title, description }) => (
           <article className={classes.step} key={title}>
             <h2>{title}</h2>
-            <p>{description}</p>
+            <div>{description}</div>
           </article>
         ))}
       </div>

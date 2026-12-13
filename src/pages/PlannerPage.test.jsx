@@ -24,6 +24,52 @@ describe('PlannerPage', () => {
     expect(screen.getByRole('button', { name: 'Delete account 1' })).toBeInTheDocument();
   });
 
+  it('loads a starter plan with current and savings accounts, a loan, and a property', () => {
+    renderPlannerPage();
+
+    expect(screen.getByRole('textbox', { name: 'Plan name' })).toHaveValue('Default Plan');
+    expect(screen.getByRole('textbox', { name: 'Account 1 name' })).toHaveValue('Current Account');
+    expect(screen.getByRole('textbox', { name: 'Account 2 name' })).toHaveValue('Savings Account');
+    expect(screen.getByRole('textbox', { name: 'Loan 1 name' })).toHaveValue('Loan');
+    expect(screen.getByRole('textbox', { name: 'Property 1 name' })).toHaveValue('Property');
+    expect(JSON.parse(localStorage.getItem('user'))).toMatchObject({
+      accounts: [1, 2],
+      loans: [1],
+      properties: [1],
+      scenario_name: 'Default Plan',
+    });
+  });
+
+  it('does not replace an existing saved plan with the starter plan', () => {
+    localStorage.setItem(
+      'user',
+      JSON.stringify({
+        scenario_name: 'Existing Plan',
+        accounts: [1],
+        loans: [],
+        properties: [],
+        events: [],
+      }),
+    );
+    localStorage.setItem(
+      'account1',
+      JSON.stringify({
+        account_name: 'Existing Account',
+        balance: '250',
+        save_rate: '0',
+        interest_rate: '0',
+      }),
+    );
+
+    renderPlannerPage();
+
+    expect(screen.getByRole('textbox', { name: 'Plan name' })).toHaveValue('Existing Plan');
+    expect(screen.getByRole('textbox', { name: 'Account 1 name' })).toHaveValue('Existing Account');
+    expect(screen.queryByRole('textbox', { name: 'Account 2 name' })).not.toBeInTheDocument();
+    expect(localStorage.getItem('loan1')).toBeNull();
+    expect(localStorage.getItem('property1')).toBeNull();
+  });
+
   it.each(['{invalid', JSON.stringify({ modified: 'yes' }), 'null'])(
     'renders the planner when saved state is invalid (%s)',
     (savedState) => {

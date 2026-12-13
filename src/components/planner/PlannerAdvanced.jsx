@@ -340,6 +340,12 @@ class PlannerAdvanced extends React.Component {
 
 		const events = Array.isArray(this.state.events) ? this.state.events : [];
 		const newKey = events.length ? 1 + Math.max(...events) : 1;
+		try {
+			localStorage.setItem('event' + newKey, JSON.stringify({}));
+		} catch (error) {
+			console.warn('Could not initialize event data for event: ' + newKey, error);
+			return;
+		}
 		this.setState({ events: [...events, newKey] });
 	};
 

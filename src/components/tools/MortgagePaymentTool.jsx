@@ -20,7 +20,7 @@ const EMPTY_SHARED_DATA = {
   [LOAN_AMOUNT_FIELD]: EMPTY_VALUE,
   [INTEREST_RATE_FIELD]: EMPTY_VALUE,
 };
-const DEFAULT_TERM = { [YEAR_FIELD]: EMPTY_VALUE, [PAYMENT_FIELD]: EMPTY_VALUE };
+const DEFAULT_TERM = { [YEAR_FIELD]: '25', [PAYMENT_FIELD]: '300' };
 const MONTHS_PER_YEAR = 12;
 const MAX_ANNUAL_RATE = 100;
 const MAX_YEARS_VALUE = 99;
@@ -62,8 +62,8 @@ function normalizeTerm(data) {
   if (!isObject(data)) return { ...DEFAULT_TERM };
 
   return {
-    [YEAR_FIELD]: normalizeInputValue(data[YEAR_FIELD]),
-    [PAYMENT_FIELD]: normalizeInputValue(data[PAYMENT_FIELD]),
+    [YEAR_FIELD]: data[YEAR_FIELD] === undefined ? DEFAULT_TERM[YEAR_FIELD] : normalizeInputValue(data[YEAR_FIELD]),
+    [PAYMENT_FIELD]: data[PAYMENT_FIELD] === undefined ? DEFAULT_TERM[PAYMENT_FIELD] : normalizeInputValue(data[PAYMENT_FIELD]),
   };
 }
 

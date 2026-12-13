@@ -11,6 +11,39 @@ import Loan from './Loan';
 import classes from './Planner.module.css';
 import Property from './Property';
 
+const DEFAULT_PLAN_ENTITIES = {
+	account1: {
+		account_name: 'Current Account',
+		balance: '0',
+		save_rate: '0',
+		interest_rate: '0',
+	},
+	account2: {
+		account_name: 'Savings Account',
+		balance: '0',
+		save_rate: '0',
+		interest_rate: '0',
+	},
+	loan1: {
+		loan_name: 'Loan',
+		account_from: '1',
+		monthly_payment: '0',
+		num_months: '0',
+		loan_amount: '0',
+	},
+	property1: {
+		enabled: true,
+		property_name: 'Property',
+		property_value: '0',
+		loan_amount: '0',
+		monthly_payment: '0',
+		interest_rate: '0',
+		appreciation_rate: '0',
+		monthly_overpayment: 0,
+		cost: 0,
+	},
+};
+
 function transferCash(event_transfer_type, accTo, acc, amt) {
 	if (event_transfer_type === 'keep') {
 		accTo.balance += acc.balance - amt;
@@ -303,7 +336,7 @@ class PlannerForm extends React.Component {
 			step: 'step1',
 		};
 
-		this.state = { ...this.defaultState };
+		this.state = { ...this.defaultState, accounts: [] };
 	}
 
 	// React Life Cycle
@@ -317,7 +350,7 @@ class PlannerForm extends React.Component {
 
 			this.setState({ ...userData });
 		} else {
-			this.setDefState();
+			this.initializeDefaultPlan();
 		}
 
 		// load event data
@@ -350,6 +383,22 @@ class PlannerForm extends React.Component {
 
 	setDefState = () => {
 		this.setState({ ...this.defaultState });
+	};
+
+	initializeDefaultPlan = () => {
+		Object.entries(DEFAULT_PLAN_ENTITIES).forEach(([key, value]) => {
+			localStorage.setItem(key, JSON.stringify(value));
+		});
+
+		this.setState({
+			...this.defaultState,
+			accounts: [1, 2],
+			loans: [1],
+			properties: [1],
+			scenario_name: 'Default Plan',
+			safe_name: 'DefaultPlan',
+			description: 'Starter plan. Enter your own balances and financial details.',
+		});
 	};
 
 	useTimerForStats = (resetAccounts) => {
