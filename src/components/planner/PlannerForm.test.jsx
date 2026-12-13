@@ -32,4 +32,23 @@ describe('PlannerForm results table', () => {
 		expect(table).toContain('&lt;script&gt;alert(1)&lt;/script&gt; Balance');
 		expect(table).not.toContain('<script>alert(1)</script>');
 	});
+
+	it('reports a remortgage against a settled mortgage without throwing', () => {
+		const planner = new PlannerForm({});
+		const data = { all_messages: [], messages: [], failedMsg: '', newDate: '01/01/2027' };
+		const event = { event_desc: 'Home', event_date: '2027-01-01' };
+
+		expect(() =>
+			planner.eventProcessConfig.remortgage.process(
+				data,
+				event,
+				0,
+				0,
+				null,
+				null,
+				{ enabled: true, loan_amount: 0 },
+			),
+		).not.toThrow();
+		expect(data.failedMsg).toBe('Mortgage already settled Home');
+	});
 });

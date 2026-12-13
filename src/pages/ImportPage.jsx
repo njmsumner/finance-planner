@@ -4,6 +4,15 @@ import Card from '../components/ui/Card';
 import Version from '../components/ui/Version';
 import { importPlans } from '../utils/plan-import.js';
 
+const INVALID_JSON_MESSAGE = 'The pasted content is not valid JSON.';
+const UNKNOWN_IMPORT_ERROR_MESSAGE = 'Unable to import saved plans.';
+
+function getImportErrorMessage(error) {
+  if (error instanceof SyntaxError) return INVALID_JSON_MESSAGE;
+  if (error instanceof Error && error.message.trim()) return error.message;
+  return UNKNOWN_IMPORT_ERROR_MESSAGE;
+}
+
 function ImportPage() {
   const [json, setJson] = useState('');
   const [message, setMessage] = useState('');
@@ -16,7 +25,7 @@ function ImportPage() {
       setMessage(`Imported ${importedCount} ${importedCount === 1 ? 'plan' : 'plans'}.`);
     } catch (error) {
       setHasError(true);
-      setMessage(error instanceof SyntaxError ? 'The pasted content is not valid JSON.' : error.message);
+      setMessage(getImportErrorMessage(error));
     }
   }
 

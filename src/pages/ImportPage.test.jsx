@@ -56,6 +56,27 @@ describe('ImportPage', () => {
     unmount();
   });
 
+  it('shows a fallback error when importing throws a non-Error value', async () => {
+    const { unmount } = renderImportPage();
+    const storageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      value: { setItem: () => { throw null; } },
+    });
+
+    try {
+      fireEvent.change(screen.getByLabelText('Saved plan JSON'), {
+        target: { value: JSON.stringify(firstPlan) },
+      });
+      await userEvent.click(screen.getByRole('button', { name: 'Import' }));
+
+      expect(screen.getByRole('alert')).toHaveTextContent('Unable to import saved plans.');
+    } finally {
+      Object.defineProperty(globalThis, 'localStorage', storageDescriptor);
+      unmount();
+    }
+  });
+
   it('imports a single saved plan and shows success', async () => {
     const { unmount } = renderImportPage();
 

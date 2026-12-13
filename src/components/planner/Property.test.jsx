@@ -1,95 +1,136 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
 import Property from './Property.jsx';
+
+const PROPERTY_NUMBER = 1;
+const PROPERTY_STORAGE_KEY = `property${PROPERTY_NUMBER}`;
+const SAVED_PROPERTY = {
+  property_name: 'House',
+  property_value: '500000',
+  loan_amount: '400000',
+  monthly_payment: '2500',
+  interest_rate: '3.5',
+  appreciation_rate: '2.0',
+  monthly_overpayment: 0,
+  cost: 0,
+  enabled: true,
+};
 
 beforeEach(() => {
   localStorage.clear();
-  document.body.innerHTML = '';
-  vi.clearAllMocks();
 });
 
-function renderProperty(num = 1) {
-  localStorage.setItem(`property${num}`, JSON.stringify({
-    property_name: 'House',
-    property_value: '500000',
-    loan_amount: '400000',
-    monthly_payment: '2500',
-    interest_rate: '3.5',
-    appreciation_rate: '2.0',
-    monthly_overpayment: 0,
-    cost: 0,
-    enabled: true
-  }));
-  
-  return render(
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+function renderProperty(removeProperty = vi.fn()) {
+  localStorage.setItem(PROPERTY_STORAGE_KEY, JSON.stringify(SAVED_PROPERTY));
+
+  const view = render(
     <main>
-      <Property num={num} removeProperty={vi.fn()} />
+      <Property num={PROPERTY_NUMBER} removeProperty={removeProperty} />
     </main>
   );
+
+  return { ...view, removeProperty };
 }
 
 describe('Property', () => {
-  it('renders property panel with correct structure', () => {
-    renderProperty(1);
-    
-    const panel = document.querySelector('div.panelitem');
+  it('renders saved property details in the property panel', () => {
+    const { container } = renderProperty();
+
+    const panel = container.querySelector('.panelitem');
     expect(panel).toBeInTheDocument();
-    expect(panel).toHaveAttribute('data-id', 'property1');
+    expect(panel).toHaveAttribute('data-id', PROPERTY_STORAGE_KEY);
     expect(panel).toHaveAttribute('data-help', 'property');
+
+    expect(screen.getByRole('textbox', { name: 'Property 1 name' })).toHaveValue(SAVED_PROPERTY.property_name);
+    expect(screen.getByRole('textbox', { name: /Property Value/ })).toHaveValue(SAVED_PROPERTY.property_value);
+    expect(screen.getByRole('textbox', { name: /Loan Amount/ })).toHaveValue(SAVED_PROPERTY.loan_amount);
+    expect(screen.getByRole('textbox', { name: /Monthly Payment/ })).toHaveValue(SAVED_PROPERTY.monthly_payment);
+    expect(screen.getByRole('checkbox', { name: /Already Purchased/ })).toBeChecked();
   });
 
-  it('renders property name input', () => {
-    renderProperty(1);
-    
-    const nameInput = document.querySelector('input[data-id="property_name"]');
-    expect(nameInput).toBeInTheDocument();
-    expect(nameInput).toHaveAttribute('data-id', 'property_name');
+  it('persists changes to the property name and enabled state', () => {
+    renderProperty();
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Property 1 name' }), {
+      target: { value: 'Rental Home' },
+    });
+    fireEvent.click(screen.getByRole('checkbox', { name: /Already Purchased/ }));
+
+    expect(JSON.parse(localStorage.getItem(PROPERTY_STORAGE_KEY))).toMatchObject({
+      property_name: 'Rental Home',
+      enabled: false,
+    });
   });
 
-  it('renders property value input', () => {
-    renderProperty(1);
-    
-    const valueInput = document.querySelector('input[data-id="property_value"]');
-    expect(valueInput).toBeInTheDocument();
-    expect(valueInput).toHaveAttribute('data-id', 'property_value');
-  });
+  it('uses defaults and warns when saved property data is malformed', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    localStorage.setItem(PROPERTY_STORAGE_KEY, '{invalid json');
 
-  it('renders loan amount input', () => {
-    renderProperty(1);
-    
-    const loanInput = document.querySelector('input[data-id="loan_amount"]');
-    expect(loanInput).toBeInTheDocument();
-    expect(loanInput).toHaveAttribute('data-id', 'loan_amount');
-  });
-
-  it('renders monthly payment input', () => {
-    renderProperty(1);
-    
-    const monthlyInput = document.querySelector('input[data-id="monthly_payment"]');
-    expect(monthlyInput).toBeInTheDocument();
-    expect(monthlyInput).toHaveAttribute('data-id', 'monthly_payment');
-  });
-
-  it('renders enabled checkbox', () => {
-    renderProperty(1);
-    
-    const enabledCheckbox = document.querySelector('input[data-id="enabled"]');
-    expect(enabledCheckbox).toBeInTheDocument();
-    expect(enabledCheckbox).toHaveAttribute('data-id', 'enabled');
-    expect(enabledCheckbox).toHaveAttribute('type', 'checkbox');
-  });
-
-  it('calls removeProperty handler when delete button is clicked', () => {
-    const removeProperty = vi.fn();
     render(
       <main>
-        <Property num={1} removeProperty={removeProperty} />
+        <Property num={PROPERTY_NUMBER} removeProperty={vi.fn()} />
       </main>
     );
-    
-    const deleteButton = screen.getByRole('button', { name: /delete property/i });
-    fireEvent.click(deleteButton);
-    
+
+    expect(screen.getByRole('textbox', { name: 'Property 1 name' })).toHaveValue('');
+    expect(screen.getByRole('checkbox', { name: /Already Purchased/ })).toBeChecked();
+    expect(warn).toHaveBeenCalledWith(
+      `Could not load saved property: ${PROPERTY_STORAGE_KEY}`,
+      expect.any(SyntaxError)
+    );
+  });
+
+  it('normalizes missing and incorrectly typed saved fields', () => {
+    localStorage.setItem(
+      PROPERTY_STORAGE_KEY,
+      JSON.stringify({
+        property_name: { text: 'Not a string' },
+        property_value: 250000,
+        interest_rate: null,
+        enabled: 'false',
+        monthly_overpayment: 'invalid',
+      })
+    );
+
+    render(
+      <main>
+        <Property num={PROPERTY_NUMBER} removeProperty={vi.fn()} />
+      </main>
+    );
+
+    expect(screen.getByRole('textbox', { name: 'Property 1 name' })).toHaveValue('');
+    expect(screen.getByRole('textbox', { name: /Property Value/ })).toHaveValue('250000');
+    expect(screen.getByRole('spinbutton', { name: /Interest Rate/ })).toHaveValue(null);
+    expect(screen.getByRole('checkbox', { name: /Already Purchased/ })).toBeChecked();
+    expect(JSON.parse(localStorage.getItem(PROPERTY_STORAGE_KEY))).toMatchObject({
+      property_name: '',
+      property_value: '250000',
+      interest_rate: '',
+      enabled: true,
+      monthly_overpayment: 0,
+    });
+  });
+
+  it('ignores edits with an unknown field id', () => {
+    renderProperty();
+
+    const nameInput = screen.getByRole('textbox', { name: 'Property 1 name' });
+    nameInput.dataset.id = 'unexpected_field';
+    fireEvent.change(nameInput, { target: { value: 'Unexpected value' } });
+
+    expect(JSON.parse(localStorage.getItem(PROPERTY_STORAGE_KEY))).toEqual(SAVED_PROPERTY);
+  });
+
+  it('calls removeProperty when the delete button is clicked', () => {
+    const removeProperty = vi.fn();
+    renderProperty(removeProperty);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Delete property 1' }));
+
     expect(removeProperty).toHaveBeenCalledOnce();
   });
 });

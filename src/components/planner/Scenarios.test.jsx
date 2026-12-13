@@ -72,4 +72,27 @@ describe('Saved plans', () => {
     expect(download.filename).toBe('plans.json');
     expect(JSON.parse(decodeURIComponent(download.url.slice(download.url.indexOf(',') + 1)))).toEqual([savedPlan]);
   });
+
+  it('skips malformed saved plans without blocking valid plans', async () => {
+    localStorage.setItem('cfg_BrokenJson', '{');
+    localStorage.setItem('cfg_Empty', 'null');
+    localStorage.setItem('cfg_Incomplete', JSON.stringify({ user: { safe_name: 'Incomplete' } }));
+    localStorage.setItem(
+      'cfg_DanglingEvent',
+      JSON.stringify({ ...savedPlan, user: { ...savedPlan.user, events: ['missing'] } }),
+    );
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    render(
+      <main>
+        <Scenarios />
+        <div id="statusbar" />
+      </main>,
+    );
+
+    expect(await screen.findByText('Saved plan')).toBeInTheDocument();
+    expect(screen.queryByText('There are no saved plans')).not.toBeInTheDocument();
+    expect(warning).toHaveBeenCalledTimes(4);
+    warning.mockRestore();
+  });
 });

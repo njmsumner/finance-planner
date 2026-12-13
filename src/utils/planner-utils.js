@@ -1,6 +1,10 @@
 import { Utils } from './utils.js';
 import { DateUtils } from './date-utils.js';
 
+const DEFAULT_PLAN_NAME = 'Results';
+const INVALID_USER_JSON_WARNING = 'Could not parse saved user settings for the plan name.';
+const INVALID_PLAN_NAME_WARNING = 'Saved user settings contain an invalid plan name.';
+
 export function PlannerUtils() {
 	const affectedConfig = {
 		cash_payment: {
@@ -164,14 +168,32 @@ export function PlannerUtils() {
 		},
 
 		getPlanName: function () {
-			let scenario_name = 'Results';
-			const user = JSON.parse(localStorage.getItem('user'));
-			if (localStorage.getItem('user')) {
-				if (user.scenario_name) {
-					scenario_name = user.scenario_name;
-				}
+			const storedUser = localStorage.getItem('user');
+			if (storedUser === null) {
+				return DEFAULT_PLAN_NAME;
 			}
-			return scenario_name;
+
+			let user;
+			try {
+				user = JSON.parse(storedUser);
+			} catch (error) {
+				console.warn(INVALID_USER_JSON_WARNING, error);
+				return DEFAULT_PLAN_NAME;
+			}
+
+			if (!user || typeof user !== 'object' || Array.isArray(user)) {
+				console.warn(INVALID_PLAN_NAME_WARNING);
+				return DEFAULT_PLAN_NAME;
+			}
+
+			if (user.scenario_name === undefined || user.scenario_name === null || user.scenario_name === '') {
+				return DEFAULT_PLAN_NAME;
+			}
+			if (typeof user.scenario_name !== 'string') {
+				console.warn(INVALID_PLAN_NAME_WARNING);
+				return DEFAULT_PLAN_NAME;
+			}
+			return user.scenario_name;
 		},
 
 		getEventName: function (event) {

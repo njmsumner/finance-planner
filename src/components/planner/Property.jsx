@@ -3,8 +3,87 @@ import NumberInput from '../ui/NumberInput';
 import DataValue from '../ui/DataValue';
 import classes from './Planner.module.css';
 
+const PROPERTY_ID_PREFIX = 'property';
+const INVALID_PROPERTY_WARNING = 'Could not load saved property: ';
+const PROPERTY_SAVE_WARNING = 'Could not save property: ';
+const DEFAULT_PROPERTY_DATA = Object.freeze({
+    enabled: true,
+    property_name: '',
+    property_value: '',
+    loan_amount: '',
+    monthly_payment: '',
+    interest_rate: '',
+    appreciation_rate: '',
+    monthly_overpayment: 0,
+    cost: 0,
+});
+const EDITABLE_PROPERTY_FIELDS = new Set([
+    'enabled',
+    'property_name',
+    'property_value',
+    'loan_amount',
+    'monthly_payment',
+    'interest_rate',
+    'appreciation_rate',
+]);
+const CURRENCY_PROPERTY_FIELDS = new Set(['property_value', 'loan_amount', 'monthly_payment']);
+
+function isRecord(value) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function normalizeInputValue(value, fallback) {
+    if (typeof value === 'string') return value;
+    if (typeof value === 'number' && Number.isFinite(value)) return String(value);
+    return fallback;
+}
+
+function normalizeCalculatedValue(value, fallback) {
+    if (typeof value === 'number' && Number.isFinite(value)) return value;
+    if (typeof value === 'string' && value.trim() !== '' && Number.isFinite(Number(value))) return Number(value);
+    return fallback;
+}
+
+function normalizePropertyData(value) {
+    if (!isRecord(value)) return { ...DEFAULT_PROPERTY_DATA };
+
+    return {
+        enabled: typeof value.enabled === 'boolean' ? value.enabled : DEFAULT_PROPERTY_DATA.enabled,
+        property_name: typeof value.property_name === 'string' ? value.property_name : DEFAULT_PROPERTY_DATA.property_name,
+        property_value: normalizeInputValue(value.property_value, DEFAULT_PROPERTY_DATA.property_value),
+        loan_amount: normalizeInputValue(value.loan_amount, DEFAULT_PROPERTY_DATA.loan_amount),
+        monthly_payment: normalizeInputValue(value.monthly_payment, DEFAULT_PROPERTY_DATA.monthly_payment),
+        interest_rate: normalizeInputValue(value.interest_rate, DEFAULT_PROPERTY_DATA.interest_rate),
+        appreciation_rate: normalizeInputValue(value.appreciation_rate, DEFAULT_PROPERTY_DATA.appreciation_rate),
+        monthly_overpayment: normalizeCalculatedValue(value.monthly_overpayment, DEFAULT_PROPERTY_DATA.monthly_overpayment),
+        cost: normalizeCalculatedValue(value.cost, DEFAULT_PROPERTY_DATA.cost),
+    };
+}
+
+function loadPropertyData(propertyId) {
+    let rawData;
+    try {
+        rawData = localStorage.getItem(propertyId);
+    } catch (error) {
+        console.warn(INVALID_PROPERTY_WARNING + propertyId, error);
+        return { ...DEFAULT_PROPERTY_DATA };
+    }
+
+    if (rawData === null) return { ...DEFAULT_PROPERTY_DATA };
+
+    let savedData;
+    try {
+        savedData = JSON.parse(rawData);
+    } catch (error) {
+        console.warn(INVALID_PROPERTY_WARNING + propertyId, error);
+        return { ...DEFAULT_PROPERTY_DATA };
+    }
+
+    if (!isRecord(savedData)) console.warn(INVALID_PROPERTY_WARNING + propertyId);
+    return normalizePropertyData(savedData);
+}
+
 class Property extends React.Component {
-    propertyData;
     propertyId;
 
     constructor(props) {
@@ -12,48 +91,40 @@ class Property extends React.Component {
 
         this.onChangeStored = this.onChangeStored.bind(this);
 
-        this.propertyId = 'property' + this.props.num;
-
-        this.defaultState = {
-            enabled: true,
-            property_name: '',
-            property_value: '',
-            loan_amount: '',
-            monthly_payment: '',
-            interest_rate: '',
-            appreciation_rate: '',
-            monthly_overpayment: 0,
-            cost: 0,
-        };
-
-        this.state = { ...this.defaultState };
+        this.propertyId = PROPERTY_ID_PREFIX + this.props.num;
+        this.state = { ...DEFAULT_PROPERTY_DATA };
     }
 
     componentDidMount() {
-        this.propertyData = JSON.parse(localStorage.getItem(this.propertyId));
-
-        if (localStorage.getItem(this.propertyId)) {
-            this.setState({ ...this.propertyData });
-        } else {
-            this.setState({ ...this.defaultState });
-        }
+        this.setState(loadPropertyData(this.propertyId));
     }
 
     componentDidUpdate(prevProps, prevState) {
-        if (prevState !== this.state) {
+        if (prevState === this.state) return;
+
+        try {
             localStorage.setItem(this.propertyId, JSON.stringify(this.state));
+        } catch (error) {
+            console.warn(PROPERTY_SAVE_WARNING + this.propertyId, error);
         }
     }
 
     onChangeStored(e) {
-        if (e.target.dataset.id === 'enabled') {
+        const field = e?.target?.dataset?.id;
+        if (!EDITABLE_PROPERTY_FIELDS.has(field)) return;
+
+        if (field === 'enabled') {
+            if (typeof e.target.checked !== 'boolean') return;
             this.setState({ enabled: e.target.checked });
-        } else {
-            this.setState({ [e.target.dataset.id]: e.target.value });
+            return;
         }
+
+        if (typeof e.target.value !== 'string') return;
+        this.setState({ [field]: e.target.value });
     }
 
     inputChangeHandler = (id, val) => {
+        if (!CURRENCY_PROPERTY_FIELDS.has(id) || typeof val !== 'string') return;
         this.setState({ [id]: val });
     };
 

@@ -16,6 +16,9 @@ class SelectFromList extends React.Component {
 
 	render() {
 		const isRequired = this.props.optBlank ? '' : 'required';
+		const names = Array.isArray(this.props.names)
+			? this.props.names.filter((item) => item && typeof item === 'object')
+			: [];
 		return (
 			<div className={classes.form_item} ref={this.innerRef} data-help={this.props['data-help']}>
 				<label>
@@ -37,7 +40,7 @@ class SelectFromList extends React.Component {
 							</option>
 						)}
 
-						{this.props.names.map((item) => (
+						{names.map((item) => (
 							<option key={item.id} value={item.id}>
 								{' '}
 								{item.name}{' '}

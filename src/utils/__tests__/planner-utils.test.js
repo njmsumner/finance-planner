@@ -48,6 +48,23 @@ describe('PlannerUtils browser storage', () => {
       account1: { balance: 100 },
     });
   });
+
+  it('falls back to the default plan name when saved user data is invalid', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    localStorage.setItem('user', '{');
+    expect(PlannerUtils().getPlanName()).toBe('Results');
+    expect(warn).toHaveBeenCalledWith(
+      'Could not parse saved user settings for the plan name.',
+      expect.any(SyntaxError),
+    );
+
+    localStorage.setItem('user', JSON.stringify({ scenario_name: 42 }));
+    expect(PlannerUtils().getPlanName()).toBe('Results');
+    expect(warn).toHaveBeenCalledWith('Saved user settings contain an invalid plan name.');
+
+    warn.mockRestore();
+  });
 });
 
 describe('PlannerUtils DOM helpers', () => {

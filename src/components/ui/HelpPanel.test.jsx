@@ -1,11 +1,11 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-import { render, fireEvent } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
 import HelpPanel from './HelpPanel.jsx';
 
-beforeEach(() => {
-  localStorage.clear();
-  document.body.innerHTML = '';
-});
+const HELP_PANEL_ID = 'context_help_panel';
+const HELP_PANEL_DATA_VALUE = 'help';
+const CLOSE_BUTTON_NAME = 'X';
+const PANEL_HEADING = 'Context Help';
 
 function renderHelpPanel() {
   return render(
@@ -17,31 +17,29 @@ function renderHelpPanel() {
 
 describe('HelpPanel', () => {
   it('renders help panel with context_help_panel id and close button', () => {
-    renderHelpPanel();
+    const { container } = renderHelpPanel();
 
-    const panel = document.getElementById('context_help_panel');
+    const panel = container.querySelector(`#${HELP_PANEL_ID}`);
     expect(panel).toBeInTheDocument();
-    expect(panel).toHaveAttribute('data-help', 'help');
+    expect(panel).toHaveAttribute('data-help', HELP_PANEL_DATA_VALUE);
 
-    const closeButton = document.querySelector('button[data-id="close_button"]');
+    const closeButton = screen.getByRole('button', { name: CLOSE_BUTTON_NAME });
     expect(closeButton).toBeInTheDocument();
-    expect(closeButton).toHaveTextContent('X');
   });
 
   it('has h3 heading Context Help inside panel', () => {
     renderHelpPanel();
 
-    expect(document.querySelectorAll('h3')).toHaveLength(1);
-    expect(document.querySelector('h3').textContent).toBe('Context Help');
+    expect(screen.getByRole('heading', { level: 3, name: PANEL_HEADING })).toBeInTheDocument();
   });
 
   it('closes the panel when close button is clicked', () => {
-    renderHelpPanel();
+    const { container } = renderHelpPanel();
 
-    const panel = document.getElementById('context_help_panel');
+    const panel = container.querySelector(`#${HELP_PANEL_ID}`);
     expect(panel).toBeInTheDocument();
 
-    fireEvent.click(document.querySelector('button[data-id="close_button"]'));
+    fireEvent.click(screen.getByRole('button', { name: CLOSE_BUTTON_NAME }));
 
     expect(panel.style.display).toBe('none');
   });

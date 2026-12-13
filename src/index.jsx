@@ -5,11 +5,20 @@ import './tokens.css';
 import './index.css';
 import App from './App';
 
-const rootElement = document.getElementById('root');
-if (!rootElement) throw new Error('Missing application root element');
+const ROOT_ELEMENT_ID = 'root';
+const MISSING_ROOT_ERROR = 'Missing application root element';
+const INVALID_BASE_URL_ERROR = 'Application base URL must be a string';
+const baseUrl = import.meta.env.BASE_URL;
+
+if (typeof baseUrl !== 'string') {
+  throw new Error(INVALID_BASE_URL_ERROR);
+}
+
+const rootElement = document.getElementById(ROOT_ELEMENT_ID);
+if (!rootElement) throw new Error(MISSING_ROOT_ERROR);
 
 createRoot(rootElement).render(
-  <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+  <BrowserRouter basename={baseUrl.replace(/\/$/, '')}>
     <App />
   </BrowserRouter>,
 );

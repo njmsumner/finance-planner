@@ -8,17 +8,30 @@ import ScenariosPage from './pages/ScenariosPage';
 import ToolsPage from './pages/ToolsPage';
 import Layout from './components/layout/Layout';
 
+const ROUTE_PATHS = {
+  HOME: '/',
+  PLANNER: '/planner',
+  PLANS: '/plans',
+  RESULTS: '/results',
+  TOOLS: '/tools',
+  IMPORT: '/import',
+  FALLBACK: '*',
+};
+
 function App() {
   return (
     <Layout>
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/planner" element={<PlannerPage />} />
-        <Route path="/plans" element={<ScenariosPage />} />
-        <Route path="/results" element={<ResultsPage />} />
-        <Route path="/tools" element={<ToolsPage />} />
-        <Route path="/import" element={<ImportPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path={ROUTE_PATHS.HOME} element={<HomePage />} />
+        <Route path={ROUTE_PATHS.PLANNER} element={<PlannerPage />} />
+        <Route path={ROUTE_PATHS.PLANS} element={<ScenariosPage />} />
+        <Route path={ROUTE_PATHS.RESULTS} element={<ResultsPage />} />
+        <Route path={ROUTE_PATHS.TOOLS} element={<ToolsPage />} />
+        <Route path={ROUTE_PATHS.IMPORT} element={<ImportPage />} />
+        <Route
+          path={ROUTE_PATHS.FALLBACK}
+          element={<Navigate to={ROUTE_PATHS.HOME} replace />}
+        />
       </Routes>
     </Layout>
   );

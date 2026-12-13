@@ -1,0 +1,32 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Added a first-load starter plan with current and savings accounts, a loan,
+  and a property, while preserving existing saved plans.
+- Added sample starting values to the mortgage, amortization, and accumulation
+  calculators, including a one-time migration for previously blank inputs.
+- Replaced the homepage instruction list with four cards introducing financial
+  setup, plan details, reports and exports, and scenario comparisons.
+
+### Changed
+
+- Improved validation and recovery for saved planner data, accounts, loans,
+  properties, events, plans, and calculator inputs.
+- Scoped popup interactions to their own elements and improved handling of
+  currency input, report URLs, and import or fetch errors.
+- Expanded regression coverage for malformed data, invalid inputs, and date
+  boundaries.
+
+### Fixed
+
+- Corrected month-offset handling for invalid dates and non-integer values.
+- Prevented invalid or incomplete saved data from disrupting planner and
+  calculator workflows.

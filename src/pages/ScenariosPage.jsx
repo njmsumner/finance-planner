@@ -1,21 +1,23 @@
 import Card from '../components/ui/Card';
 import Scenarios from '../components/planner/Scenarios';
 
-function ScenariosPage() {
+const PAGE_TITLE = 'Saved Plans';
+const READY_STATUS = 'Ready';
 
+function ScenariosPage() {
   return (
-    <div>
-      <section>
-        <h1>Saved Plans</h1>
-        <Card>
-            <Scenarios/>
-        </Card>
-        <Card>
-           <div id="statusbar">Ready</div>
-        </Card>
-      </section>
-      <div className="spacer_50"></div>
-    </div>
+    <section>
+      <h1>{PAGE_TITLE}</h1>
+      <Card>
+        <Scenarios />
+      </Card>
+      <Card>
+        <div id="statusbar" role="status" aria-live="polite">
+          {READY_STATUS}
+        </div>
+      </Card>
+      <div className="spacer_50" />
+    </section>
   );
 }
 

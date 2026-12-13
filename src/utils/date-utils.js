@@ -1,13 +1,19 @@
 const DEFAULT_LOCALE = 'en-GB';
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 
+function parseMonthOffset(value) {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string' && value.trim()) return Number(value);
+  return Number.NaN;
+}
+
 export function DateUtils() {
   const dateUtils = {
     locale: DEFAULT_LOCALE,
 
     monthsFromDate(startDate, months) {
       const date = startDate ? new Date(startDate) : new Date();
-      const offset = Number.parseInt(months, 10);
+      const offset = parseMonthOffset(months);
       if (Number.isNaN(date.getTime())) throw new TypeError('startDate must be a valid date');
       if (!Number.isInteger(offset)) throw new TypeError('months must be an integer');
 
