@@ -10,9 +10,9 @@ describe('HomePage', () => {
       </main>,
     );
 
-    expect(screen.getByRole('heading', { name: 'Home Page' })).toBeInTheDocument();
-    expect(screen.getByText('Finance Planner').closest('p')).toHaveTextContent(
-      /Finance Planner enables you to predict your finances/,
+    expect(screen.getByRole('heading', { name: 'Finance Planner' })).toBeInTheDocument();
+    expect(screen.getByText('Predict your finances').closest('p')).toHaveTextContent(
+      /Predict your finances based on your current balances, rate of savings, loans and mortgages/,
     );
     expect(document.getElementById('statusbar')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'React' })).toBeInTheDocument();

@@ -10,15 +10,21 @@ describe('Content', () => {
       </main>,
     );
 
-    expect(screen.getByText('Finance Planner').closest('p')).toHaveTextContent(
-      /Finance Planner enables you to predict your finances/,
+    expect(screen.getByText('Predict your finances').closest('p')).toHaveTextContent(
+      /Predict your finances based on your current balances, rate of savings, loans and mortgages/,
     );
     expect(screen.getByText('How to use Finance Planner')).toBeInTheDocument();
     expect(screen.getAllByRole('article')).toHaveLength(4);
     expect(screen.getByText(/bank balances, savings amounts, loans and properties/)).toBeInTheDocument();
-    expect(screen.getByText(/time periods and give your plan a name and description/)).toBeInTheDocument();
-    expect(screen.getByText(/table and export reports as CSV or HTML/)).toBeInTheDocument();
-    expect(screen.getByText(/Adjust assumptions and review scenario comparisons/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/time periods and give your plan a name and description/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/table and export reports as CSV or HTML/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Adjust assumptions and review scenario comparisons/),
+    ).toBeInTheDocument();
   });
 
   it.each([null, '', 'unsupported', {}])(
