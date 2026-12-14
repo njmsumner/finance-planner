@@ -23,7 +23,7 @@ describe('PlannerForm results table', () => {
 		expect(table.indexOf('Balance Growth')).toBeLessThan(table.indexOf('Total Balance'));
 	});
 
-	it('calculates cumulative account growth beyond the opening balance and contributions', () => {
+	it("calculates monthly account growth beyond that month's contributions", () => {
 		const planner = new PlannerForm({});
 		planner.calcData = [
 			{ total_balance: 1000, monthly_contribution: 0 },
@@ -33,7 +33,17 @@ describe('PlannerForm results table', () => {
 
 		planner.calculateBalanceGrowth(data);
 
-		expect(data.balance_growth).toBe(35);
+		expect(data.balance_growth).toBe(25);
+	});
+
+	it('reports no growth for the initial balance frame', () => {
+		const planner = new PlannerForm({});
+		planner.calcData = [];
+		const data = { total_balance: 1000, monthly_contribution: 0 };
+
+		planner.calculateBalanceGrowth(data);
+
+		expect(data.balance_growth).toBe(0);
 	});
 
 	it('escapes account names before adding them to the results HTML', () => {
