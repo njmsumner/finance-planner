@@ -783,12 +783,8 @@ class PlannerForm extends React.Component {
 	};
 
 	calculateBalanceGrowth = (data) => {
-		const startingBalance = this.calcData[0]?.total_balance ?? data.total_balance;
-		const totalContributions = this.calcData.reduce(
-			(total, frame) => total + (frame.monthly_contribution || 0),
-			data.monthly_contribution || 0,
-		);
-		data.balance_growth = data.total_balance - startingBalance - totalContributions;
+		const previousBalance = this.calcData.at(-1)?.total_balance ?? data.total_balance;
+		data.balance_growth = data.total_balance - previousBalance - (data.monthly_contribution || 0);
 		return data;
 	};
 
