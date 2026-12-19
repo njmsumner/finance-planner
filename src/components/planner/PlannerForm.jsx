@@ -77,6 +77,7 @@ class PlannerForm extends React.Component {
 		counter: 'Month',
 		messages: 'Events',
 		total_save: 'Total Save',
+		balance_growth: 'Balance Growth',
 		total_balance: 'Total Balance',
 		total_debt: 'Total Debt',
 		total: 'Total',
@@ -768,14 +769,22 @@ class PlannerForm extends React.Component {
 	};
 
 	accrueAccountsMonthly = (data, counter) => {
+		data.monthly_contribution = 0;
 		for (let i in data.accounts) {
 			const accObj = data.accounts[i];
 			if (counter > 0) {
+				data.monthly_contribution += accObj.save_rate;
 				accObj.balance += accObj.save_rate;
 				const increase = Utils().monthlyIncrease(accObj.balance, accObj.interest_rate);
 				accObj.balance += increase;
 			}
 		}
+		return data;
+	};
+
+	calculateBalanceGrowth = (data) => {
+		const previousBalance = this.calcData.at(-1)?.total_balance ?? data.total_balance;
+		data.balance_growth = data.total_balance - previousBalance - (data.monthly_contribution || 0);
 		return data;
 	};
 
@@ -871,6 +880,7 @@ class PlannerForm extends React.Component {
 		data = this.processAllProperties(data, counter);
 
 		data = this.recomputeAggregateTotals(data);
+		data = this.calculateBalanceGrowth(data);
 		this.updateGainsAndMinBalance(data, prevTotal);
 
 		data = this.runInfoChecks(data);
@@ -1357,6 +1367,7 @@ class PlannerForm extends React.Component {
 				tbl += this.createRow('accounts', i, 'save_rate', escapedAccountName + ' Save Rate', 'divider');
 			}
 			tbl += this.createRow(null, 0, 'total_save', this.fieldNames['total_save'], '');
+			tbl += this.createRow(null, 0, 'balance_growth', this.fieldNames['balance_growth'], '');
 			tbl += this.createRow(null, 0, 'total_balance', this.fieldNames['total_balance'], 'divider bold');
 		}
 

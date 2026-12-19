@@ -19,6 +19,31 @@ describe('PlannerForm results table', () => {
 		expect(table).toContain('Barclays Save Rate');
 		expect(table).toContain('Account 2 Balance');
 		expect(table).toContain('Account 2 Save Rate');
+		expect(table.indexOf('Total Save')).toBeLessThan(table.indexOf('Balance Growth'));
+		expect(table.indexOf('Balance Growth')).toBeLessThan(table.indexOf('Total Balance'));
+	});
+
+	it("calculates monthly account growth beyond that month's contributions", () => {
+		const planner = new PlannerForm({});
+		planner.calcData = [
+			{ total_balance: 1000, monthly_contribution: 0 },
+			{ total_balance: 1110, monthly_contribution: 100 },
+		];
+		const data = { total_balance: 1235, monthly_contribution: 100 };
+
+		planner.calculateBalanceGrowth(data);
+
+		expect(data.balance_growth).toBe(25);
+	});
+
+	it('reports no growth for the initial balance frame', () => {
+		const planner = new PlannerForm({});
+		planner.calcData = [];
+		const data = { total_balance: 1000, monthly_contribution: 0 };
+
+		planner.calculateBalanceGrowth(data);
+
+		expect(data.balance_growth).toBe(0);
 	});
 
 	it('escapes account names before adding them to the results HTML', () => {
