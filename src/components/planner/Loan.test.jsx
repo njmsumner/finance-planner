@@ -36,9 +36,9 @@ describe('Loan', () => {
     renderLoan();
 
     expect(screen.getByRole('textbox', { name: 'Loan 1 name' })).toHaveValue('Car loan');
-    expect(screen.getByLabelText(/Account From/)).toHaveValue('2');
-    expect(screen.getByLabelText(/Monthly Payment/)).toHaveValue('250');
-    expect(screen.getByLabelText(/Total Loan Amount/)).toHaveValue('6,000');
+    expect(screen.getByRole('combobox', { name: 'Loan 1 account from' })).toHaveValue('2');
+    expect(screen.getByRole('textbox', { name: 'Loan 1 monthly payment' })).toHaveValue('250');
+    expect(screen.getByRole('textbox', { name: 'Loan 1 total loan amount' })).toHaveValue('6,000');
   });
 
   it('falls back to defaults when saved JSON is malformed', () => {
@@ -48,7 +48,7 @@ describe('Loan', () => {
     renderLoan();
 
     expect(screen.getByRole('textbox', { name: 'Loan 1 name' })).toHaveValue('');
-    expect(screen.getByLabelText(/Account From/)).toHaveValue('1');
+    expect(screen.getByRole('combobox', { name: 'Loan 1 account from' })).toHaveValue('1');
     expect(warning).toHaveBeenCalledWith('Could not load saved loan: loan1', expect.any(SyntaxError));
   });
 
@@ -68,10 +68,10 @@ describe('Loan', () => {
     renderLoan();
 
     expect(screen.getByRole('textbox', { name: 'Loan 1 name' })).toHaveValue('');
-    expect(screen.getByLabelText(/Account From/)).toHaveValue('1');
-    expect(screen.getByLabelText(/Monthly Payment/)).toHaveValue('250');
-    expect(screen.getByLabelText(/Number of Months/)).toHaveValue(null);
-    expect(screen.getByLabelText(/Total Loan Amount/)).toHaveValue('');
+    expect(screen.getByRole('combobox', { name: 'Loan 1 account from' })).toHaveValue('1');
+    expect(screen.getByRole('textbox', { name: 'Loan 1 monthly payment' })).toHaveValue('250');
+    expect(screen.getByRole('spinbutton', { name: 'Loan 1 number of months' })).toHaveValue(null);
+    expect(screen.getByRole('textbox', { name: 'Loan 1 total loan amount' })).toHaveValue('');
     expect(warning).not.toHaveBeenCalled();
   });
 
@@ -87,7 +87,7 @@ describe('Loan', () => {
     renderLoan();
     fireEvent.change(screen.getByRole('textbox', { name: 'Loan 1 name' }), { target: { value: 'Car loan' } });
 
-    expect(screen.getByLabelText(/Total Loan Amount/)).toHaveValue('0');
+    expect(screen.getByRole('textbox', { name: 'Loan 1 total loan amount' })).toHaveValue('0');
     expect(JSON.parse(localStorage.getItem('loan1')).loan_amount).toBe('0');
   });
 
@@ -95,10 +95,10 @@ describe('Loan', () => {
     const user = userEvent.setup();
     renderLoan();
 
-    await user.type(screen.getByLabelText(/Monthly Payment/), '250');
-    await user.type(screen.getByLabelText(/Number of Months/), '24');
+    await user.type(screen.getByRole('textbox', { name: 'Loan 1 monthly payment' }), '250');
+    await user.type(screen.getByRole('spinbutton', { name: 'Loan 1 number of months' }), '24');
 
-    expect(screen.getByLabelText(/Total Loan Amount/)).toHaveValue('6,000');
+    expect(screen.getByRole('textbox', { name: 'Loan 1 total loan amount' })).toHaveValue('6,000');
     expect(JSON.parse(localStorage.getItem('loan1'))).toMatchObject({
       monthly_payment: '250',
       num_months: '24',

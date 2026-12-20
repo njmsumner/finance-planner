@@ -5,6 +5,12 @@
   overflow: auto;
 }
 
+.jsonLabel {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
 .context_help_container {
   min-height: 70px;
   padding-right: 8px;

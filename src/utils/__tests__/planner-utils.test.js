@@ -98,12 +98,20 @@ describe('PlannerUtils DOM helpers', () => {
     expect(main.querySelector('[data-id="balance"]').value).toBe('£500');
     expect(main.querySelector('[data-id="enabled"]').value).toBe('yes');
     expect(PlannerUtils().getStatusText()).toBe('Saved');
+    expect(main.querySelector('#statusbar')).toHaveAttribute('role', 'status');
+    expect(main.querySelector('#statusbar')).toHaveAttribute('aria-live', 'polite');
+    PlannerUtils().setStatusText('Failed: calculation blocked');
+    expect(main.querySelector('#statusbar')).toHaveAttribute('role', 'alert');
+    expect(main.querySelector('#statusbar')).toHaveAttribute('aria-live', 'assertive');
+    expect(PlannerUtils().getStatusText()).toBe('Failed: calculation blocked');
     expect(warn).toHaveBeenCalledWith('setDataVal could not select element id=not-present');
     expect(warn).toHaveBeenCalledWith('setDataValNew could not select element key=account2, id=balance, val=1');
 
     expect(PlannerUtils().addWarning('warning', 'Amount required')).toBe(false);
     expect(main.querySelector('#warning').textContent).toBe('Amount required');
     expect(main.querySelector('#warning').classList.contains('hide')).toBe(false);
+    expect(main.querySelector('#warning')).toHaveAttribute('role', 'alert');
+    expect(main.querySelector('#warning')).toHaveAttribute('aria-live', 'assertive');
     PlannerUtils().clearWarnings();
     expect(main.querySelector('#warning').textContent).toBe('');
     expect(main.querySelector('#warning').classList.contains('hide')).toBe(true);

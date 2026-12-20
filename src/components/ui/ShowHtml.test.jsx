@@ -50,7 +50,8 @@ describe('ShowHtml', () => {
 
     renderShowHtml('  ');
 
-    expect(screen.getByRole('status')).toHaveTextContent('filename is required');
+    expect(screen.getByRole('alert')).toHaveTextContent('filename is required');
+    expect(screen.getByRole('alert')).toHaveAttribute('aria-live', 'assertive');
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -63,7 +64,8 @@ describe('ShowHtml', () => {
       }));
 
     const { rerender } = renderShowHtml('missing');
-    expect(await screen.findByRole('status')).toHaveTextContent('Could not load missing help content');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not load missing help content');
+    expect(screen.getByRole('alert')).toHaveAttribute('aria-live', 'assertive');
 
     rerender(
       <main>
@@ -72,6 +74,6 @@ describe('ShowHtml', () => {
     );
 
     expect(await screen.findByText('Loaded help')).toBeInTheDocument();
-    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument());
   });
 });

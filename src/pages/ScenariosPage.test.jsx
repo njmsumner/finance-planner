@@ -17,5 +17,6 @@ describe('Saved plans page', () => {
     expect(screen.getByRole('heading', { name: 'Saved Plans' })).toBeInTheDocument();
     expect(await screen.findByText('There are no saved plans')).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('0 plans');
+    expect(screen.getByRole('status')).toHaveAttribute('aria-live', 'polite');
   });
 });

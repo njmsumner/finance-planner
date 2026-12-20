@@ -50,6 +50,7 @@ function ResultsPage() {
 	const hasResults = Boolean(resultsHtml);
 	const html = hasResults ? resultsHtml : RESULTS_NOT_CALCULATED;
 	const statusText = hasResults ? getResultsStatus(localStorage.getItem(STORAGE_KEYS.dataEnd)) : READY_STATUS;
+	const isFailure = statusText.startsWith(FAILED_STATUS_PREFIX);
 	const statusClassName = hasResults ? "" : HIDDEN_CLASS_NAME;
 	const scenarioName = PlannerUtils().getPlanName();
 
@@ -93,7 +94,13 @@ function ResultsPage() {
 
 			<div className={statusClassName}>
 				<Card>
-					<div id="statusbar">{statusText}</div>
+					<div
+						id="statusbar"
+						role={isFailure ? "alert" : "status"}
+						aria-live={isFailure ? "assertive" : "polite"}
+					>
+						{statusText}
+					</div>
 				</Card>
 			</div>
 

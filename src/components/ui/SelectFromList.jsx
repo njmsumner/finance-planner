@@ -25,6 +25,7 @@ class SelectFromList extends React.Component {
 					{' '}
 					{this.props.title}: &nbsp;
 					<select
+						aria-label={this.props.ariaLabel}
 						data-title={this.props.title}
 						data-key={this.props['data-key']}
 						data-id={this.props['data-id']}

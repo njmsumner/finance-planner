@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   events with the event type preselected.
 - Replaced the homepage instruction list with a four-step guide and planner
   link covering financial setup, events, reports, exports, and saved-plan comparisons.
+- Added a preview-first saved-plan import flow with sample JSON and validation
+  for plan names, duplicates, and existing saved-plan keys.
 
 ### Changed
 
@@ -32,3 +34,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Corrected month-offset handling for invalid dates and non-integer values.
 - Prevented invalid or incomplete saved data from disrupting planner and
   calculator workflows.
+- Showed account-removal validation inline when deleting the last account or
+  an account referenced by events.

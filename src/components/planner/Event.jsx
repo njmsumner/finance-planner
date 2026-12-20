@@ -332,9 +332,9 @@ class Event extends React.Component {
 
 		return (
 			<div>
-				<div className="panelitem wide highlight" ref={this.elMain} data-help="event">
+				<div className="panelitem wide highlight" ref={this.elMain} data-id={this.eventId} data-help="event">
 					<div className={classes.actions}>
-						<button id="delete_button" type="button" data-id={this.props.num} aria-label={`Delete event ${this.props.num}`} onClick={this.props.removeEvent}>
+						<button type="button" data-id={this.props.num} aria-label={`Delete event ${this.props.num}`} onClick={this.props.removeEvent}>
 							{' '}
 							X{' '}
 						</button>
@@ -363,6 +363,7 @@ class Event extends React.Component {
 									required="required"
 									data-key="event"
 									data-id="event_date"
+									aria-label={`Event ${this.props.num} event date`}
 									data-type="date"
 									min={this.props.min_date}
 									max="2099-12-31"
@@ -379,6 +380,7 @@ class Event extends React.Component {
 									required
 									data-key="event"
 									data-id="event_group"
+									aria-label={`Event ${this.props.num} select group`}
 									onChange={this.onChangeStored}
 									value={this.state.event_group}
 									ref={this.elEventGroup}
@@ -404,6 +406,7 @@ class Event extends React.Component {
 									required
 									data-key="event"
 									data-id="event_type"
+									aria-label={`Event ${this.props.num} event type`}
 									onChange={this.onChangeStored}
 									value={this.state.event_type}
 									ref={this.elEventType}
@@ -473,6 +476,7 @@ class Event extends React.Component {
 									type="checkbox"
 									data-key="event"
 									data-id="enabled"
+									aria-label={`Event ${this.props.num} enabled`}
 									onChange={this.onChangeStored}
 									checked={this.state.enabled}
 								/>
@@ -486,7 +490,7 @@ class Event extends React.Component {
 							<label>
 								{' '}
 								Property: &nbsp;
-								<select data-key="event" data-id="event_property" onChange={this.onChangeStored} value={this.state.event_property} required>
+								<select data-key="event" data-id="event_property" aria-label={`Event ${this.props.num} property`} onChange={this.onChangeStored} value={this.state.event_property} required>
 									{properties.map((item) => (
 										<option key={item.id} value={item.id}>
 											{' '}
@@ -504,6 +508,7 @@ class Event extends React.Component {
 								<select
 									data-key="event"
 									data-id="event_account_from"
+									aria-label={`Event ${this.props.num} from account`}
 									onChange={this.onChangeStored}
 									value={this.state.event_account_from}
 									required
@@ -532,7 +537,7 @@ class Event extends React.Component {
 							<label>
 								{' '}
 								To Account: &nbsp;
-								<select data-key="event" data-id="event_account_to" onChange={this.onChangeStored} value={this.state.event_account_to} required>
+								<select data-key="event" data-id="event_account_to" aria-label={`Event ${this.props.num} to account`} onChange={this.onChangeStored} value={this.state.event_account_to} required>
 									{accounts.map((item) => (
 										<option key={item.id} value={item.id}>
 											{' '}
@@ -547,6 +552,7 @@ class Event extends React.Component {
 						<NumberInput
 							data-id="event_amount"
 							title="Amount"
+							ariaLabel={`Event ${this.props.num} amount`}
 							required="required"
 							inputChangeHandler={this.inputChangeHandler}
 							val={this.state.event_amount}
@@ -560,6 +566,7 @@ class Event extends React.Component {
 								<select
 									data-key="event"
 									data-id="event_transfer_type"
+									aria-label={`Event ${this.props.num} transfer type`}
 									onChange={this.onChangeStored}
 									value={this.state.event_transfer_type}
 									required
@@ -577,6 +584,7 @@ class Event extends React.Component {
 								<input
 									type="number"
 									data-id="event_interest"
+									aria-label={`Event ${this.props.num} interest rate`}
 									required="required"
 									min="0"
 									max="100"
@@ -595,6 +603,7 @@ class Event extends React.Component {
 								<input
 									type="number"
 									data-id="num_years"
+									aria-label={`Event ${this.props.num} number of years`}
 									required="required"
 									min="1"
 									max="99"
@@ -611,6 +620,7 @@ class Event extends React.Component {
 								<input
 									type="number"
 									data-id="num_months"
+									aria-label={`Event ${this.props.num} number of months`}
 									required="required"
 									min="1"
 									max="999"

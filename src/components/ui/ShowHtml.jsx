@@ -54,7 +54,9 @@ function ShowHtml({ filename }) {
   }, [filename]);
 
   const currentResult = result.filename === filename ? result : { content: '', error: '' };
-  if (currentResult.error) return <p role="status">{currentResult.error}</p>;
+  if (currentResult.error) {
+    return <p role="alert" aria-live="assertive">{currentResult.error}</p>;
+  }
   return <div dangerouslySetInnerHTML={{ __html: currentResult.content }} />;
 }
 

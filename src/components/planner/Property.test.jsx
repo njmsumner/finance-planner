@@ -46,10 +46,10 @@ describe('Property', () => {
     expect(panel).toHaveAttribute('data-help', 'property');
 
     expect(screen.getByRole('textbox', { name: 'Property 1 name' })).toHaveValue(SAVED_PROPERTY.property_name);
-    expect(screen.getByRole('textbox', { name: /Property Value/ })).toHaveValue(SAVED_PROPERTY.property_value);
-    expect(screen.getByRole('textbox', { name: /Loan Amount/ })).toHaveValue(SAVED_PROPERTY.loan_amount);
-    expect(screen.getByRole('textbox', { name: /Monthly Payment/ })).toHaveValue(SAVED_PROPERTY.monthly_payment);
-    expect(screen.getByRole('checkbox', { name: /Already Purchased/ })).toBeChecked();
+    expect(screen.getByRole('textbox', { name: 'Property 1 property value' })).toHaveValue(SAVED_PROPERTY.property_value);
+    expect(screen.getByRole('textbox', { name: 'Property 1 loan amount' })).toHaveValue(SAVED_PROPERTY.loan_amount);
+    expect(screen.getByRole('textbox', { name: 'Property 1 monthly payment' })).toHaveValue(SAVED_PROPERTY.monthly_payment);
+    expect(screen.getByRole('checkbox', { name: 'Property 1 already purchased' })).toBeChecked();
   });
 
   it('persists changes to the property name and enabled state', () => {
@@ -58,7 +58,7 @@ describe('Property', () => {
     fireEvent.change(screen.getByRole('textbox', { name: 'Property 1 name' }), {
       target: { value: 'Rental Home' },
     });
-    fireEvent.click(screen.getByRole('checkbox', { name: /Already Purchased/ }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Property 1 already purchased' }));
 
     expect(JSON.parse(localStorage.getItem(PROPERTY_STORAGE_KEY))).toMatchObject({
       property_name: 'Rental Home',
@@ -77,7 +77,7 @@ describe('Property', () => {
     );
 
     expect(screen.getByRole('textbox', { name: 'Property 1 name' })).toHaveValue('');
-    expect(screen.getByRole('checkbox', { name: /Already Purchased/ })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Property 1 already purchased' })).toBeChecked();
     expect(warn).toHaveBeenCalledWith(
       `Could not load saved property: ${PROPERTY_STORAGE_KEY}`,
       expect.any(SyntaxError)
@@ -103,9 +103,9 @@ describe('Property', () => {
     );
 
     expect(screen.getByRole('textbox', { name: 'Property 1 name' })).toHaveValue('');
-    expect(screen.getByRole('textbox', { name: /Property Value/ })).toHaveValue('250000');
-    expect(screen.getByRole('spinbutton', { name: /Interest Rate/ })).toHaveValue(null);
-    expect(screen.getByRole('checkbox', { name: /Already Purchased/ })).toBeChecked();
+    expect(screen.getByRole('textbox', { name: 'Property 1 property value' })).toHaveValue('250000');
+    expect(screen.getByRole('spinbutton', { name: 'Property 1 interest rate' })).toHaveValue(null);
+    expect(screen.getByRole('checkbox', { name: 'Property 1 already purchased' })).toBeChecked();
     expect(JSON.parse(localStorage.getItem(PROPERTY_STORAGE_KEY))).toMatchObject({
       property_name: '',
       property_value: '250000',

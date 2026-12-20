@@ -160,7 +160,11 @@ export function PlannerUtils() {
 		},
 
 		setStatusText: function (txt) {
-			document.getElementById('statusbar').innerHTML = txt;
+			const status = document.getElementById('statusbar');
+			const isFailure = typeof txt === 'string' && txt.startsWith('Failed:');
+			status.innerHTML = txt;
+			status.setAttribute('role', isFailure ? 'alert' : 'status');
+			status.setAttribute('aria-live', isFailure ? 'assertive' : 'polite');
 		},
 
 		getStatusText: function () {
@@ -454,6 +458,8 @@ export function PlannerUtils() {
 
 		addWarning: function (id, msg) {
 			const msgElem = document.getElementById(id);
+			msgElem.setAttribute('role', 'alert');
+			msgElem.setAttribute('aria-live', 'assertive');
 			msgElem.innerHTML = msg;
 			msgElem.classList.remove('hide');
 			return false;

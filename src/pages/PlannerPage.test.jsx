@@ -17,11 +17,28 @@ describe('PlannerPage', () => {
   it('renders the planner edit form', () => {
     renderPlannerPage();
 
-    expect(screen.getByRole('heading', { name: 'Accounts' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Saved');
+    expect(screen.getByRole('status')).toHaveAttribute('aria-live', 'polite');
     expect(screen.getByRole('textbox', { name: 'Plan name' })).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: 'Account 1 name' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Add account' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Delete account 1' })).toBeInTheDocument();
+  });
+
+  it('announces last-account validation failures inline instead of a browser alert', async () => {
+    const user = userEvent.setup();
+    const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
+    localStorage.setItem('user', JSON.stringify({ accounts: [1], loans: [], properties: [], events: [] }));
+    localStorage.setItem('account1', JSON.stringify({ account_name: 'Current', balance: '100', save_rate: '0', interest_rate: '0' }));
+
+    renderPlannerPage();
+    await user.click(screen.getByRole('button', { name: 'Delete account 1' }));
+
+    const errorMessage = await screen.findByText('At least one account is needed to continue');
+    expect(errorMessage.closest('[role="alert"]')).toHaveAttribute('aria-live', 'assertive');
+    expect(screen.getByRole('textbox', { name: 'Account 1 name' })).toBeInTheDocument();
+    expect(alert).not.toHaveBeenCalled();
+    alert.mockRestore();
   });
 
   it('loads a starter plan with current and savings accounts, a loan, and a property', () => {
@@ -101,5 +118,20 @@ describe('PlannerPage', () => {
     await user.click(screen.getByRole('button', { name: 'Add account' }));
 
     expect(await screen.findByRole('textbox', { name: 'Account 2 name' })).toBeInTheDocument();
+  });
+
+  it('keeps IDs unique after adding multiple planner entities', async () => {
+    const user = userEvent.setup();
+    const { container } = renderPlannerPage();
+
+    await user.click(screen.getByRole('button', { name: 'Add account' }));
+    await screen.findByRole('textbox', { name: 'Account 3 balance' });
+    await user.click(screen.getByRole('button', { name: 'Add loan' }));
+    await screen.findByRole('textbox', { name: 'Loan 2 monthly payment' });
+    await user.click(screen.getByRole('button', { name: 'Add property' }));
+    await screen.findByRole('textbox', { name: 'Property 2 monthly payment' });
+
+    const ids = [...container.querySelectorAll('[id]')].map((element) => element.id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });

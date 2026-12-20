@@ -132,7 +132,7 @@ class Property extends React.Component {
         return (
             <div className="panelitem highlight" data-id={this.propertyId} data-help="property">
                 <div className={classes.actions}>
-                    <button id="delete_button" type="button" data-id={this.props.num} aria-label={`Delete property ${this.props.num}`} onClick={this.props.removeProperty}>
+                    <button type="button" data-id={this.props.num} aria-label={`Delete property ${this.props.num}`} onClick={this.props.removeProperty}>
                         {' '}
                         X{' '}
                     </button>
@@ -154,6 +154,7 @@ class Property extends React.Component {
                 <NumberInput
                     data-id="property_value"
                     title="Property Value"
+                    ariaLabel={`Property ${this.props.num} property value`}
                     required="required"
                     inputChangeHandler={this.inputChangeHandler}
                     val={this.state.property_value}
@@ -162,6 +163,7 @@ class Property extends React.Component {
                 <NumberInput
                     data-id="loan_amount"
                     title="Loan Amount"
+                    ariaLabel={`Property ${this.props.num} loan amount`}
                     required="required"
                     inputChangeHandler={this.inputChangeHandler}
                     val={this.state.loan_amount}
@@ -170,6 +172,7 @@ class Property extends React.Component {
                 <NumberInput
                     data-id="monthly_payment"
                     title="Monthly Payment"
+                    ariaLabel={`Property ${this.props.num} monthly payment`}
                     required="required"
                     inputChangeHandler={this.inputChangeHandler}
                     val={this.state.monthly_payment}
@@ -183,6 +186,7 @@ class Property extends React.Component {
                             <input
                                 type="number"
                                 data-id="interest_rate"
+                                aria-label={`Property ${this.props.num} interest rate`}
                                 required="required"
                                 min="0"
                                 max="100"
@@ -200,6 +204,7 @@ class Property extends React.Component {
                             <input
                                 type="number"
                                 data-id="appreciation_rate"
+                                aria-label={`Property ${this.props.num} appreciation rate`}
                                 required="required"
                                 min="-100"
                                 max="100"
@@ -214,7 +219,7 @@ class Property extends React.Component {
                         <label>
                             {' '}
                             Already Purchased: &nbsp;
-                            <input type="checkbox" data-id="enabled" onChange={this.onChangeStored} checked={this.state.enabled} />
+                            <input type="checkbox" data-id="enabled" aria-label={`Property ${this.props.num} already purchased`} onChange={this.onChangeStored} checked={this.state.enabled} />
                         </label>
                     </li>
                 </ul>

@@ -11,6 +11,9 @@ import Loan from './Loan';
 import classes from './Planner.module.css';
 import Property from './Property';
 
+const LAST_ACCOUNT_ERROR = 'At least one account is needed to continue';
+const ACCOUNT_IN_USE_ERROR = (count) => `Account is used by ${count} events`;
+
 const DEFAULT_PLAN_ENTITIES = {
 	account1: {
 		account_name: 'Current Account',
@@ -333,6 +336,7 @@ class PlannerForm extends React.Component {
 			scenario_name: '',
 			safe_name: '',
 			description: '',
+			accountError: '',
 			step: 'step1',
 		};
 
@@ -367,6 +371,7 @@ class PlannerForm extends React.Component {
 	componentDidUpdate = (_prevProps, prevState) => {
 		if (prevState !== this.state) {
 			const user = { ...this.state };
+			delete user.accountError;
 			user.total_months = this.total_months;
 			localStorage.setItem('user', JSON.stringify(user));
 
@@ -527,16 +532,17 @@ class PlannerForm extends React.Component {
 		const key = e.target.dataset.id;
 
 		if (this.state.accounts.length === 1) {
-			window.alert('At least one account is needed to continue');
+			this.setState({ accountError: LAST_ACCOUNT_ERROR });
 			return;
 		}
 
 		const count = this.isAccountUsedByEvents(key);
 		if (count > 0) {
-			window.alert('Account is used by ' + count + ' events');
+			this.setState({ accountError: ACCOUNT_IN_USE_ERROR(count) });
 			return;
 		}
 
+		this.setState({ accountError: '' });
 		this.removeItem('accounts', 'account', key);
 	};
 
@@ -1428,6 +1434,11 @@ class PlannerForm extends React.Component {
 					onChange={this.onChangeStored}
 					value={this.state.scenario_name}
 				/>
+				{this.state.accountError && (
+					<div className="error_message" role="alert" aria-live="assertive">
+						{this.state.accountError}
+					</div>
+				)}
 				<div>
 					{this.state.step === 'step1' && (
 						<Card>

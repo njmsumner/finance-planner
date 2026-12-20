@@ -97,18 +97,18 @@ class Account extends React.Component {
     return (
       <div className="panelitem highlight" data-id={this.accountId} data-help="account">
         <div className={classes.actions}>
-          <button id="delete_button" type="button" data-id={this.props.num} aria-label={`Delete account ${this.props.num}`} onClick={this.props.removeAccount}> X </button>
+          <button type="button" data-id={this.props.num} aria-label={`Delete account ${this.props.num}`} onClick={this.props.removeAccount}> X </button>
         </div>
 
         <input type="text" data-inline="true" data-id="account_name" placeholder="Enter Name" aria-label={`Account ${this.props.num} name`} className={classes.inline_edit} onChange={this.onChangeStored} value={this.state.account_name} />
         <div className="clearfix"></div>
 
-        <NumberInput data-id="balance" title="Balance" required="required" inputChangeHandler={this.inputChangeHandler} val={this.state.balance} />
-        <NumberInput data-id="save_rate" title="Save Rate" required="required" inputChangeHandler={this.inputChangeHandler} val={this.state.save_rate} />
+        <NumberInput data-id="balance" title="Balance" ariaLabel={`Account ${this.props.num} balance`} required="required" inputChangeHandler={this.inputChangeHandler} val={this.state.balance} />
+        <NumberInput data-id="save_rate" title="Save Rate" ariaLabel={`Account ${this.props.num} save rate`} required="required" inputChangeHandler={this.inputChangeHandler} val={this.state.save_rate} />
 
         <div className={classes.form_item}>
           <label> Interest Rate: &nbsp;
-            <input type="number" data-id="interest_rate" required="required" min="0"  max="100" step="0.1" data-type="percent" onChange={this.onChangeStored}
+            <input type="number" data-id="interest_rate" aria-label={`Account ${this.props.num} interest rate`} required="required" min="0"  max="100" step="0.1" data-type="percent" onChange={this.onChangeStored}
             value={this.state.interest_rate} />
           </label>
         </div>

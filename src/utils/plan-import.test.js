@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { importPlans, parsePlanImport } from './plan-import.js';
+import { importPlans, parsePlanImport, previewPlanImport } from './plan-import.js';
 
 beforeEach(() => localStorage.clear());
 
@@ -25,6 +25,36 @@ describe('parsePlanImport', () => {
   });
 });
 
+describe('previewPlanImport', () => {
+  it('reports invalid records without saving valid records', () => {
+    const preview = previewPlanImport(JSON.stringify([firstPlan, {}, secondPlan]));
+
+    expect(preview.plans).toEqual([firstPlan, secondPlan]);
+    expect(preview.issues).toEqual([
+      { record: 2, message: 'Plan 2 must be a JSON object with a non-empty user.safe_name.' },
+    ]);
+    expect(preview.canImport).toBe(false);
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('rejects duplicate names within the import and existing storage keys', () => {
+    const duplicateInput = previewPlanImport(JSON.stringify([firstPlan, firstPlan]));
+    expect(duplicateInput.canImport).toBe(false);
+    expect(duplicateInput.issues).toContainEqual({
+      record: 2,
+      message: 'Plan 2 uses duplicate saved-plan key "cfg_FirstPlan".',
+    });
+
+    localStorage.setItem('cfg_FirstPlan', 'keep this plan');
+    const duplicateStored = previewPlanImport(JSON.stringify([firstPlan, secondPlan]));
+    expect(duplicateStored.canImport).toBe(false);
+    expect(duplicateStored.issues).toContainEqual({
+      record: 1,
+      message: 'Saved-plan key "cfg_FirstPlan" already exists. Rename or remove it before importing.',
+    });
+  });
+});
+
 describe('importPlans', () => {
   it('stores all valid plans without changing other browser data', () => {
     localStorage.setItem('tool_Panel', '{"rate":"3"}');
@@ -33,5 +63,18 @@ describe('importPlans', () => {
     expect(JSON.parse(localStorage.getItem('cfg_FirstPlan'))).toEqual(firstPlan);
     expect(JSON.parse(localStorage.getItem('cfg_SecondPlan'))).toEqual(secondPlan);
     expect(localStorage.getItem('tool_Panel')).toBe('{"rate":"3"}');
+  });
+
+  it('does not import valid records when any record is invalid', () => {
+    expect(() => importPlans(JSON.stringify([firstPlan, {}]))).toThrow(/user\.safe_name/i);
+    expect(localStorage.getItem('cfg_FirstPlan')).toBeNull();
+  });
+
+  it('does not overwrite an existing saved plan or partially import other records', () => {
+    localStorage.setItem('cfg_FirstPlan', 'existing content');
+
+    expect(() => importPlans(JSON.stringify([firstPlan, secondPlan]))).toThrow(/already exists/i);
+    expect(localStorage.getItem('cfg_FirstPlan')).toBe('existing content');
+    expect(localStorage.getItem('cfg_SecondPlan')).toBeNull();
   });
 });

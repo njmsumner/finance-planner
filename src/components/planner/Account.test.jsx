@@ -26,9 +26,9 @@ describe('Account', () => {
     renderAccount();
 
     expect(screen.getByRole('textbox', { name: 'Account 1 name' })).toHaveValue('');
-    expect(screen.getByLabelText(/Balance/)).toHaveValue('0');
-    expect(screen.getByLabelText(/Save Rate/)).toHaveValue('0');
-    expect(screen.getByLabelText(/Interest Rate/)).toHaveValue(0);
+    expect(screen.getByRole('textbox', { name: 'Account 1 balance' })).toHaveValue('0');
+    expect(screen.getByRole('textbox', { name: 'Account 1 save rate' })).toHaveValue('0');
+    expect(screen.getByRole('spinbutton', { name: 'Account 1 interest rate' })).toHaveValue(0);
     expect(warning).toHaveBeenCalledOnce();
     expect(JSON.parse(localStorage.getItem('account1'))).toEqual({
       account_name: '',
@@ -52,8 +52,8 @@ describe('Account', () => {
     renderAccount();
 
     expect(screen.getByRole('textbox', { name: 'Account 1 name' })).toHaveValue('');
-    expect(screen.getByLabelText(/Balance/)).toHaveValue('1250');
-    expect(screen.getByLabelText(/Save Rate/)).toHaveValue('0');
-    expect(screen.getByLabelText(/Interest Rate/)).toHaveValue(4.5);
+    expect(screen.getByRole('textbox', { name: 'Account 1 balance' })).toHaveValue('1250');
+    expect(screen.getByRole('textbox', { name: 'Account 1 save rate' })).toHaveValue('0');
+    expect(screen.getByRole('spinbutton', { name: 'Account 1 interest rate' })).toHaveValue(4.5);
   });
 });

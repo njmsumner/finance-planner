@@ -18,12 +18,50 @@ function renderImportPage() {
 }
 
 describe('ImportPage', () => {
-  it('renders the import page heading, textarea, and import button', () => {
+  it('renders the import page heading, textarea, and import button', async () => {
     const { unmount } = renderImportPage();
 
     expect(screen.getByRole('heading', { name: 'Import Page' })).toBeInTheDocument();
     expect(screen.getByLabelText('Saved plan JSON')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Import' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Preview import' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Import plans' })).toBeDisabled();
+    await userEvent.click(screen.getByText('JSON shape and example'));
+    expect(screen.getByText(/Each plan must be a JSON object with a non-empty/)).toBeInTheDocument();
+
+    unmount();
+  });
+
+  it('previews invalid records without changing storage and blocks import', async () => {
+    const { unmount } = renderImportPage();
+    fireEvent.change(screen.getByLabelText('Saved plan JSON'), {
+      target: { value: JSON.stringify([firstPlan, planWithoutSafeName, secondPlan]) },
+    });
+
+    await userEvent.click(screen.getByRole('button', { name: 'Preview import' }));
+
+    expect(screen.getByText(/Preview: 3 records; 1 invalid record\./)).toBeInTheDocument();
+    expect(screen.getByText(/Plan 2 must be a JSON object with a non-empty user.safe_name/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Import plans' })).toBeDisabled();
+    expect(localStorage.length).toBe(0);
+
+    unmount();
+  });
+
+  it('requires a successful preview before importing valid plans', async () => {
+    const { unmount } = renderImportPage();
+    fireEvent.change(screen.getByLabelText('Saved plan JSON'), {
+      target: { value: JSON.stringify([firstPlan, secondPlan]) },
+    });
+
+    await userEvent.click(screen.getByRole('button', { name: 'Preview import' }));
+    expect(screen.getByText(/Preview: 2 records; 0 invalid records\. No saved plans have changed\./)).toBeInTheDocument();
+    expect(localStorage.length).toBe(0);
+    expect(screen.getByRole('button', { name: 'Import plans' })).toBeEnabled();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Import plans' }));
+    expect(localStorage.getItem('cfg_FirstPlan')).toEqual(JSON.stringify(firstPlan));
+    expect(localStorage.getItem('cfg_SecondPlan')).toEqual(JSON.stringify(secondPlan));
+    expect(screen.getByRole('status')).toHaveTextContent('Imported 2 plans.');
 
     unmount();
   });
@@ -34,10 +72,11 @@ describe('ImportPage', () => {
     const textarea = screen.getByLabelText('Saved plan JSON');
     fireEvent.change(textarea, { target: { value: '' } });
 
-    const button = screen.getByRole('button', { name: 'Import' });
+    const button = screen.getByRole('button', { name: 'Preview import' });
     await userEvent.click(button);
 
-    expect(screen.getByText('The pasted content is not valid JSON.')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('The pasted content is not valid JSON.');
+    expect(screen.getByRole('alert')).toHaveAttribute('aria-live', 'assertive');
 
     unmount();
   });
@@ -48,10 +87,11 @@ describe('ImportPage', () => {
     const textarea = screen.getByLabelText('Saved plan JSON');
     fireEvent.change(textarea, { target: { value: '{broken' } });
 
-    const button = screen.getByRole('button', { name: 'Import' });
+    const button = screen.getByRole('button', { name: 'Preview import' });
     await userEvent.click(button);
 
-    expect(screen.getByText('The pasted content is not valid JSON.')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('The pasted content is not valid JSON.');
+    expect(screen.getByRole('alert')).toHaveAttribute('aria-live', 'assertive');
 
     unmount();
   });
@@ -61,16 +101,18 @@ describe('ImportPage', () => {
     const storageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
     Object.defineProperty(globalThis, 'localStorage', {
       configurable: true,
-      value: { setItem: () => { throw null; } },
+      value: { getItem: () => null, removeItem: () => {}, setItem: () => { throw null; } },
     });
 
     try {
       fireEvent.change(screen.getByLabelText('Saved plan JSON'), {
         target: { value: JSON.stringify(firstPlan) },
       });
-      await userEvent.click(screen.getByRole('button', { name: 'Import' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Preview import' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Import plans' }));
 
       expect(screen.getByRole('alert')).toHaveTextContent('Unable to import saved plans.');
+      expect(screen.getByRole('alert')).toHaveAttribute('aria-live', 'assertive');
     } finally {
       Object.defineProperty(globalThis, 'localStorage', storageDescriptor);
       unmount();
@@ -83,13 +125,14 @@ describe('ImportPage', () => {
     const textarea = screen.getByLabelText('Saved plan JSON');
     fireEvent.change(textarea, { target: { value: JSON.stringify(firstPlan) } });
 
-    const button = screen.getByRole('button', { name: 'Import' });
-    await userEvent.click(button);
+    await userEvent.click(screen.getByRole('button', { name: 'Preview import' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Import plans' }));
 
     expect(localStorage.getItem('cfg_FirstPlan')).toEqual(JSON.stringify(firstPlan));
 
-    const messageElement = screen.getByText(/Imported 1 plan/);
-    expect(messageElement).toBeInTheDocument();
+    const messageElement = screen.getByRole('status');
+    expect(messageElement).toHaveTextContent(/Imported 1 plan/);
+    expect(messageElement).toHaveAttribute('aria-live', 'polite');
 
     unmount();
   });
@@ -100,8 +143,8 @@ describe('ImportPage', () => {
     const textarea = screen.getByLabelText('Saved plan JSON');
     fireEvent.change(textarea, { target: { value: JSON.stringify([firstPlan, secondPlan]) } });
 
-    const button = screen.getByRole('button', { name: 'Import' });
-    await userEvent.click(button);
+    await userEvent.click(screen.getByRole('button', { name: 'Preview import' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Import plans' }));
 
     expect(localStorage.getItem('cfg_FirstPlan')).toEqual(JSON.stringify(firstPlan));
     expect(localStorage.getItem('cfg_SecondPlan')).toEqual(JSON.stringify(secondPlan));
@@ -118,10 +161,10 @@ describe('ImportPage', () => {
     const textarea = screen.getByLabelText('Saved plan JSON');
     fireEvent.change(textarea, { target: { value: '[]' } });
 
-    const button = screen.getByRole('button', { name: 'Import' });
+    const button = screen.getByRole('button', { name: 'Preview import' });
     await userEvent.click(button);
 
-    expect(screen.getByText('The import does not contain any saved plans.')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('The import does not contain any saved plans.');
 
     unmount();
   });
@@ -132,10 +175,10 @@ describe('ImportPage', () => {
     const textarea = screen.getByLabelText('Saved plan JSON');
     fireEvent.change(textarea, { target: { value: JSON.stringify([planWithoutSafeName]) } });
 
-    const button = screen.getByRole('button', { name: 'Import' });
+    const button = screen.getByRole('button', { name: 'Preview import' });
     await userEvent.click(button);
 
-    expect(screen.getByText(/must include user.*safe_name/i)).toBeInTheDocument();
+    expect(screen.getByText(/must be a JSON object with a non-empty user\.safe_name/i)).toBeInTheDocument();
 
     unmount();
   });

@@ -73,6 +73,23 @@ describe('Saved plans', () => {
     expect(JSON.parse(decodeURIComponent(download.url.slice(download.url.indexOf(',') + 1)))).toEqual([savedPlan]);
   });
 
+  it('announces failures attached to a saved plan as an alert', async () => {
+    localStorage.setItem('cfg_SavedPlan', JSON.stringify({
+      ...savedPlan,
+      result_data: { ...savedPlan.result_data, failedMsg: 'Mortgage already settled Home' },
+    }));
+
+    render(
+      <main>
+        <Scenarios />
+        <div id="statusbar" />
+      </main>,
+    );
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Mortgage already settled Home');
+    expect(screen.getByRole('alert')).toHaveAttribute('aria-live', 'assertive');
+  });
+
   it('skips malformed saved plans without blocking valid plans', async () => {
     localStorage.setItem('cfg_BrokenJson', '{');
     localStorage.setItem('cfg_Empty', 'null');

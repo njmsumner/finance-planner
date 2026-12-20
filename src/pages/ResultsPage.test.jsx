@@ -23,6 +23,16 @@ describe('ResultsPage', () => {
     expect(document.getElementById('statusbar').parentElement.parentElement).toHaveClass('hide');
   });
 
+  it('announces successful calculation status as a polite status', () => {
+    localStorage.setItem('results_html', '<p>Calculated result</p>');
+    localStorage.setItem('data_end', JSON.stringify({ failedMsg: '' }));
+
+    renderResultsPage();
+
+    expect(screen.getByRole('status')).toHaveTextContent('Success');
+    expect(screen.getByRole('status')).toHaveAttribute('aria-live', 'polite');
+  });
+
   it('reports an unavailable status when stored result metadata is malformed', () => {
     localStorage.setItem('results_html', '<p>Calculated result</p>');
     localStorage.setItem('data_end', '{');
@@ -31,7 +41,8 @@ describe('ResultsPage', () => {
     renderResultsPage();
 
     expect(screen.getByText('Calculated result')).toBeInTheDocument();
-    expect(screen.getByText('Failed: Results status unavailable')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('Failed: Results status unavailable');
+    expect(screen.getByRole('alert')).toHaveAttribute('aria-live', 'assertive');
     expect(warn).toHaveBeenCalledWith('Could not parse calculation result status.', expect.any(SyntaxError));
 
     warn.mockRestore();

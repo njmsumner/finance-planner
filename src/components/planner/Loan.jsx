@@ -159,7 +159,7 @@ class Loan extends React.Component {
 		return (
 			<div className="panelitem highlight" data-id={this.loanId} data-help="loan">
 				<div className={classes.actions}>
-					<button id="delete_button" type="button" data-id={this.props.num} aria-label={`Delete loan ${this.props.num}`} onClick={this.props.removeLoan}>
+					<button type="button" data-id={this.props.num} aria-label={`Delete loan ${this.props.num}`} onClick={this.props.removeLoan}>
 						{' '}
 						X{' '}
 					</button>
@@ -180,6 +180,7 @@ class Loan extends React.Component {
 				<SelectFromList
 					data-id="account_from"
 					title="Account From"
+					ariaLabel={`Loan ${this.props.num} account from`}
 					names={accountNames}
 					inputChangeHandler={this.inputChangeHandler}
 					val={this.state.account_from}
@@ -187,6 +188,7 @@ class Loan extends React.Component {
 				<NumberInput
 					data-id="monthly_payment"
 					title="Monthly Payment"
+					ariaLabel={`Loan ${this.props.num} monthly payment`}
 					required="required"
 					inputChangeHandler={this.inputChangeHandler}
 					val={this.state.monthly_payment}
@@ -199,6 +201,7 @@ class Loan extends React.Component {
 						<input
 							type="number"
 							data-id="num_months"
+							aria-label={`Loan ${this.props.num} number of months`}
 							required="required"
 							min="0"
 							max="999"
@@ -213,6 +216,7 @@ class Loan extends React.Component {
 					data-key={this.loanId}
 					data-id="loan_amount"
 					title="Total Loan Amount"
+					ariaLabel={`Loan ${this.props.num} total loan amount`}
 					required="required"
 					inputChangeHandler={this.inputChangeHandler}
 					val={this.state.loan_amount}

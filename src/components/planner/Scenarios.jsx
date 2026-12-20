@@ -325,7 +325,9 @@ class Scenarios extends React.Component {
 					<p> {item.user.description}</p>
 					{item.result_data.failedMsg !== undefined && item.result_data.failedMsg !== '' && (
 						<div className="error_message_container">
-							<div className="error_message">{item.result_data.failedMsg}</div>
+							<div className="error_message" role="alert" aria-live="assertive">
+								{item.result_data.failedMsg}
+							</div>
 						</div>
 					)}
 					<div className="clearfix" />

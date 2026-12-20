@@ -49,6 +49,7 @@ function getCaretPosition(value, digitsBeforeCaret) {
 const NumberInput = forwardRef(function NumberInput({
   'data-id': dataId,
   'data-help': dataHelp,
+  ariaLabel,
   title,
   val = '',
   required = false,
@@ -81,6 +82,7 @@ const NumberInput = forwardRef(function NumberInput({
         <span>{title}</span>: &nbsp;
         <input
           id={id}
+          aria-label={ariaLabel}
           ref={setInputRef}
           type="text"
           data-id={dataId}

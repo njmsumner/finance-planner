@@ -65,4 +65,11 @@ describe('NumberInput', () => {
       target: { value: '12' },
     })).not.toThrow();
   });
+
+  it('uses a contextual accessible name without changing the visible label', () => {
+    renderNumberInput({ ariaLabel: 'Account 2 balance' });
+
+    const input = screen.getByRole('textbox', { name: 'Account 2 balance' });
+    expect(input.closest('label')).toHaveTextContent('Balance');
+  });
 });
