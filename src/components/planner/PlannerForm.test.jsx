@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import PlannerForm from './PlannerForm';
 
 describe('PlannerForm results table', () => {
@@ -23,7 +23,54 @@ describe('PlannerForm results table', () => {
 		expect(table.indexOf('Balance Growth')).toBeLessThan(table.indexOf('Total Balance'));
 	});
 
-	it("calculates monthly account growth beyond that month's contributions", () => {
+	it('keeps calculated results available when optional JSON storage fails', () => {
+		const main = document.createElement('main');
+		const statusbar = document.createElement('div');
+		statusbar.id = 'statusbar';
+		main.append(statusbar);
+		document.body.append(main);
+		const originalSetItem = localStorage.setItem.bind(localStorage);
+		vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (key, value) {
+			if (key === 'results_json') {
+				throw new DOMException('Storage quota exceeded', 'QuotaExceededError');
+			}
+			return originalSetItem(key, value);
+		});
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+		const togglePaneResults = vi.fn();
+		const planner = new PlannerForm({ togglePaneResults, setModified: vi.fn() });
+		planner.state = { scenario_name: '', accounts: [], loans: [], properties: [] };
+		planner.newData = { accounts: [] };
+		planner.calcData = [{
+			counter: 0,
+			newDate: '01/01/2025',
+			failedMsg: '',
+			accounts: [],
+			loans: [],
+			properties: [],
+			messages: [],
+			total: 0,
+			total_balance: 0,
+			total_equity: 0,
+			total_debt: 0,
+			total_value: 0,
+			total_save: 0,
+			gain_month: 0,
+			balance_growth: 0,
+			total_repayment_month: 0,
+		}];
+
+		planner.showCalc(true);
+
+		expect(localStorage.getItem('results_html')).toContain('Monthly financial results');
+		expect(togglePaneResults).toHaveBeenCalledOnce();
+		expect(warn).toHaveBeenCalledWith('Could not store structured calculation results; JSON export is unavailable.', expect.any(DOMException));
+		main.remove();
+		localStorage.clear();
+		vi.restoreAllMocks();
+	});
+
+	it('calculates monthly account growth beyond that month\'s contributions', () => {
 		const planner = new PlannerForm({});
 		planner.calcData = [
 			{ total_balance: 1000, monthly_contribution: 0 },

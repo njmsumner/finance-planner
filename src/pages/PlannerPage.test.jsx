@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import PlannerPage from './PlannerPage.jsx';
+import ResultsPage from './ResultsPage.jsx';
 
 beforeEach(() => localStorage.clear());
 
@@ -118,6 +119,35 @@ describe('PlannerPage', () => {
     await user.click(screen.getByRole('button', { name: 'Add account' }));
 
     expect(await screen.findByRole('textbox', { name: 'Account 2 name' })).toBeInTheDocument();
+  });
+
+  it('does not export a stale JSON calculation after a plan edit', async () => {
+    const user = userEvent.setup();
+    localStorage.setItem(
+      'user',
+      JSON.stringify({ scenario_name: 'Existing Plan', accounts: [1], loans: [], properties: [], events: [] }),
+    );
+    localStorage.setItem('account1', JSON.stringify({ account_name: 'Current', balance: '100', save_rate: '0', interest_rate: '0' }));
+    localStorage.setItem('results_html', '<p>Previous calculation</p>');
+    localStorage.setItem('data_end', JSON.stringify({ failedMsg: '' }));
+    localStorage.setItem('results_json', JSON.stringify({ format: 'finance-planner-results', version: 1, status: { state: 'success' } }));
+    const downloadClick = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    render(
+      <main>
+        <PlannerPage />
+        <ResultsPage />
+      </main>,
+    );
+    await user.type(screen.getByRole('textbox', { name: 'Plan name' }), ' Updated');
+    await user.click(screen.getByRole('button', { name: 'JSON' }));
+
+    expect(localStorage.getItem('results_json')).toBeNull();
+    expect(downloadClick).not.toHaveBeenCalled();
+    expect(warning).toHaveBeenCalledWith('Structured calculation results are unavailable; recalculate the plan before exporting JSON.');
+    downloadClick.mockRestore();
+    warning.mockRestore();
   });
 
   it('keeps IDs unique after adding multiple planner entities', async () => {

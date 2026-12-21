@@ -3,6 +3,7 @@ import React from 'react';
 import { DateUtils } from '../../utils/date-utils.js';
 import { PlannerUtils } from '../../utils/planner-utils.js';
 import { PopupUtils } from '../../utils/popup-utils.js';
+import { createResultsExport } from '../../utils/results-export.js';
 import { Utils } from '../../utils/utils.js';
 import Card from '../ui/Card';
 import DataValue from '../ui/DataValue';
@@ -456,6 +457,7 @@ class PlannerForm extends React.Component {
 		PlannerUtils().deleteStorageItem('data_start');
 		PlannerUtils().deleteStorageItem('data_end');
 		PlannerUtils().deleteStorageItem('results_html');
+		PlannerUtils().deleteStorageItem('results_json');
 		this.props.setModified(true);
 	};
 
@@ -1139,6 +1141,17 @@ class PlannerForm extends React.Component {
 		const gain_equity = data_end.total_equity - data_start.total_equity;
 		const gain_cash = data_end.total_balance - data_start.total_balance;
 		const gain_total = data_end.total - data_start.total;
+		const resultsExport = createResultsExport({
+			planName: this.state.scenario_name,
+			dataStart: data_start,
+			dataEnd: data_end,
+			monthlyResults: this.calcData,
+		});
+		try {
+			localStorage.setItem('results_json', JSON.stringify(resultsExport));
+		} catch (error) {
+			console.warn('Could not store structured calculation results; JSON export is unavailable.', error);
+		}
 
 		let gain_month = 0;
 		if (data_end.counter > 0) {
@@ -1435,7 +1448,7 @@ class PlannerForm extends React.Component {
 					value={this.state.scenario_name}
 				/>
 				{this.state.accountError && (
-					<div className="error_message" role="alert" aria-live="assertive">
+					<div className="error_message" data-react-managed="true" role="alert" aria-live="assertive">
 						{this.state.accountError}
 					</div>
 				)}

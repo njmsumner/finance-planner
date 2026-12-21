@@ -79,6 +79,7 @@ describe('PlannerUtils DOM helpers', () => {
       </form>
       <div id="statusbar"></div>
       <div id="warning" class="error_message hide"></div>
+      <div id="react_warning" class="error_message" data-react-managed="true">State-owned error</div>
     `;
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
@@ -115,6 +116,7 @@ describe('PlannerUtils DOM helpers', () => {
     PlannerUtils().clearWarnings();
     expect(main.querySelector('#warning').textContent).toBe('');
     expect(main.querySelector('#warning').classList.contains('hide')).toBe(true);
+    expect(main.querySelector('#react_warning').textContent).toBe('State-owned error');
   });
 
   it('reveals detail rows and exports the results HTML', () => {

@@ -1,6 +1,7 @@
 import Card from "../components/ui/Card";
 import { Utils } from "../utils/utils.js";
 import { PlannerUtils } from "../utils/planner-utils.js";
+import { exportStoredResults } from "../utils/results-export.js";
 import classes from "../components/planner/Planner.module.css";
 
 const STORAGE_KEYS = {
@@ -81,6 +82,9 @@ function ResultsPage() {
 							</button>
 							<button type="button" onClick={Utils().exportCsv}>
 								CSV
+							</button>
+							<button type="button" onClick={exportStoredResults}>
+								JSON
 							</button>
 							<button type="button" onClick={PlannerUtils().exportHtml}>
 								HTML

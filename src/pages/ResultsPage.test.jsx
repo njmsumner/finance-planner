@@ -33,6 +33,29 @@ describe('ResultsPage', () => {
     expect(screen.getByRole('status')).toHaveAttribute('aria-live', 'polite');
   });
 
+  it('downloads the saved structured result as versioned JSON', () => {
+    const exportData = {
+      format: 'finance-planner-results',
+      version: 1,
+      status: { state: 'success', message: null },
+      monthlyResults: [{ month: 0, date: '01/01/2025' }],
+    };
+    localStorage.setItem('results_html', '<p>Calculated result</p>');
+    localStorage.setItem('data_end', JSON.stringify({ failedMsg: '' }));
+    localStorage.setItem('results_json', JSON.stringify(exportData));
+    let download;
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function () {
+      download = { filename: this.download, href: this.getAttribute('href') };
+    });
+
+    renderResultsPage();
+    screen.getByRole('button', { name: 'JSON' }).click();
+
+    expect(download.filename).toMatch(/^export_results_\d{4}-\d{2}-\d{2}\.json$/);
+    expect(download.href).toMatch(/^data:application\/json;charset=utf-8,/);
+    expect(JSON.parse(decodeURIComponent(download.href.split(',')[1]))).toEqual(exportData);
+  });
+
   it('reports an unavailable status when stored result metadata is malformed', () => {
     localStorage.setItem('results_html', '<p>Calculated result</p>');
     localStorage.setItem('data_end', '{');

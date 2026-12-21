@@ -5,6 +5,7 @@ import PlannerAdvanced from "../components/planner/PlannerAdvanced";
 import { Utils } from "../utils/utils.js";
 import { PlannerUtils } from "../utils/planner-utils.js";
 import { DateUtils } from "../utils/date-utils.js";
+import { exportStoredResults } from "../utils/results-export.js";
 import classes from "../components/planner/Planner.module.css";
 
 const CURRENT_PLAN_STORAGE_KEY = "current_plan";
@@ -133,6 +134,9 @@ class PlannerPage extends React.Component {
 									</button>
 									<button type="button" onClick={Utils().exportCsv}>
 										CSV
+									</button>
+									<button type="button" onClick={exportStoredResults}>
+										JSON
 									</button>
 									<button type="button" onClick={PlannerUtils().exportHtml}>
 										HTML

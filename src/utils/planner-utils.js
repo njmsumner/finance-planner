@@ -466,7 +466,7 @@ export function PlannerUtils() {
 		},
 
 		clearWarnings: function () {
-			const msgs = document.querySelectorAll('.error_message');
+			const msgs = document.querySelectorAll('.error_message:not([data-react-managed="true"])');
 			msgs.forEach(function (msg) {
 				msg.innerHTML = '';
 				msg.classList.add('hide');
