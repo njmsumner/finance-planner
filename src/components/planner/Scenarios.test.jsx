@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { DateUtils } from '../../utils/date-utils.js';
 import Scenarios from './Scenarios.jsx';
 
 const savedPlan = {
@@ -113,7 +114,7 @@ describe('Saved plans', () => {
     warning.mockRestore();
   });
 
-  it('lists an imported config-only plan as not yet calculated', async () => {
+  it('lists and loads an imported config-only plan with a default start date', async () => {
     localStorage.setItem('cfg_ExamplePlan', JSON.stringify({
       user: {
         safe_name: 'ExamplePlan',
@@ -127,6 +128,7 @@ describe('Saved plans', () => {
     render(
       <main>
         <Scenarios />
+        <button id="menu_planner" type="button" aria-label="Planner navigation" />
         <div id="statusbar" />
       </main>,
     );
@@ -134,5 +136,9 @@ describe('Saved plans', () => {
     expect(await screen.findByRole('heading', { name: 'Example Plan' })).toBeInTheDocument();
     expect(screen.getByText('Not calculated yet.')).toBeInTheDocument();
     expect(screen.getByText('1 account, 0 events')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('heading', { name: 'Example Plan' }));
+
+    expect(JSON.parse(localStorage.getItem('user')).startdate).toBe(DateUtils().getNextMonth());
   });
 });

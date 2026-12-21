@@ -74,7 +74,7 @@ function normalizeSavedPlan(plan) {
 			...user,
 			...normalizedCollections,
 			scenario_name: typeof user.scenario_name === 'string' ? user.scenario_name : '',
-			startdate: typeof user.startdate === 'string' ? user.startdate : '',
+			startdate: typeof user.startdate === 'string' && user.startdate ? user.startdate : DateUtils().getNextMonth(),
 			description: typeof user.description === 'string' ? user.description : '',
 		},
 		result_data: resultData && {
