@@ -92,6 +92,10 @@ class PlannerForm extends React.Component {
 	eventProcessConfig = {
 		target_total_balance: {
 			process: (data, event, total_balance, amt, _accTo, _accFrom, propObj) => {
+				if (!Number.isFinite(amt) || amt <= 0) {
+					this.addMessage(data, 'error', 'Target Total Balance amount must be greater than 0', event.event_date);
+					return false;
+				}
 				const hasError = total_balance <= amt;
 				const statusImg = hasError ? 'error' : 'info';
 				this.addMessage(data, statusImg, PlannerUtils().getEventName(event), event.event_date);
@@ -100,6 +104,10 @@ class PlannerForm extends React.Component {
 		},
 		target_total: {
 			process: (data, event, total, amt, _accTo, _accFrom, propObj) => {
+				if (!Number.isFinite(amt) || amt <= 0) {
+					this.addMessage(data, 'error', 'Target Total amount must be greater than 0', event.event_date);
+					return false;
+				}
 				const hasError = total <= amt;
 				const statusImg = hasError ? 'error' : 'info';
 				this.addMessage(data, statusImg, PlannerUtils().getEventName(event), event.event_date);

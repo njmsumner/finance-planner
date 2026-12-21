@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import PlannerForm from './PlannerForm';
+import { PlannerUtils } from '../../utils/planner-utils.js';
 
 describe('PlannerForm results table', () => {
 	it('uses account names and falls back to numbered names when none are entered', () => {
@@ -68,6 +69,85 @@ describe('PlannerForm results table', () => {
 		main.remove();
 		localStorage.clear();
 		vi.restoreAllMocks();
+	});
+
+	it('shows a correctly formatted Target Total failure in the Summary panel', () => {
+		const summary = document.createElement('main');
+		summary.innerHTML = '<section><h3>Summary</h3><div id="result_message" class="error_message hide"></div></section>';
+		document.body.append(summary);
+
+		const planner = new PlannerForm({});
+		vi.spyOn(planner, 'forceUpdate').mockImplementation(() => {});
+		planner.state = { scenario_name: '', accounts: [], loans: [], properties: [] };
+		planner.newData = { accounts: [] };
+		const event = {
+			event_type: 'target_total',
+			event_amount: 100_000,
+			event_date: '2025-01-01',
+		};
+		PlannerUtils().getEventWithDesc(event, [], [], 'num');
+		const result = {
+			counter: 0,
+			newDate: '01/01/2025',
+			accounts: [],
+			loans: [],
+			properties: [],
+			messages: [],
+			all_messages: [],
+			failedMsg: '',
+			total: 0,
+			total_balance: 0,
+			total_equity: 0,
+			total_debt: 0,
+			total_value: 0,
+			total_save: 0,
+			gain_month: 0,
+			balance_growth: 0,
+			total_repayment_month: 0,
+		};
+
+		try {
+			planner.eventProcessConfig.target_total.process(result, event, 0, 100_000, null, null, null);
+			planner.calcData = [result];
+			planner.showCalc(false);
+
+			const summaryMessage = summary.querySelector('#result_message').textContent;
+			expect(summaryMessage).toBe('Target Total £100,000');
+			expect(summaryMessage).not.toContain('undefined');
+			expect(summaryMessage).not.toContain('[object Object]');
+		} finally {
+			summary.remove();
+			localStorage.clear();
+		}
+	});
+
+	it.each([
+		['target_total', 'Target Total'],
+		['target_total_balance', 'Target Total Balance'],
+	])('rejects missing or invalid %s targets with an intentional error', (eventType, eventName) => {
+		const planner = new PlannerForm({});
+		const event = { event_type: eventType, event_type_name: eventName, event_desc: '' };
+		const result = { all_messages: [], messages: [], failedMsg: '', newDate: '01/01/2025' };
+
+		planner.eventProcessConfig[eventType].process(result, event, 0, 0, null, null, null);
+
+		expect(result.failedMsg).toBe(`${eventName} amount must be greater than 0`);
+		expect(result.failedMsg).not.toContain('undefined');
+		expect(result.failedMsg).not.toContain('[object Object]');
+	});
+
+	it('keeps a valid Target Total threshold as an informational event', () => {
+		const planner = new PlannerForm({});
+		const event = { event_type: 'target_total', event_amount: 50_000 };
+		PlannerUtils().getEventWithDesc(event, [], [], 'num');
+		const result = { all_messages: [], messages: [], failedMsg: '', newDate: '01/01/2025' };
+
+		planner.eventProcessConfig.target_total.process(result, event, 100_000, 50_000, null, null, null);
+
+		expect(result.messages).toEqual([
+			expect.objectContaining({ msgType: 'info', msg: 'Target Total £50,000' }),
+		]);
+		expect(result.failedMsg).toBe('');
 	});
 
 	it('calculates monthly account growth beyond that month\'s contributions', () => {

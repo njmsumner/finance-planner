@@ -50,8 +50,8 @@ const QUICK_ADD_EVENT_OPTIONS = [
 ];
 
 const eventValidationConfig = {
-	target_total: { skip: true },
-	target_total_balance: { skip: true },
+	target_total: { requiresAmount: true },
+	target_total_balance: { requiresAmount: true },
 	target_property_own: { skip: true },
 	cash_payment: { requiresAmount: true, noProperty: true },
 	cash_receipt: { requiresAmount: true, noProperty: true },

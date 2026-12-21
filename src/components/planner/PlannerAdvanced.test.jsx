@@ -34,6 +34,15 @@ describe('PlannerAdvanced', () => {
 		expect(document.getElementById('event_message1')).toHaveTextContent('Amount must be greater than 0');
 	});
 
+	it.each(['', 'invalid'])('rejects a missing or invalid Target Total amount (%s)', (amount) => {
+		saveEvents([createEvent(1, 'target_total', { event_amount: amount })]);
+		document.body.innerHTML = '<main><div id="event_message1" class="hide"></div></main>';
+		const planner = new PlannerAdvanced({});
+
+		expect(planner.checkEventsValid(false)).toBe(false);
+		expect(document.getElementById('event_message1')).toHaveTextContent('Amount must be greater than 0');
+	});
+
 	it('keeps an earlier property validation failure after a later valid event', () => {
 		saveEvents([
 			createEvent(1, 'remortgage', { event_property: '1' }),

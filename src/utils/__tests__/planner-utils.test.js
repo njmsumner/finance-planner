@@ -156,14 +156,39 @@ describe('PlannerUtils event descriptions', () => {
     expect(PlannerUtils().getAffected(event, 'account_from')).toBe('1');
     expect(PlannerUtils().getAffected(event, 'property')).toBe('');
     expect(PlannerUtils().getAffected(event, 'amount')).toBe('1,234');
-    expect(PlannerUtils().getAffected({ event_type: 'unknown' }, 'account')).toEqual({
-      account: '',
-      account_from: '',
-      property: '',
-      amount: '',
-    });
+    expect(PlannerUtils().getAffected({ event_type: 'unknown' }, 'account')).toBe('');
     expect(PlannerUtils().getEventName({ event_name: '  My Event ', event_desc: ' £5' })).toBe('My Event   £5');
     expect(PlannerUtils().getEventName({ event_type_name: 'Payment', event_desc: '' })).toBe('Payment');
+  });
+
+  it('formats target amounts from the event amount field', () => {
+    const event = { event_type: 'target_total', event_amount: 100_000 };
+
+    expect(PlannerUtils().getAffected(event, 'amount')).toBe('100,000');
+    expect(PlannerUtils().getEventWithDesc(event, [], [], 'num')).toMatchObject({
+      event_type_name: 'Target Total',
+      event_desc: '£100,000',
+    });
+  });
+
+  it.each([
+    [
+      { event_type: 'stop_payment_plan', event_account_from: '1', event_amount: 500 },
+      [{ type: 'account', num: '1', account_name: 'Current' }],
+      [],
+      { event_type_name: 'Stop Payment Plan', event_desc: 'Current £500' },
+    ],
+    [
+      { event_type: 'target_property_own', event_property: '1' },
+      [],
+      [{ type: 'property', num: '1', property_name: 'Home' }],
+      { event_type_name: 'Target Property Own', event_desc: 'Home ' },
+    ],
+  ])('builds a clean description for %s events', (event, accounts, properties, expected) => {
+    const result = PlannerUtils().getEventWithDesc(event, accounts, properties, 'num');
+
+    expect(result).toMatchObject(expected);
+    expect(result.event_desc).not.toContain('[object Object]');
   });
 
   it('builds named descriptions for account events and transfers', () => {

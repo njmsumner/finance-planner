@@ -7,6 +7,15 @@ const INVALID_PLAN_NAME_WARNING = 'Saved user settings contain an invalid plan n
 
 export function PlannerUtils() {
 	const affectedConfig = {
+		target_total: {
+			amount: 'event_amount',
+		},
+		target_total_balance: {
+			amount: 'event_amount',
+		},
+		target_property_own: {
+			property: 'event_property',
+		},
 		cash_payment: {
 			account: 'event_account_from',
 			amount: 'event_amount',
@@ -25,6 +34,10 @@ export function PlannerUtils() {
 			amount: 'event_amount',
 		},
 		start_payment_plan: {
+			account: 'event_account_from',
+			amount: 'event_amount',
+		},
+		stop_payment_plan: {
 			account: 'event_account_from',
 			amount: 'event_amount',
 		},
@@ -256,25 +269,23 @@ export function PlannerUtils() {
 
 		getAffected: function (event, mode) {
 			const config = affectedConfig[event.event_type];
-			if (!config) return { account: '', account_from: '', property: '', amount: '' };
+			if (!config) return '';
 
 			const account = event[config.account] || '';
 			const account_from = config.account_from ? event[config.account_from] : '';
 			const property = config.property ? event[config.property] : '';
 
-			if (mode === 'account') {
-				return account;
-			}
-			if (mode === 'account_from') {
-				return account_from;
-			}
-			if (mode === 'property') {
-				return property;
-			}
+			if (mode === 'account') return account;
+			if (mode === 'account_from') return account_from;
+			if (mode === 'property') return property;
 			if (mode === 'amount') {
-				const amountFormatted = Utils().formatNumber(event[config.amount] || event.event_amount);
-				return amountFormatted;
+				const amount = config.amount ? event[config.amount] : event.event_amount;
+				if (typeof amount !== 'string' && typeof amount !== 'number') return '';
+				if (typeof amount === 'number' && !Number.isFinite(amount)) return '';
+				if (typeof amount === 'string' && amount.trim() === '') return '';
+				return Utils().formatNumber(amount);
 			}
+			return '';
 		},
 
 		loadEventData: function (insertStopPlan) {
