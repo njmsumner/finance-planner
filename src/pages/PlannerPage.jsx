@@ -58,9 +58,13 @@ class PlannerPage extends React.Component {
 	modified = false;
 
 	constructor(props) {
-		super(props);
-		this.state = { active: EDIT_PANE, tbl: "" };
-		this.modified = readInitialModifiedState();
+	  super(props);
+	  const initialPane =
+	    new URLSearchParams(window.location.search).get("pane") === "events"
+	      ? ADVANCED_PANE
+	      : EDIT_PANE;
+	  this.state = { active: initialPane, tbl: "" };
+	  this.modified = readInitialModifiedState();
 	}
 
 	togglePaneEdit = () => {

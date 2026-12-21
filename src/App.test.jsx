@@ -22,6 +22,6 @@ describe('App', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole('heading', { name: 'Finance Planner' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Welcome to Finance Planner' })).toBeInTheDocument();
   });
 });

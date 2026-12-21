@@ -1,15 +1,16 @@
+/* MainNavigation.module.css — refined top navigation styling */
 .header {
   width: 100%;
-  height: 4rem;
+  height: 3rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   background-color: #77002e;
-  padding: 0 2%;
+  padding: 0 1.5rem;
 }
 
 .logo {
-  font-size: 2rem;
+  font-size: 1.5rem;
   color: white;
   font-weight: bold;
 }
@@ -19,33 +20,42 @@
   margin: 0;
   padding: 0;
   display: flex;
-  align-items: baseline;
+  align-items: center;
 }
 
 .header li {
-  margin-left: 1rem;
+  margin-left: 0.75rem;
 }
 
 .header a {
   text-decoration: none;
-  font-size: 1.3rem;
+  font-size: 1rem;
   color: #fcb8d2;
 }
 
+/* Active / hover states */
 .header a:hover,
 .header a:active,
 .header a.active {
   color: white;
 }
 
-.badge {
-  background-color: #cc2062;
-  color: white;
-  border-radius: 12px;
-  padding: 0 1rem;
-  margin-left: 0.5rem;
+/* Focus visible for keyboard navigation */
+.header a:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
+/* Active route indication (CSS class) */
 .active {
   color: white !important;
+}
+
+/* Responsive: narrow viewports stack navigation vertically */
+@media (max-width: 600px) {
+  .header { height: 2.5rem; padding: 0 1.25rem; }
+  .logo { font-size: 1.4rem; }
+  .header ul { flex-wrap: wrap; }
+  .header li { margin-left: 0.5rem; }
+  .header a { font-size: 0.9rem; }
 }
