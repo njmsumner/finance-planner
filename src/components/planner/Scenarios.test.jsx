@@ -93,7 +93,7 @@ describe('Saved plans', () => {
   it('skips malformed saved plans without blocking valid plans', async () => {
     localStorage.setItem('cfg_BrokenJson', '{');
     localStorage.setItem('cfg_Empty', 'null');
-    localStorage.setItem('cfg_Incomplete', JSON.stringify({ user: { safe_name: 'Incomplete' } }));
+    localStorage.setItem('cfg_Incomplete', JSON.stringify({ user: {} }));
     localStorage.setItem(
       'cfg_DanglingEvent',
       JSON.stringify({ ...savedPlan, user: { ...savedPlan.user, events: ['missing'] } }),
@@ -111,5 +111,28 @@ describe('Saved plans', () => {
     expect(screen.queryByText('There are no saved plans')).not.toBeInTheDocument();
     expect(warning).toHaveBeenCalledTimes(4);
     warning.mockRestore();
+  });
+
+  it('lists an imported config-only plan as not yet calculated', async () => {
+    localStorage.setItem('cfg_ExamplePlan', JSON.stringify({
+      user: {
+        safe_name: 'ExamplePlan',
+        scenario_name: 'Example Plan',
+      },
+      account1: {
+        balance: 1000,
+      },
+    }));
+
+    render(
+      <main>
+        <Scenarios />
+        <div id="statusbar" />
+      </main>,
+    );
+
+    expect(await screen.findByRole('heading', { name: 'Example Plan' })).toBeInTheDocument();
+    expect(screen.getByText('Not calculated yet.')).toBeInTheDocument();
+    expect(screen.getByText('1 account, 0 events')).toBeInTheDocument();
   });
 });

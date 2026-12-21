@@ -27,26 +27,42 @@ function isValidReferences(plan, ids, prefix) {
 	});
 }
 
+function getSavedEntityIds(plan, prefix) {
+	const pattern = new RegExp(`^${prefix}(-?\\d+)$`);
+	return Object.keys(plan)
+		.map((key) => key.match(pattern)?.[1])
+		.filter((id) => id !== undefined);
+}
+
 function normalizeSavedPlan(plan) {
-	if (!isRecord(plan) || !isRecord(plan.user) || !isRecord(plan.result_data) || !isRecord(plan.result_data.data_end)) {
+	if (!isRecord(plan) || !isRecord(plan.user)) {
 		return null;
 	}
 
-	const { user, result_data: resultData } = plan;
+	const { user } = plan;
 	const collections = [
-		[user.accounts, 'account'],
-		[user.loans, 'loan'],
-		[user.properties, 'property'],
-		[user.events, 'event'],
+		['accounts', 'account'],
+		['loans', 'loan'],
+		['properties', 'property'],
+		['events', 'event'],
 	];
-	if (
-		typeof user.safe_name !== 'string' ||
-		!user.safe_name ||
-		typeof resultData.data_end.newDate !== 'string' ||
-		collections.some(([items]) => !Array.isArray(items)) ||
-		collections.some(([items, prefix]) => !isValidReferences(plan, items, prefix))
-	) {
+	if (typeof user.safe_name !== 'string' || !user.safe_name) {
 		return null;
+	}
+
+	const normalizedCollections = {};
+	for (const [field, prefix] of collections) {
+		const ids = user[field] === undefined ? getSavedEntityIds(plan, prefix) : user[field];
+		if (!Array.isArray(ids) || !isValidReferences(plan, ids, prefix)) return null;
+		normalizedCollections[field] = ids;
+	}
+
+	let resultData = null;
+	if (plan.result_data !== undefined && plan.result_data !== null) {
+		if (!isRecord(plan.result_data) || !isRecord(plan.result_data.data_end) || typeof plan.result_data.data_end.newDate !== 'string') {
+			return null;
+		}
+		resultData = plan.result_data;
 	}
 
 	const displayValue = (value) =>
@@ -56,11 +72,12 @@ function normalizeSavedPlan(plan) {
 		...plan,
 		user: {
 			...user,
+			...normalizedCollections,
 			scenario_name: typeof user.scenario_name === 'string' ? user.scenario_name : '',
 			startdate: typeof user.startdate === 'string' ? user.startdate : '',
 			description: typeof user.description === 'string' ? user.description : '',
 		},
-		result_data: {
+		result_data: resultData && {
 			...resultData,
 			final_total: displayValue(resultData.final_total),
 			gain_total: displayValue(resultData.gain_total),
@@ -304,26 +321,35 @@ class Scenarios extends React.Component {
 						</button>
 					</div>
 					<h3>{item.user.scenario_name}</h3>
-					<p>
-						{item.user.startdate} to {DateUtils().formatDateFromString(item.result_data.data_end.newDate)}, {item.result_data.months} months
-						<br />
-						{item.names}, {item.user.events.length} events
-					</p>
-					<p>
-						Final Total: {PlannerUtils().currency}
-						{Utils().formatNumber(item.result_data.final_total)}
-						<br />
-						Total Gain: {PlannerUtils().currency}
-						{Utils().formatNumber(item.result_data.gain_total)}
-						<br />
-						Avg Gain/Month: {PlannerUtils().currency}
-						{Utils().formatNumber(item.result_data.gain_month)}
-						<br />
-						Final Gain/Month: {PlannerUtils().currency}
-						{Utils().formatNumber(item.result_data.data_end.gain_month)}
-					</p>
+					{item.result_data ? (
+						<>
+							<p>
+								{item.user.startdate} to {DateUtils().formatDateFromString(item.result_data.data_end.newDate)}, {item.result_data.months} months
+								<br />
+								{item.names}, {item.user.events.length} events
+							</p>
+							<p>
+								Final Total: {PlannerUtils().currency}
+								{Utils().formatNumber(item.result_data.final_total)}
+								<br />
+								Total Gain: {PlannerUtils().currency}
+								{Utils().formatNumber(item.result_data.gain_total)}
+								<br />
+								Avg Gain/Month: {PlannerUtils().currency}
+								{Utils().formatNumber(item.result_data.gain_month)}
+								<br />
+								Final Gain/Month: {PlannerUtils().currency}
+								{Utils().formatNumber(item.result_data.data_end.gain_month)}
+							</p>
+						</>
+					) : (
+						<>
+							<p>Not calculated yet.</p>
+							<p>{item.names}, {item.user.events.length} events</p>
+						</>
+					)}
 					<p> {item.user.description}</p>
-					{item.result_data.failedMsg !== undefined && item.result_data.failedMsg !== '' && (
+					{item.result_data?.failedMsg !== undefined && item.result_data.failedMsg !== '' && (
 						<div className="error_message_container">
 							<div className="error_message" role="alert" aria-live="assertive">
 								{item.result_data.failedMsg}

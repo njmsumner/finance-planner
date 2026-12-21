@@ -45,7 +45,7 @@ Saved plans are stored in the browser's local storage, not on a server or in a u
 
 Export plans from the Plans page to keep a backup, and import that JSON file to restore them. A plan snapshot is saved when results are calculated; edits made afterward may not be reflected in the saved snapshot until results are calculated again.
 
-On the Import page, paste a saved plan object or array and preview it before importing. Each plan needs a non-empty `user.safe_name`; invalid records, duplicate `cfg_<safe_name>` keys (exact name matches), and keys that already exist in browser storage block the import. Existing plans are never overwritten.
+On the Import page, paste a saved plan object or array and preview it before importing. Each plan needs a non-empty `user.safe_name`; invalid records, duplicate `cfg_<safe_name>` keys (exact name matches), and keys that already exist in browser storage block the import. Plans without calculated results are listed as not yet calculated, and missing entity ID arrays are inferred from keys such as `account1`. Existing plans are never overwritten.
 
 The app uses React 19, React Router 7, Vite 8 and Vitest 5. It is configured for deployment under `/finance-planner/`.
 
