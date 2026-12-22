@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   link covering financial setup, events, reports, exports, and saved-plan comparisons.
 - Added a preview-first saved-plan import flow with sample JSON and validation
   for plan names, duplicates, and existing saved-plan keys.
+- Added a standalone single-plan calculation API shared by the planner UI and
+  Node CLI bridge. The Python wrapper supports positional and named plan,
+  field-selection, and output arguments, and can print its CLI guide or the
+  saved-plan input schema. Added a Python integration test for the API.
+- Added single-plan and all-plans JSON exports without cached `result_data`.
 
 ### Changed
 

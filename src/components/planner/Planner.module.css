@@ -129,6 +129,10 @@
   height: 33px;
 }
 
+.exportIcon {
+  vertical-align: text-top;
+}
+
 .actions button.increaseFont {
   font-size: 1.5rem;
   padding-top: 0px;

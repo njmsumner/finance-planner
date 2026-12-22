@@ -1,0 +1,67 @@
+.actionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+  list-style: none;
+  padding: 0;
+  margin-left: 0;
+}
+
+.actionCard {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.actionCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.actionCard:focus-within {
+  outline: 2px solid #77002e;
+  outline-offset: 2px;
+}
+
+.actionIcon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #77002e;
+}
+
+.actionCard h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.25rem;
+  color: #2c292b;
+}
+
+.actionCard p {
+  margin: 0 0 12px 0;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.actionCard a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #77002e;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.actionCard a:hover {
+  text-decoration: underline;
+}
+
+.actionCard a:focus-visible {
+  outline: 2px solid #005fcc;
+  outline-offset: 2px;
+}

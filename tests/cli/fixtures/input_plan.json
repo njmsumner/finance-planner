@@ -1,0 +1,62 @@
+{
+  "user": {
+    "startdate": "2027-01-01",
+    "max_months": "3",
+    "max_years": "0",
+    "accounts": [1, 2],
+    "loans": [1],
+    "properties": [1],
+    "events": [1],
+    "scenario_name": "Example Plan",
+    "safe_name": "ExamplePlan",
+    "description": "Starter plan. Enter your own balances and financial details.",
+    "step": "step2",
+    "total_months": 0
+  },
+  "account1": {
+    "account_name": "Current Account",
+    "balance": "1,000",
+    "save_rate": "150",
+    "interest_rate": "0"
+  },
+  "account2": {
+    "account_name": "Savings Account",
+    "balance": "5,000",
+    "save_rate": "250",
+    "interest_rate": "3"
+  },
+  "loan1": {
+    "loan_name": "Loan",
+    "account_from": "1",
+    "monthly_payment": "120",
+    "num_months": "10",
+    "loan_amount": "1,200"
+  },
+  "property1": {
+    "enabled": true,
+    "property_name": "Property",
+    "property_value": "150,000",
+    "loan_amount": "50,000",
+    "monthly_payment": "450",
+    "interest_rate": "5",
+    "appreciation_rate": "2",
+    "monthly_overpayment": 0,
+    "cost": 0
+  },
+  "event1": {
+    "enabled": true,
+    "event_num": 1,
+    "event_name": "Received",
+    "event_date": "2027-01-01",
+    "event_group": "account",
+    "event_type": "cash_receipt",
+    "event_account_to": "1",
+    "event_account_from": "1",
+    "event_amount": "2,400",
+    "event_transfer_type": "send",
+    "event_property": "1",
+    "event_interest": "",
+    "num_years": "",
+    "num_months": ""
+  }
+}

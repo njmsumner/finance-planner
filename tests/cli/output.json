@@ -1,0 +1,257 @@
+{
+  "format": "finance-planner-results",
+  "version": 1,
+  "units": {
+    "currency": "GBP",
+    "monetaryValues": "GBP",
+    "rates": "percent",
+    "dates": "DD/MM/YYYY"
+  },
+  "plan": {
+    "name": "Example Plan",
+    "startDate": "01/01/2027",
+    "endDate": "01/04/2027"
+  },
+  "status": {
+    "state": "success",
+    "message": null
+  },
+  "summary": {
+    "currency": "GBP",
+    "months": 3,
+    "startTotal": 104800,
+    "finalTotal": 110269,
+    "cashGain": 3640,
+    "equityGain": 1469,
+    "netWorthGain": 5469,
+    "averageMonthlyGain": 1823
+  },
+  "monthlyResults": [
+    {
+      "month": 0,
+      "date": "01/01/2027",
+      "totals": {
+        "cashBalance": 6000,
+        "debtBalance": 1200,
+        "propertyValue": 150000,
+        "propertyEquity": 100000,
+        "netWorth": 104800,
+        "monthlySavings": 400,
+        "monthlyGain": 641,
+        "balanceGrowth": 0,
+        "monthlyMortgageRepayment": 241
+      },
+      "accounts": [
+        {
+          "id": "1",
+          "name": "Current Account",
+          "balance": 1000,
+          "monthlySavings": 150,
+          "annualInterestRatePercent": 0
+        },
+        {
+          "id": "2",
+          "name": "Savings Account",
+          "balance": 5000,
+          "monthlySavings": 250,
+          "annualInterestRatePercent": 3
+        }
+      ],
+      "loans": [
+        {
+          "id": "1",
+          "name": "Loan",
+          "balance": 1200,
+          "monthlyPayment": 120
+        }
+      ],
+      "properties": [
+        {
+          "id": "1",
+          "name": "Property",
+          "value": 150000,
+          "mortgageBalance": 50000,
+          "monthlyPayment": 450,
+          "equity": 100000,
+          "annualInterestRatePercent": 5,
+          "annualAppreciationRatePercent": 2,
+          "monthlyRent": 0,
+          "monthlyCost": 0,
+          "loanToValuePercent": 33
+        }
+      ],
+      "messages": []
+    },
+    {
+      "month": 1,
+      "date": "01/02/2027",
+      "totals": {
+        "cashBalance": 8812,
+        "debtBalance": 1080,
+        "propertyValue": 150247,
+        "propertyEquity": 100488,
+        "netWorth": 108220,
+        "monthlySavings": 400,
+        "monthlyGain": 3420,
+        "balanceGrowth": 2412,
+        "monthlyMortgageRepayment": 241
+      },
+      "accounts": [
+        {
+          "id": "1",
+          "name": "Current Account",
+          "balance": 3550,
+          "monthlySavings": 150,
+          "annualInterestRatePercent": 0
+        },
+        {
+          "id": "2",
+          "name": "Savings Account",
+          "balance": 5262.95,
+          "monthlySavings": 250,
+          "annualInterestRatePercent": 3
+        }
+      ],
+      "loans": [
+        {
+          "id": "1",
+          "name": "Loan",
+          "balance": 1080,
+          "monthlyPayment": 120
+        }
+      ],
+      "properties": [
+        {
+          "id": "1",
+          "name": "Property",
+          "value": 150247,
+          "mortgageBalance": 49759,
+          "monthlyPayment": 450,
+          "equity": 100488,
+          "annualInterestRatePercent": 5,
+          "annualAppreciationRatePercent": 2,
+          "monthlyRent": 0,
+          "monthlyCost": -39,
+          "loanToValuePercent": 33
+        }
+      ],
+      "messages": [
+        {
+          "type": "event",
+          "text": "Received Current Account \u00a32,400",
+          "date": "01/01/2027"
+        }
+      ]
+    },
+    {
+      "month": 2,
+      "date": "01/03/2027",
+      "totals": {
+        "cashBalance": 9226,
+        "debtBalance": 960,
+        "propertyValue": 150495,
+        "propertyEquity": 100978,
+        "netWorth": 109244,
+        "monthlySavings": 400,
+        "monthlyGain": 1024,
+        "balanceGrowth": 14,
+        "monthlyMortgageRepayment": 242
+      },
+      "accounts": [
+        {
+          "id": "1",
+          "name": "Current Account",
+          "balance": 3700,
+          "monthlySavings": 150,
+          "annualInterestRatePercent": 0
+        },
+        {
+          "id": "2",
+          "name": "Savings Account",
+          "balance": 5526.55,
+          "monthlySavings": 250,
+          "annualInterestRatePercent": 3
+        }
+      ],
+      "loans": [
+        {
+          "id": "1",
+          "name": "Loan",
+          "balance": 960,
+          "monthlyPayment": 120
+        }
+      ],
+      "properties": [
+        {
+          "id": "1",
+          "name": "Property",
+          "value": 150495,
+          "mortgageBalance": 49517,
+          "monthlyPayment": 450,
+          "equity": 100978,
+          "annualInterestRatePercent": 5,
+          "annualAppreciationRatePercent": 2,
+          "monthlyRent": 0,
+          "monthlyCost": -41,
+          "loanToValuePercent": 32
+        }
+      ],
+      "messages": []
+    },
+    {
+      "month": 3,
+      "date": "01/04/2027",
+      "totals": {
+        "cashBalance": 9640,
+        "debtBalance": 840,
+        "propertyValue": 150743,
+        "propertyEquity": 101469,
+        "netWorth": 110269,
+        "monthlySavings": 400,
+        "monthlyGain": 1025,
+        "balanceGrowth": 14,
+        "monthlyMortgageRepayment": 243
+      },
+      "accounts": [
+        {
+          "id": "1",
+          "name": "Current Account",
+          "balance": 3850,
+          "monthlySavings": 150,
+          "annualInterestRatePercent": 0
+        },
+        {
+          "id": "2",
+          "name": "Savings Account",
+          "balance": 5790.8,
+          "monthlySavings": 250,
+          "annualInterestRatePercent": 3
+        }
+      ],
+      "loans": [
+        {
+          "id": "1",
+          "name": "Loan",
+          "balance": 840,
+          "monthlyPayment": 120
+        }
+      ],
+      "properties": [
+        {
+          "id": "1",
+          "name": "Property",
+          "value": 150743,
+          "mortgageBalance": 49274,
+          "monthlyPayment": 450,
+          "equity": 101469,
+          "annualInterestRatePercent": 5,
+          "annualAppreciationRatePercent": 2,
+          "monthlyRent": 0,
+          "monthlyCost": -42,
+          "loanToValuePercent": 32
+        }
+      ],
+      "messages": []
+    }
+  ]
+}

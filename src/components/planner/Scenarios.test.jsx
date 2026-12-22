@@ -25,6 +25,9 @@ const savedPlan = {
   },
 };
 
+const savedPlanWithoutResults = { ...savedPlan };
+delete savedPlanWithoutResults.result_data;
+
 beforeEach(() => {
   localStorage.clear();
   localStorage.setItem('cfg_SavedPlan', JSON.stringify(savedPlan));
@@ -71,7 +74,40 @@ describe('Saved plans', () => {
     await user.click(screen.getByRole('button', { name: 'Export' }));
 
     expect(download.filename).toBe('plans.json');
-    expect(JSON.parse(decodeURIComponent(download.url.slice(download.url.indexOf(',') + 1)))).toEqual([savedPlan]);
+    const exportedPlans = JSON.parse(decodeURIComponent(download.url.slice(download.url.indexOf(',') + 1)));
+    expect(exportedPlans).toEqual([savedPlanWithoutResults]);
+    expect(exportedPlans[0]).not.toHaveProperty('result_data');
+  });
+
+  it('exports one saved plan without loading it', async () => {
+    const user = userEvent.setup();
+    const downloadClick = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function () {
+      this.dataset.downloadUrl = this.getAttribute('href');
+    });
+    const plannerNavigation = vi.fn();
+    render(
+      <main>
+        <Scenarios />
+        <button
+          id="menu_planner"
+          type="button"
+          aria-label="Planner navigation"
+          onClick={plannerNavigation}
+        />
+        <div id="statusbar" />
+      </main>,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Export plan Saved plan' }));
+
+    const anchor = downloadClick.mock.instances[0];
+    const exportedPlan = JSON.parse(
+      decodeURIComponent(anchor.dataset.downloadUrl.slice(anchor.dataset.downloadUrl.indexOf(',') + 1)),
+    );
+    expect(anchor.download).toBe('SavedPlan.json');
+    expect(exportedPlan).toEqual(savedPlanWithoutResults);
+    expect(exportedPlan).not.toHaveProperty('result_data');
+    expect(plannerNavigation).not.toHaveBeenCalled();
   });
 
   it('announces failures attached to a saved plan as an alert', async () => {
@@ -99,6 +135,14 @@ describe('Saved plans', () => {
       'cfg_DanglingEvent',
       JSON.stringify({ ...savedPlan, user: { ...savedPlan.user, events: ['missing'] } }),
     );
+    localStorage.setItem(
+      'cfg_BlankName',
+      JSON.stringify({ ...savedPlan, user: { ...savedPlan.user, safe_name: '   ' } }),
+    );
+    localStorage.setItem(
+      'cfg_InvalidResults',
+      JSON.stringify({ ...savedPlan, result_data: { ...savedPlan.result_data, data_end: null } }),
+    );
     const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
     render(
@@ -110,7 +154,7 @@ describe('Saved plans', () => {
 
     expect(await screen.findByText('Saved plan')).toBeInTheDocument();
     expect(screen.queryByText('There are no saved plans')).not.toBeInTheDocument();
-    expect(warning).toHaveBeenCalledTimes(4);
+    expect(warning).toHaveBeenCalledTimes(6);
     warning.mockRestore();
   });
 

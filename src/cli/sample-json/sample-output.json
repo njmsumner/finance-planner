@@ -1,0 +1,147 @@
+{
+  "format": "finance-planner-results",
+  "version": 1,
+  "units": {
+    "currency": "GBP",
+    "monetaryValues": "GBP",
+    "rates": "percent",
+    "dates": "DD/MM/YYYY"
+  },
+  "plan": {
+    "name": "Default Plan 3",
+    "startDate": "01/01/2027",
+    "endDate": "01/01/2028"
+  },
+  "status": {
+    "state": "success",
+    "message": null
+  },
+  "summary": {
+    "currency": "GBP",
+    "months": 12,
+    "startTotal": 0,
+    "finalTotal": 24,
+    "cashGain": 14,
+    "equityGain": 0,
+    "netWorthGain": 24,
+    "averageMonthlyGain": 2
+  },
+  "monthlyResults": [
+    {
+      "month": 0,
+      "date": "01/01/2027",
+      "totals": {
+        "cashBalance": 10,
+        "debtBalance": 10,
+        "propertyValue": 0,
+        "propertyEquity": 0,
+        "netWorth": 0,
+        "monthlySavings": 1,
+        "monthlyGain": null,
+        "balanceGrowth": 0,
+        "monthlyMortgageRepayment": null
+      },
+      "accounts": [
+        {
+          "id": "1",
+          "name": "Current Account",
+          "balance": 10,
+          "monthlySavings": 1,
+          "annualInterestRatePercent": 0
+        },
+        {
+          "id": "2",
+          "name": "Savings Account",
+          "balance": 0,
+          "monthlySavings": 0,
+          "annualInterestRatePercent": 0
+        }
+      ],
+      "loans": [
+        {
+          "id": "1",
+          "name": "Loan",
+          "balance": 10,
+          "monthlyPayment": 1
+        }
+      ],
+      "properties": [
+        {
+          "id": "1",
+          "name": "Property",
+          "value": 0,
+          "mortgageBalance": 0,
+          "monthlyPayment": 0,
+          "equity": 0,
+          "annualInterestRatePercent": 0,
+          "annualAppreciationRatePercent": 0,
+          "monthlyRent": 0,
+          "monthlyCost": 0,
+          "loanToValuePercent": 0
+        }
+      ],
+      "messages": []
+    },
+    {
+      "month": 1,
+      "date": "01/02/2027",
+      "totals": {
+        "cashBalance": 11,
+        "debtBalance": 9,
+        "propertyValue": 0,
+        "propertyEquity": 0,
+        "netWorth": 2,
+        "monthlySavings": 1,
+        "monthlyGain": 2,
+        "balanceGrowth": 0,
+        "monthlyMortgageRepayment": null
+      },
+      "accounts": [
+        {
+          "id": "1",
+          "name": "Current Account",
+          "balance": 11,
+          "monthlySavings": 1,
+          "annualInterestRatePercent": 0
+        },
+        {
+          "id": "2",
+          "name": "Savings Account",
+          "balance": 0,
+          "monthlySavings": 0,
+          "annualInterestRatePercent": 0
+        }
+      ],
+      "loans": [
+        {
+          "id": "1",
+          "name": "Loan",
+          "balance": 9,
+          "monthlyPayment": 1
+        }
+      ],
+      "properties": [
+        {
+          "id": "1",
+          "name": "Property",
+          "value": 0,
+          "mortgageBalance": 0,
+          "monthlyPayment": 0,
+          "equity": 0,
+          "annualInterestRatePercent": 0,
+          "annualAppreciationRatePercent": 0,
+          "monthlyRent": 0,
+          "monthlyCost": null,
+          "loanToValuePercent": 0
+        }
+      ],
+      "messages": [
+        {
+          "type": "info",
+          "text": "Mortgage Complete Property",
+          "date": "01/02/2027"
+        }
+      ]
+    }
+  ]
+}

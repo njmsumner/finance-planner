@@ -29,6 +29,50 @@ The root `format` is `finance-planner-results`; `version` is the integer `1`. Co
 
 A numeric value that cannot be represented is `null`; absent collections are empty arrays. Values are not rounded for display. The export is a snapshot of calculation output and does not include the full editable plan inputs.
 
+## Standalone calculation API
+
+The [plan calculator module](../src/plan/plan-calculator.js) exports `calculatePlan(input)`. It accepts either a saved-plan object or JSON text containing one plan in the same shape accepted by the Import page, and returns the version 1 results object described above. Arrays are not accepted: calculate each saved plan separately. The module does not read or write browser storage, render UI, or trigger downloads.
+
+```js
+import { calculatePlan } from './src/plan/plan-calculator.js';
+
+const results = calculatePlan(savedPlanJson);
+```
+
+The input must include a non-empty `user.safe_name`. The saved plan's `user.startdate`, duration fields, entity ID lists, entity records, and event records drive the calculation; when dates or duration fields are absent, the planner's defaults are used. Invalid plan structure or non-numeric monetary, duration, or rate values throw an error.
+
+`calculatePlanWithDetails(input, monthLimit)` is also exported for the planner UI. It returns the same results object under `results` plus raw monthly calculation data and display metadata; callers needing only the documented API should use `calculatePlan`.
+
+### Python CLI wrapper and Node bridge
+
+The [Python CLI wrapper](../src/cli/plan-api.py) accepts either a saved-plan JSON string or a path to a JSON file. The plan can be supplied as the first positional argument or with `-p`/`--plan`. An optional comma-separated field selector can be supplied second or with `-f`/`--fields`; dotted paths can continue through arrays, which are projected element by element. For example, `summary,monthlyResults.date` returns the summary and each month's date while retaining the `monthlyResults` array structure. A result can be written to a file using the third positional argument or `-o`/`--output`.
+
+The wrapper's `-r`/`--readme` action prints its [CLI guide](../src/cli/README.md), and `-s`/`--schema` prints the [saved-plan input schema](../src/cli/sample-json/plan-input.schema.json). These documentation actions cannot be combined with plan, field, or output arguments. The CLI guide documents the complete argument syntax and examples.
+
+For example, from the repository root:
+
+```sh
+python src/cli/plan-api.py tests/cli/fixtures/input_plan.json "summary,monthlyResults.date"
+```
+
+Omit the field selector to return the complete results object. For example, this writes the selected result to a file:
+
+```sh
+python src/cli/plan-api.py --plan tests/cli/fixtures/input_plan.json --fields "summary,monthlyResults.date" --output results.json
+```
+
+The wrapper invokes the [Node bridge](../src/cli/plan-bridge.mjs), which accepts serialized saved-plan JSON as its first command-line argument and writes a JSON object with the results under `result` to standard output. Both scripts resolve the bridge relative to their own location, so the wrapper can be run from another working directory.
+
+Invalid input is reported on standard error and exits with a non-zero status. A plan must include a non-empty `user.safe_name`; `{}` is not a valid plan.
+
+The Python integration test reads the [sample input](../tests/cli/fixtures/input_plan.json), which includes two accounts, a loan, a property, and a cash-receipt event. It checks the three-month summary and calculated event output, exercises positional and option-based arguments, and saves the results to [output.json](../tests/cli/output.json). From the repository root, run it with:
+
+```sh
+python -m unittest discover -s tests/cli -v
+```
+
+This test requires Python 3 and Node.js. It is separate from the Vitest suite run by `npm test`.
+
 Example:
 
 ```json

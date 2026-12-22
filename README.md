@@ -25,11 +25,14 @@ Put static files that should be served unchanged in `public/`; Vite copies them 
 npm test
 npm run build
 npm run preview
+
+python -m unittest discover -s tests/cli -v
 ```
 
 Vitest uses axe-core to check rendered test output for accessibility violations.
 Vitest discovery is scoped to `src/**/*.test.{js,jsx,ts,tsx}`; Playwright specs under `e2e/` are not run by `npm test`.
 Vitest uses the `vmThreads` pool to reuse jsdom per worker while retaining per-file isolation.
+The Python unittest exercises the Python CLI wrapper and Node plan bridge; it requires Python 3 and Node.js. It writes the result to `tests/cli/output.json`.
 
 ## Main workflows
 
@@ -39,11 +42,13 @@ Vitest uses the `vmThreads` pool to reuse jsdom per worker while retaining per-f
 - Save, compare, import and export plans from Plans.
 - Use the mortgage payment, amortization and accumulation calculators in Tools.
 
+For programmatic single-plan calculations and the Node CLI bridge, see the [calculated results and standalone API documentation](docs/results-json-export.md).
+
 ## Plan storage and backups
 
 Saved plans are stored in the browser's local storage, not on a server or in a user account. Storage belongs to the browser profile and site origin, so it is not shared across devices, profiles, or different origins; clearing site data can remove it. The `/finance-planner/` path does not create a separate storage area from other paths on the same origin.
 
-Export plans from the Plans page to keep a backup, and import that JSON file to restore them. A plan snapshot is saved when results are calculated; edits made afterward may not be reflected in the saved snapshot until results are calculated again.
+Export an individual plan from its card or export all plans together on the Plans page to keep a backup, and import the JSON file to restore it. Plan exports contain saved plan data but omit the cached `result_data` calculation snapshot. Edits made after calculating results may not be reflected in the saved snapshot until results are calculated again.
 
 On the Import page, paste a saved plan object or array and preview it before importing. Each plan needs a non-empty `user.safe_name`; invalid records, duplicate `cfg_<safe_name>` keys (exact name matches), and keys that already exist in browser storage block the import. Plans without calculated results are listed as not yet calculated, missing entity ID arrays are inferred from keys such as `account1`, and a missing start date defaults to the first day of next month. Existing plans are never overwritten.
 
