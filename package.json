@@ -1,12 +1,14 @@
 {
   "name": "finance-planner",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "type": "module",
   "base": "/finance-planner/",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
+    "build:help": "node scripts/build-help.mjs",
+    "prebuild": "npm run build:help",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",

@@ -188,7 +188,7 @@ class PlanApiTest(unittest.TestCase):
     def test_schema_option_prints_plan_input_schema(self):
         project_root = Path(__file__).resolve().parents[2]
         api_path = project_root / "src" / "cli" / "plan-api.py"
-        schema_path = project_root / "src" / "cli" / "sample-json" / "plan-input.schema.json"
+        schema_path = project_root / "public" / "sample-json" / "plan-input.schema.json"
         proc = subprocess.run(
             [sys.executable, str(api_path), "--schema"],
             capture_output=True,

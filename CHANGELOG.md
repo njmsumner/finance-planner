@@ -24,6 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   field-selection, and output arguments, and can print its CLI guide or the
   saved-plan input schema. Added a Python integration test for the API.
 - Added single-plan and all-plans JSON exports without cached `result_data`.
+- Added versioned calculated-results JSON export alongside CSV and HTML, with
+  documentation distinguishing result exports from saved-plan backups.
+- Added a generated combined help page, including export guidance, and made
+  the plan input schema and sample available as public static files.
 
 ### Changed
 

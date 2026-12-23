@@ -47,7 +47,7 @@ The input must include a non-empty `user.safe_name`. The saved plan's `user.star
 
 The [Python CLI wrapper](../src/cli/plan-api.py) accepts either a saved-plan JSON string or a path to a JSON file. The plan can be supplied as the first positional argument or with `-p`/`--plan`. An optional comma-separated field selector can be supplied second or with `-f`/`--fields`; dotted paths can continue through arrays, which are projected element by element. For example, `summary,monthlyResults.date` returns the summary and each month's date while retaining the `monthlyResults` array structure. A result can be written to a file using the third positional argument or `-o`/`--output`.
 
-The wrapper's `-r`/`--readme` action prints its [CLI guide](../src/cli/README.md), and `-s`/`--schema` prints the [saved-plan input schema](../src/cli/sample-json/plan-input.schema.json). These documentation actions cannot be combined with plan, field, or output arguments. The CLI guide documents the complete argument syntax and examples.
+The wrapper's `-r`/`--readme` action prints its [CLI guide](../src/cli/README.md), and `-s`/`--schema` prints the [saved-plan input schema](../public/sample-json/plan-input.schema.json). These documentation actions cannot be combined with plan, field, or output arguments. The CLI guide documents the complete argument syntax and examples.
 
 For example, from the repository root:
 

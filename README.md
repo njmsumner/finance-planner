@@ -17,7 +17,7 @@ Open the app at `http://localhost:5173/finance-planner/`.
 
 ## Static files and production build
 
-Put static files that should be served unchanged in `public/`; Vite copies them into the root of the production output. Run `npm run build` to generate the deployable site in `dist/` (the `build` script is a command, not a folder). Do not edit `dist/` directly; it is generated output.
+Put static files that should be served unchanged in `public/`; Vite copies them into the root of the production output. Run `npm run build` to generate the deployable site in `dist/` (the `build` script is a command, not a folder). Before building, it combines the help fragments into `public/html/help.html`, which Vite then copies to `dist/html/help.html`. The combined help is served at `/finance-planner/html/help.html`. Run `npm run build:help` to generate that file on its own. Do not edit `dist/` directly; it is generated output.
 
 ## Quality checks
 
@@ -38,7 +38,7 @@ The Python unittest exercises the Python CLI wrapper and Node plan bridge; it re
 
 - Enter accounts, loans and property in the Planner.
 - Schedule account, property and target events; use Quick Add to start an event with its type selected.
-- Calculate monthly results, inspect detailed rows, and export CSV or HTML.
+- Calculate monthly results, inspect detailed rows, and export CSV, HTML, or structured JSON.
 - Save, compare, import and export plans from Plans.
 - Use the mortgage payment, amortization and accumulation calculators in Tools.
 
@@ -51,6 +51,8 @@ Saved plans are stored in the browser's local storage, not on a server or in a u
 Export an individual plan from its card or export all plans together on the Plans page to keep a backup, and import the JSON file to restore it. Plan exports contain saved plan data but omit the cached `result_data` calculation snapshot. Edits made after calculating results may not be reflected in the saved snapshot until results are calculated again.
 
 On the Import page, paste a saved plan object or array and preview it before importing. Each plan needs a non-empty `user.safe_name`; invalid records, duplicate `cfg_<safe_name>` keys (exact name matches), and keys that already exist in browser storage block the import. Plans without calculated results are listed as not yet calculated, missing entity ID arrays are inferred from keys such as `account1`, and a missing start date defaults to the first day of next month. Existing plans are never overwritten.
+
+The [saved-plan schema](public/sample-json/plan-input.schema.json) and [sample input](public/sample-json/sample-input.json) are also served under `/finance-planner/sample-json/` on the deployed site.
 
 The app uses React 19, React Router 7, Vite 8 and Vitest 5. It is configured for deployment under `/finance-planner/`.
 

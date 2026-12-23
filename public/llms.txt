@@ -1,0 +1,20 @@
+# Finance Planner
+
+## Import saved plans
+
+- Open `/import`. Paste one saved-plan JSON object or an array of plans, preview it, then import.
+- Every plan needs a non-blank `user.safe_name`. The app stores each plan in browser local storage as `cfg_<safe_name>`.
+- Import is all-or-nothing: invalid plans, duplicate names in the import, and names already saved block the import. Existing plans are never overwritten.
+- See the [in-app import help](html/help.html#import) for more details.
+- Use the [plan input schema](sample-json/plan-input.schema.json) for the plan shape and the [sample input](sample-json/sample-input.json) as a complete example.
+- Back up one plan from its card or all plans from `/plans`; these JSON backups omit cached calculation results and can be restored via `/import`.
+
+## Export calculated results
+
+- On `/results`, choose **CSV** for the displayed table, **HTML** for a browser view, or **JSON** for structured calculated results.
+- Results JSON is a versioned `finance-planner-results` snapshot, not a saved-plan backup and cannot be imported as a plan. It uses GBP monetary values, percentage-point rates, and `DD/MM/YYYY` dates.
+- See [in-app export help](html/help.html#export) for more details.
+
+## Documentation
+
+[Help page](html/help.html)

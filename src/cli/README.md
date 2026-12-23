@@ -30,7 +30,7 @@ python src/cli/plan-api.py --schema
 
 ## Input schema
 
-The machine-readable [saved-plan input schema](./sample-json/plan-input.schema.json) documents the structure accepted by the calculator. It is JSON Schema Draft 2020-12 and describes one plan object, not an array. The [sample input](./sample-json/sample-input.json) shows a complete example.
+The machine-readable [saved-plan input schema](../../public/sample-json/plan-input.schema.json) documents the structure accepted by the calculator. It is JSON Schema Draft 2020-12 and describes one plan object, not an array. The [sample input](../../public/sample-json/sample-input.json) shows a complete example.
 
 At the top level, `user` contains the plan metadata and ID lists, while each entity is a separate object named by its type and ID (`account1`, `loan1`, `property1`, `event1`, and so on). For example, `user.accounts: [1, 2]` selects the `account1` and `account2` objects. If an entity ID list is omitted, the calculator discovers records from their top-level keys. Event IDs in `user.events` must refer to corresponding `eventN` objects, and each event needs an `event_date` and a supported `event_type`.
 

@@ -8,7 +8,12 @@ from pathlib import Path
 CLI_DESCRIPTION = "Calculate results for one saved plan."
 JSON_ENCODING = "utf-8"
 README_PATH = Path(__file__).resolve().with_name("README.md")
-SCHEMA_PATH = Path(__file__).resolve().parent / "sample-json" / "plan-input.schema.json"
+SCHEMA_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "public"
+    / "sample-json"
+    / "plan-input.schema.json"
+)
 BRIDGE_PATH = Path(__file__).resolve().with_name("plan-bridge.mjs")
 FIELD_PATH_ERROR = "field paths must contain non-empty names separated by dots"
 PLAN_REQUIRED_ERROR = (
