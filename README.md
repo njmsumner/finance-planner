@@ -17,7 +17,7 @@ Open the app at `http://localhost:5173/finance-planner/`.
 
 ## Static files and production build
 
-Put static files that should be served unchanged in `public/`; Vite copies them into the root of the production output. Run `npm run build` to generate the deployable site in `dist/` (the `build` script is a command, not a folder). Before building, it combines the help fragments into `public/html/help.html`, which Vite then copies to `dist/html/help.html`. The combined help is served at `/finance-planner/html/help.html`. Run `npm run build:help` to generate that file on its own. Do not edit `dist/` directly; it is generated output.
+Put static files that should be served unchanged in `public/`; Vite copies them into the root of the production output. Run `npm run build` to generate the deployable site in `dist/` (the `build` script is a command, not a folder). Before building, it combines the help fragments into `public/html/help.html`, which Vite then copies to `dist/html/help.html`. The combined help is served at `/finance-planner/html/help.html`; the agent guide at `public/llms.txt` is served at `/finance-planner/llms.txt`. Run `npm run build:help` to generate the combined help on its own. Do not edit `dist/` directly; it is generated output.
 
 ## Quality checks
 

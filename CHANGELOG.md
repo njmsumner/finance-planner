@@ -27,7 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added versioned calculated-results JSON export alongside CSV and HTML, with
   documentation distinguishing result exports from saved-plan backups.
 - Added a generated combined help page, including export guidance, and made
-  the plan input schema and sample available as public static files.
+  the plan input schema and sample available as public static files. Published
+  the agent guide from `public/llms.txt` as a static site resource.
 
 ### Changed
 
