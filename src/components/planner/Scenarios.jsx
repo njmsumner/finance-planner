@@ -231,7 +231,7 @@ class Scenarios extends React.Component {
   };
 
   import = () => {
-    window.location.href = "/finance-planner/import";
+    this.props.onImport();
   };
 
   exportAll = () => {

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import ScenariosPage from './ScenariosPage.jsx';
 
 beforeEach(() => {
@@ -10,7 +11,9 @@ describe('Saved plans page', () => {
   it('renders saved plans and announces the current status', async () => {
     render(
       <main>
-        <ScenariosPage />
+        <MemoryRouter>
+          <ScenariosPage />
+        </MemoryRouter>
       </main>,
     );
 
