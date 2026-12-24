@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Corrected Target Total events to check current net worth, including property equity
+  and loan balances, rather than account balances alone.
 - Corrected month-offset handling for invalid dates and non-integer values.
 - Prevented invalid or incomplete saved data from disrupting planner and
   calculator workflows.
