@@ -161,6 +161,41 @@ describe('saved-plan calculation API', () => {
 		);
 	});
 
+	it('checks total targets against current net worth including property equity', () => {
+		const plan = structuredClone(savedPlan);
+		plan.user.events = [1, 2];
+		plan.event1 = {
+			event_num: 1,
+			event_date: '2025-01-02',
+			event_type: 'cash_receipt',
+			event_account_to: '1',
+			event_amount: '1000',
+		};
+		plan.event2 = {
+			event_num: 2,
+			event_date: '2025-01-02',
+			event_type: 'target_total',
+			event_amount: '3500',
+		};
+		plan.user.properties = [1];
+		plan.property1 = {
+			enabled: true,
+			property_name: 'Home',
+			property_value: '10000',
+			loan_amount: '8000',
+			monthly_payment: '0',
+			interest_rate: '0',
+			appreciation_rate: '0',
+		};
+
+		const result = calculatePlan(plan);
+
+		expect(result.status.state).toBe('success');
+		expect(result.monthlyResults[1].messages).toContainEqual(
+			expect.objectContaining({ type: 'info', text: 'Target Total £3,500' }),
+		);
+	});
+
 	it('reports a remortgage against an already-settled property without throwing', () => {
 		const plan = addEvent(savedPlan, {
 			event_type: 'remortgage',

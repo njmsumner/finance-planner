@@ -248,7 +248,7 @@ class PlanCalculation {
           }
           this.addMessage(
             data,
-            data.total_balance <= amount ? "error" : "info",
+            this.getTotalWealth(data) <= amount ? "error" : "info",
             PlannerUtils().getEventName(event),
             event.event_date,
           );
@@ -471,6 +471,16 @@ class PlanCalculation {
 
   addAllValues(items, key) {
     return items.reduce((total, item) => total + Number.parseInt(item[key]), 0);
+  }
+
+  getTotalWealth(data) {
+    const totalBalance = this.addAllValues(data.accounts, "balance");
+    const totalEquity = data.properties.reduce(
+      (total, property) => total + (property.enabled ? property.property_value - property.loan_amount : 0),
+      0,
+    );
+    const totalDebt = this.addAllValues(data.loans, "loan_amount");
+    return totalBalance + totalEquity - totalDebt;
   }
 
   processLoan(data, counter, index) {
