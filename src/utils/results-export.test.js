@@ -91,6 +91,25 @@ describe('structured results export', () => {
     expect(result.summary.finalTotal).toBe(1100);
   });
 
+  it('rounds exported monetary values to two decimal places', () => {
+    const imprecise = {
+      ...dataStart,
+      total: 66672.57999999997,
+      total_balance: 66672.57999999997,
+      accounts: [{ ...dataStart.accounts[0], balance: 66672.57999999997 }],
+    };
+    const result = createResultsExport({
+      planName: 'Household plan',
+      dataStart: imprecise,
+      dataEnd: imprecise,
+      monthlyResults: [imprecise],
+    });
+
+    expect(result.summary.startTotal).toBe(66672.58);
+    expect(result.monthlyResults[0].totals.cashBalance).toBe(66672.58);
+    expect(result.monthlyResults[0].accounts[0].balance).toBe(66672.58);
+  });
+
   it('downloads JSON with a JSON content type and a descriptive filename', () => {
     const triggerDownload = vi.fn();
     const data = createResultsExport({

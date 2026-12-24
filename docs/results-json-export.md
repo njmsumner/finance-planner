@@ -18,7 +18,7 @@ The root `format` is `finance-planner-results`; `version` is the integer `1`. Co
 | `summary.months` | Number of month intervals from the first result (`month: 0`) to the last. |
 | `summary.startTotal`, `summary.finalTotal` | Net worth at the first and last calculated month, in GBP. |
 | `summary.cashGain`, `summary.equityGain`, `summary.netWorthGain` | Last-minus-first change in cash balance, property equity, and net worth, in GBP. |
-| `summary.averageMonthlyGain` | Planner's average net-worth gain per interval, in GBP, integer-truncated to match the existing summary. Zero when there are no month intervals. |
+| `summary.averageMonthlyGain` | Average net-worth gain per interval, in GBP, rounded to two decimal places. Zero when there are no month intervals. |
 | `monthlyResults` | One object per calculated month, including month zero even when the HTML table omits intermediate display rows. |
 | `monthlyResults[].month`, `date` | Zero-based month index and calculated date. |
 | `monthlyResults[].totals` | `cashBalance`, `debtBalance`, `propertyValue`, `propertyEquity`, `netWorth`, `monthlySavings`, `monthlyGain`, `balanceGrowth`, and `monthlyMortgageRepayment`, all in GBP. `netWorth` is cash balance + property equity - loan debt. |
@@ -27,7 +27,7 @@ The root `format` is `finance-planner-results`; `version` is the integer `1`. Co
 | `monthlyResults[].properties[]` | Property `id`, `name`, `value`, `mortgageBalance`, `monthlyPayment`, `equity`, `monthlyRent`, and `monthlyCost` (GBP), plus annual interest/appreciation rates and `loanToValuePercent`. |
 | `monthlyResults[].messages[]` | Calculation/event messages with `type`, `text`, and display `date`; an `error` message can explain a failed status. |
 
-A numeric value that cannot be represented is `null`; absent collections are empty arrays. Values are not rounded for display. The export is a snapshot of calculation output and does not include the full editable plan inputs.
+A numeric value that cannot be represented is `null`; absent collections are empty arrays. Monetary values are rounded to two decimal places (JSON numbers may omit trailing zeroes). The export is a snapshot of calculation output and does not include the full editable plan inputs.
 
 ## Standalone calculation API
 

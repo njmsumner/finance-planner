@@ -7,6 +7,11 @@ function finiteNumber(value) {
   return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }
 
+function monetaryValue(value) {
+  const number = finiteNumber(value);
+  return number === null ? null : Number((number + Math.sign(number) * Number.EPSILON).toFixed(2));
+}
+
 function textValue(value) {
   return typeof value === 'string' ? value : null;
 }
@@ -20,40 +25,40 @@ function mapMonthlyResult(data) {
     month: finiteNumber(data.counter),
     date: textValue(data.newDate),
     totals: {
-      cashBalance: finiteNumber(data.total_balance),
-      debtBalance: finiteNumber(data.total_debt),
-      propertyValue: finiteNumber(data.total_value),
-      propertyEquity: finiteNumber(data.total_equity),
-      netWorth: finiteNumber(data.total),
-      monthlySavings: finiteNumber(data.total_save),
-      monthlyGain: finiteNumber(data.gain_month),
-      balanceGrowth: finiteNumber(data.balance_growth),
-      monthlyMortgageRepayment: finiteNumber(data.total_repayment_month),
+      cashBalance: monetaryValue(data.total_balance),
+      debtBalance: monetaryValue(data.total_debt),
+      propertyValue: monetaryValue(data.total_value),
+      propertyEquity: monetaryValue(data.total_equity),
+      netWorth: monetaryValue(data.total),
+      monthlySavings: monetaryValue(data.total_save),
+      monthlyGain: monetaryValue(data.gain_month),
+      balanceGrowth: monetaryValue(data.balance_growth),
+      monthlyMortgageRepayment: monetaryValue(data.total_repayment_month),
     },
     accounts: mapRecords(data.accounts, (account) => ({
       id: account.num ?? null,
       name: textValue(account.account_name),
-      balance: finiteNumber(account.balance),
-      monthlySavings: finiteNumber(account.save_rate),
+      balance: monetaryValue(account.balance),
+      monthlySavings: monetaryValue(account.save_rate),
       annualInterestRatePercent: finiteNumber(account.interest_rate),
     })),
     loans: mapRecords(data.loans, (loan) => ({
       id: loan.num ?? null,
       name: textValue(loan.loan_name),
-      balance: finiteNumber(loan.loan_amount),
-      monthlyPayment: finiteNumber(loan.monthly_payment),
+      balance: monetaryValue(loan.loan_amount),
+      monthlyPayment: monetaryValue(loan.monthly_payment),
     })),
     properties: mapRecords(data.properties, (property) => ({
       id: property.num ?? null,
       name: textValue(property.property_name),
-      value: finiteNumber(property.property_value),
-      mortgageBalance: finiteNumber(property.loan_amount),
-      monthlyPayment: finiteNumber(property.monthly_payment),
-      equity: finiteNumber(property.equity),
+      value: monetaryValue(property.property_value),
+      mortgageBalance: monetaryValue(property.loan_amount),
+      monthlyPayment: monetaryValue(property.monthly_payment),
+      equity: monetaryValue(property.equity),
       annualInterestRatePercent: finiteNumber(property.interest_rate),
       annualAppreciationRatePercent: finiteNumber(property.appreciation_rate),
-      monthlyRent: finiteNumber(property.rent_value),
-      monthlyCost: finiteNumber(property.cost),
+      monthlyRent: monetaryValue(property.rent_value),
+      monthlyCost: monetaryValue(property.cost),
       loanToValuePercent: finiteNumber(property.ltv),
     })),
     messages: mapRecords(data.messages, (message) => ({
@@ -67,15 +72,17 @@ function mapMonthlyResult(data) {
 /** Create the stable v1 machine-readable representation of one calculation. */
 export function createResultsExport({ planName, dataStart, dataEnd, monthlyResults }) {
   const failureMessage = textValue(dataEnd?.failedMsg) || '';
-  const startTotal = finiteNumber(dataStart?.total);
-  const finalTotal = finiteNumber(dataEnd?.total);
+  const startTotal = monetaryValue(dataStart?.total);
+  const finalTotal = monetaryValue(dataEnd?.total);
   const cashGain = finiteNumber(dataEnd?.total_balance) !== null && finiteNumber(dataStart?.total_balance) !== null
-    ? dataEnd.total_balance - dataStart.total_balance
+    ? monetaryValue(dataEnd.total_balance - dataStart.total_balance)
     : null;
   const equityGain = finiteNumber(dataEnd?.total_equity) !== null && finiteNumber(dataStart?.total_equity) !== null
-    ? dataEnd.total_equity - dataStart.total_equity
+    ? monetaryValue(dataEnd.total_equity - dataStart.total_equity)
     : null;
-  const netWorthGain = finalTotal !== null && startTotal !== null ? finalTotal - startTotal : null;
+  const netWorthGain = finalTotal !== null && startTotal !== null
+    ? monetaryValue(finalTotal - startTotal)
+    : null;
   const months = finiteNumber(dataEnd?.counter) ?? 0;
 
   return {
@@ -105,7 +112,7 @@ export function createResultsExport({ planName, dataStart, dataEnd, monthlyResul
       equityGain,
       netWorthGain,
       averageMonthlyGain: finiteNumber(dataEnd?.counter) > 0 && netWorthGain !== null
-        ? Number.parseInt(String(netWorthGain / dataEnd.counter), 10)
+        ? monetaryValue(netWorthGain / dataEnd.counter)
         : 0,
     },
     monthlyResults: mapRecords(monthlyResults, mapMonthlyResult),
