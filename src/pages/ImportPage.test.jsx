@@ -1,10 +1,16 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it } from 'vitest';
 import ImportPage from './ImportPage.jsx';
 
-const firstPlan = { user: { safe_name: 'FirstPlan', scenario_name: 'First Plan' }, account1: { balance: 1000 } };
-const secondPlan = { user: { safe_name: 'SecondPlan', scenario_name: 'Second Plan' }, account1: { balance: 2000 } };
+const firstPlan = {
+  user: { safe_name: 'FirstPlan', scenario_name: 'First Plan' },
+  account1: { balance: 1000 },
+};
+const secondPlan = {
+  user: { safe_name: 'SecondPlan', scenario_name: 'Second Plan' },
+  account1: { balance: 2000 },
+};
 const planWithoutSafeName = { user: {} };
 
 beforeEach(() => localStorage.clear());
@@ -34,7 +40,9 @@ describe('ImportPage', () => {
   it('previews invalid records without changing storage and blocks import', async () => {
     const { unmount } = renderImportPage();
     fireEvent.change(screen.getByLabelText('Saved plan JSON'), {
-      target: { value: JSON.stringify([firstPlan, planWithoutSafeName, secondPlan]) },
+      target: {
+        value: JSON.stringify([firstPlan, planWithoutSafeName, secondPlan]),
+      },
     });
 
     await userEvent.click(screen.getByRole('button', { name: 'Preview import' }));
@@ -54,7 +62,9 @@ describe('ImportPage', () => {
     });
 
     await userEvent.click(screen.getByRole('button', { name: 'Preview import' }));
-    expect(screen.getByText(/Preview: 2 records; 0 invalid records\. No saved plans have changed\./)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Preview: 2 records; 0 invalid records\. No saved plans have changed\./),
+    ).toBeInTheDocument();
     expect(localStorage.length).toBe(0);
     expect(screen.getByRole('button', { name: 'Import plans' })).toBeEnabled();
 
@@ -101,7 +111,13 @@ describe('ImportPage', () => {
     const storageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
     Object.defineProperty(globalThis, 'localStorage', {
       configurable: true,
-      value: { getItem: () => null, removeItem: () => {}, setItem: () => { throw null; } },
+      value: {
+        getItem: () => null,
+        removeItem: () => {},
+        setItem: () => {
+          throw null;
+        },
+      },
     });
 
     try {
@@ -123,7 +139,9 @@ describe('ImportPage', () => {
     const { unmount } = renderImportPage();
 
     const textarea = screen.getByLabelText('Saved plan JSON');
-    fireEvent.change(textarea, { target: { value: JSON.stringify(firstPlan) } });
+    fireEvent.change(textarea, {
+      target: { value: JSON.stringify(firstPlan) },
+    });
 
     await userEvent.click(screen.getByRole('button', { name: 'Preview import' }));
     await userEvent.click(screen.getByRole('button', { name: 'Import plans' }));
@@ -141,7 +159,9 @@ describe('ImportPage', () => {
     const { unmount } = renderImportPage();
 
     const textarea = screen.getByLabelText('Saved plan JSON');
-    fireEvent.change(textarea, { target: { value: JSON.stringify([firstPlan, secondPlan]) } });
+    fireEvent.change(textarea, {
+      target: { value: JSON.stringify([firstPlan, secondPlan]) },
+    });
 
     await userEvent.click(screen.getByRole('button', { name: 'Preview import' }));
     await userEvent.click(screen.getByRole('button', { name: 'Import plans' }));
@@ -173,7 +193,9 @@ describe('ImportPage', () => {
     const { unmount } = renderImportPage();
 
     const textarea = screen.getByLabelText('Saved plan JSON');
-    fireEvent.change(textarea, { target: { value: JSON.stringify([planWithoutSafeName]) } });
+    fireEvent.change(textarea, {
+      target: { value: JSON.stringify([planWithoutSafeName]) },
+    });
 
     const button = screen.getByRole('button', { name: 'Preview import' });
     await userEvent.click(button);

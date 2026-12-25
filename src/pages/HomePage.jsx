@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import Card from '../components/ui/Card';
 import Version from '../components/ui/Version';
@@ -39,8 +38,7 @@ function getCurrentPlan() {
 }
 
 const WELCOME_HEADING = 'Welcome to Finance Planner';
-const WELCOME_INTRO =
-  'Predict your finances based on your current balances, rate of savings, loans and mortgages.';
+const WELCOME_INTRO = 'Predict your finances based on your current balances, rate of savings, loans and mortgages.';
 
 const ACTIONS = [
   {
@@ -50,8 +48,8 @@ const ACTIONS = [
     linkText: 'Open Planner',
     to: '/planner',
     icon: (
-      <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false" fill="currentColor">
-        <path d="M3 5h18v2H3V5zm0 6h18v2H3v-2zm0 6h12v2H3v-2z" />
+      <svg viewBox='0 0 24 24' width='36' height='36' aria-hidden='true' focusable='false' fill='currentColor'>
+        <path d='M3 5h18v2H3V5zm0 6h18v2H3v-2zm0 6h12v2H3v-2z' />
       </svg>
     ),
   },
@@ -62,8 +60,8 @@ const ACTIONS = [
     linkText: 'Open Events',
     to: '/planner?pane=events',
     icon: (
-      <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false" fill="currentColor">
-        <path d="M7 2v2h10V2h2v2h1a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V2h2zm14 8H3v10h18V10zM3 8v2h18V8H3zm5 4h8v2H8v-2z" />
+      <svg viewBox='0 0 24 24' width='36' height='36' aria-hidden='true' focusable='false' fill='currentColor'>
+        <path d='M7 2v2h10V2h2v2h1a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V2h2zm14 8H3v10h18V10zM3 8v2h18V8H3zm5 4h8v2H8v-2z' />
       </svg>
     ),
   },
@@ -74,8 +72,8 @@ const ACTIONS = [
     linkText: 'Open Results',
     to: '/results',
     icon: (
-      <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false" fill="currentColor">
-        <path d="M4 20h16v2H2V2h2v18zm3-3V9h3v8H7zm5 0V4h3v13h-3zm5 0v-6h3v6h-3z" />
+      <svg viewBox='0 0 24 24' width='36' height='36' aria-hidden='true' focusable='false' fill='currentColor'>
+        <path d='M4 20h16v2H2V2h2v18zm3-3V9h3v8H7zm5 0V4h3v13h-3zm5 0v-6h3v6h-3z' />
       </svg>
     ),
   },
@@ -86,8 +84,8 @@ const ACTIONS = [
     linkText: 'Open Plans',
     to: '/plans',
     icon: (
-      <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false" fill="currentColor">
-        <path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 11h8v2H8v-2zm0 4h8v2H8v-2z" />
+      <svg viewBox='0 0 24 24' width='36' height='36' aria-hidden='true' focusable='false' fill='currentColor'>
+        <path d='M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 11h8v2H8v-2zm0 4h8v2H8v-2z' />
       </svg>
     ),
   },
@@ -98,8 +96,8 @@ const ACTIONS = [
     linkText: 'Open Tools',
     to: '/tools',
     icon: (
-      <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false" fill="currentColor">
-        <path d="M21.7 18.3l-5.4-5.4a7 7 0 0 0 .7-3 7 7 0 1 0-7 7 7 7 0 0 0 3-.7l5.4 5.4 1.4-1.4zM4 10a6 6 0 1 1 12 0 6 6 0 0 1-12 0z" />
+      <svg viewBox='0 0 24 24' width='36' height='36' aria-hidden='true' focusable='false' fill='currentColor'>
+        <path d='M21.7 18.3l-5.4-5.4a7 7 0 0 0 .7-3 7 7 0 1 0-7 7 7 7 0 0 0 3-.7l5.4 5.4 1.4-1.4zM4 10a6 6 0 1 1 12 0 6 6 0 0 1-12 0z' />
       </svg>
     ),
   },
@@ -110,8 +108,8 @@ const ACTIONS = [
     linkText: 'Continue planning',
     to: '/planner',
     icon: (
-      <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false" fill="currentColor">
-        <path d="M12 4l-1.4 1.4L16.2 11H4v2h12.2l-5.6 5.6L12 20l8-8-8-8z" />
+      <svg viewBox='0 0 24 24' width='36' height='36' aria-hidden='true' focusable='false' fill='currentColor'>
+        <path d='M12 4l-1.4 1.4L16.2 11H4v2h12.2l-5.6 5.6L12 20l8-8-8-8z' />
       </svg>
     ),
   },
@@ -127,7 +125,8 @@ function HomePage() {
         <p>{WELCOME_INTRO}</p>
         {currentPlan ? (
           <p>
-            Planning horizon for <strong>{currentPlan.scenario_name}</strong>: {currentPlan.startdate} to {currentPlan.enddate} ({currentPlan.totalMonths} months)
+            Planning horizon for <strong>{currentPlan.scenario_name}</strong>: {currentPlan.startdate} to{' '}
+            {currentPlan.enddate} ({currentPlan.totalMonths} months)
           </p>
         ) : (
           <>
@@ -136,28 +135,32 @@ function HomePage() {
               <br />
               Start a new plan in the Planner to track your finances.
             </p>
-            <p>Go to <Link to="/planner">Planner</Link> to set up your first plan.</p>
+            <p>
+              Go to <Link to='/planner'>Planner</Link> to set up your first plan.
+            </p>
           </>
         )}
         <ul className={classes.actionGrid}>
-          {ACTIONS.map(({ key, heading, description, linkText, to, icon }) => (
-            <li key={key} className={classes.actionCard}>
-              <div className={classes.actionIcon} aria-hidden="true">
-                {icon}
-              </div>
-              <h2>{heading}</h2>
-              <p>{description}</p>
-              <Link to={to}>{linkText}</Link>
-            </li>
-          ))}
+          {ACTIONS.filter(({ key }) => key !== 'continue' || currentPlan !== null).map(
+            ({ key, heading, description, linkText, to, icon }) => (
+              <li key={key} className={classes.actionCard}>
+                <div className={classes.actionIcon} aria-hidden='true'>
+                  {icon}
+                </div>
+                <h2>{heading}</h2>
+                <p>{description}</p>
+                <Link to={to}>{linkText}</Link>
+              </li>
+            ),
+          )}
         </ul>
       </section>
       <Card>
-        <div id="statusbar">
+        <div id='statusbar'>
           <Version />
         </div>
       </Card>
-      <div className="spacer_50" />
+      <div className='spacer_50' />
     </>
   );
 }

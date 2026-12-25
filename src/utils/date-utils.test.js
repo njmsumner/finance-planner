@@ -17,19 +17,12 @@ describe('DateUtils.monthsFromDate', () => {
   });
 
   it('rejects invalid start dates', () => {
-    expect(() => dateUtils.monthsFromDate(new Date('invalid'), 1)).toThrow(
-      'startDate must be a valid date',
-    );
+    expect(() => dateUtils.monthsFromDate(new Date('invalid'), 1)).toThrow('startDate must be a valid date');
   });
 
-  it.each([1.5, '1.5', '1 month', '', null, true])(
-    'rejects non-integer month offset %j',
-    (months) => {
-      expect(() => dateUtils.monthsFromDate(new Date(2024, 0, 15), months)).toThrow(
-        'months must be an integer',
-      );
-    },
-  );
+  it.each([1.5, '1.5', '1 month', '', null, true])('rejects non-integer month offset %j', (months) => {
+    expect(() => dateUtils.monthsFromDate(new Date(2024, 0, 15), months)).toThrow('months must be an integer');
+  });
 
   it('accepts integer month offsets supplied as strings', () => {
     const result = dateUtils.monthsFromDate(new Date(2024, 0, 15), '1');

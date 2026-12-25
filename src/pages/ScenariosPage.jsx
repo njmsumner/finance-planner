@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
-import Card from '../components/ui/Card';
 import Scenarios from '../components/planner/Scenarios';
+import Card from '../components/ui/Card';
 
 const PAGE_TITLE = 'Saved Plans';
 const READY_STATUS = 'Ready';
@@ -15,11 +15,11 @@ function ScenariosPage() {
         <Scenarios onImport={() => navigate('/import')} />
       </Card>
       <Card>
-        <div id="statusbar" role="status" aria-live="polite">
+        <div id='statusbar' role='status' aria-live='polite'>
           {READY_STATUS}
         </div>
       </Card>
-      <div className="spacer_50" />
+      <div className='spacer_50' />
     </section>
   );
 }

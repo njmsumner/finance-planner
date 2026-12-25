@@ -16,9 +16,7 @@ describe('Layout', () => {
     renderLayout(<h1>Planner content</h1>);
 
     expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
-    expect(screen.getByRole('main')).toContainElement(
-      screen.getByRole('heading', { name: 'Planner content' }),
-    );
+    expect(screen.getByRole('main')).toContainElement(screen.getByRole('heading', { name: 'Planner content' }));
     expect(screen.getByRole('dialog')).toHaveAccessibleName('Popup Title');
   });
 
@@ -32,9 +30,7 @@ describe('Layout', () => {
     renderLayout(null, ['/planner']);
 
     expect(screen.getByRole('link', { name: 'Planner' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: 'Home', exact: true })).not.toHaveAttribute(
-      'aria-current',
-    );
+    expect(screen.getByRole('link', { name: 'Home', exact: true })).not.toHaveAttribute('aria-current');
     expect(screen.getByRole('link', { name: 'Planner' })).toHaveAttribute('id', 'menu_planner');
   });
 });

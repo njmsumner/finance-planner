@@ -83,14 +83,14 @@ function ToolsPanel() {
   }
 
   return (
-    <div className="toolspanel">
-      <div className="panel">
+    <div className='toolspanel'>
+      <div className='panel'>
         <MortgagePaymentTool sharedData={sharedData} handleChange={handleChange} />
       </div>
-      <div className="panel">
+      <div className='panel'>
         <AmortizationTool sharedData={sharedData} handleChange={handleChange} />
       </div>
-      <div className="panel">
+      <div className='panel'>
         <AccumulationTool sharedData={sharedData} handleChange={handleChange} />
       </div>
     </div>
@@ -98,4 +98,3 @@ function ToolsPanel() {
 }
 
 export default ToolsPanel;
-

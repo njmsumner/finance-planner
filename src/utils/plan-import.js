@@ -41,7 +41,12 @@ export function previewPlanImport(jsonText, storage = globalThis.localStorage) {
   if (records.length === 0) {
     return {
       plans: [],
-      issues: [{ record: null, message: 'The import does not contain any saved plans.' }],
+      issues: [
+        {
+          record: null,
+          message: 'The import does not contain any saved plans.',
+        },
+      ],
       recordCount: 0,
       invalidRecordCount: 0,
       canImport: false,
@@ -53,15 +58,26 @@ export function previewPlanImport(jsonText, storage = globalThis.localStorage) {
 
   records.forEach((plan, index) => {
     const recordNumber = index + 1;
-    if (!isPlanRecord(plan) || !isPlanRecord(plan.user) || typeof plan.user.safe_name !== 'string' || plan.user.safe_name.trim() === '') {
-      issues.push({ record: recordNumber, message: `Plan ${recordNumber} must be a JSON object with a non-empty user.safe_name.` });
+    if (
+      !isPlanRecord(plan) ||
+      !isPlanRecord(plan.user) ||
+      typeof plan.user.safe_name !== 'string' ||
+      plan.user.safe_name.trim() === ''
+    ) {
+      issues.push({
+        record: recordNumber,
+        message: `Plan ${recordNumber} must be a JSON object with a non-empty user.safe_name.`,
+      });
       return;
     }
 
     plans.push(plan);
     const key = `cfg_${plan.user.safe_name}`;
     if (seenKeys.has(key)) {
-      issues.push({ record: recordNumber, message: `Plan ${recordNumber} uses duplicate saved-plan key "${key}".` });
+      issues.push({
+        record: recordNumber,
+        message: `Plan ${recordNumber} uses duplicate saved-plan key "${key}".`,
+      });
       return;
     }
 
@@ -69,10 +85,16 @@ export function previewPlanImport(jsonText, storage = globalThis.localStorage) {
     if (storage) {
       try {
         if (storage.getItem(key) !== null) {
-          issues.push({ record: recordNumber, message: `Saved-plan key "${key}" already exists. Rename or remove it before importing.` });
+          issues.push({
+            record: recordNumber,
+            message: `Saved-plan key "${key}" already exists. Rename or remove it before importing.`,
+          });
         }
       } catch {
-        issues.push({ record: null, message: 'Unable to check saved-plan storage. Check browser storage access and try again.' });
+        issues.push({
+          record: null,
+          message: 'Unable to check saved-plan storage. Check browser storage access and try again.',
+        });
       }
     }
   });

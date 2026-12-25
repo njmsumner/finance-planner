@@ -85,7 +85,9 @@ describe('Loan', () => {
     );
 
     renderLoan();
-    fireEvent.change(screen.getByRole('textbox', { name: 'Loan 1 name' }), { target: { value: 'Car loan' } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Loan 1 name' }), {
+      target: { value: 'Car loan' },
+    });
 
     expect(screen.getByRole('textbox', { name: 'Loan 1 total loan amount' })).toHaveValue('0');
     expect(JSON.parse(localStorage.getItem('loan1')).loan_amount).toBe('0');

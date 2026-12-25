@@ -6,10 +6,13 @@ beforeEach(() => localStorage.clear());
 
 describe('AccumulationTool', () => {
   it('renders safely with missing shared data, callbacks, and malformed saved terms', () => {
-    localStorage.setItem('tool_Accumulation', JSON.stringify({
-      num_years: { value: '10' },
-      num_payments: ['120'],
-    }));
+    localStorage.setItem(
+      'tool_Accumulation',
+      JSON.stringify({
+        num_years: { value: '10' },
+        num_payments: ['120'],
+      }),
+    );
 
     render(
       <main>
@@ -26,27 +29,31 @@ describe('AccumulationTool', () => {
   });
 
   it('calculates valid accumulation and enforces the supported duration range', () => {
-    localStorage.setItem('tool_Accumulation', JSON.stringify({
-      num_years: '',
-      num_payments: '24',
-    }));
+    localStorage.setItem(
+      'tool_Accumulation',
+      JSON.stringify({
+        num_years: '',
+        num_payments: '24',
+      }),
+    );
     render(
       <main>
-        <AccumulationTool
-          sharedData={{ amount: '1,000', rate: '12' }}
-          handleChange={() => {}}
-        />
+        <AccumulationTool sharedData={{ amount: '1,000', rate: '12' }} handleChange={() => {}} />
       </main>,
     );
 
     expect(document.getElementById('increase')).toHaveValue('254');
     expect(document.getElementById('accumulated_amount')).toHaveValue('1,254');
 
-    fireEvent.change(screen.getByLabelText(/^Years/), { target: { value: '2' } });
+    fireEvent.change(screen.getByLabelText(/^Years/), {
+      target: { value: '2' },
+    });
     expect(screen.getByLabelText(/Or Months/)).toHaveValue(24);
     expect(document.getElementById('accumulated_amount')).toHaveValue('1,254');
 
-    fireEvent.change(screen.getByLabelText(/Or Months/), { target: { value: '1000' } });
+    fireEvent.change(screen.getByLabelText(/Or Months/), {
+      target: { value: '1000' },
+    });
     expect(screen.getByLabelText(/Or Months/)).toHaveValue(24);
     expect(document.getElementById('accumulated_amount')).toHaveValue('1,254');
   });
@@ -55,17 +62,16 @@ describe('AccumulationTool', () => {
     const handleChange = vi.fn();
     render(
       <main>
-        <AccumulationTool
-          sharedData={{ amount: '-1', rate: '101' }}
-          handleChange={handleChange}
-        />
+        <AccumulationTool sharedData={{ amount: '-1', rate: '101' }} handleChange={handleChange} />
       </main>,
     );
 
     expect(document.getElementById('increase')).toHaveValue('');
     expect(document.getElementById('accumulated_amount')).toHaveValue('');
 
-    fireEvent.change(screen.getByLabelText(/^Rate/), { target: { value: '5' } });
+    fireEvent.change(screen.getByLabelText(/^Rate/), {
+      target: { value: '5' },
+    });
     expect(handleChange).toHaveBeenCalledWith({ amount: '-1', rate: '5' });
   });
 });

@@ -12,14 +12,9 @@ const closeContextHelp = PlannerUtils().closeContextHelp;
 
 function HelpPanel() {
   return (
-    <div className="panelitem hide" id={PANEL_ID} data-help="help">
+    <div className='panelitem hide' id={PANEL_ID} data-help='help'>
       <div className={classes.actions}>
-        <button
-          data-id={CLOSE_BUTTON_ID}
-          data-title={CLOSE_BUTTON_TITLE}
-          type="button"
-          onClick={closeContextHelp}
-        >
+        <button data-id={CLOSE_BUTTON_ID} data-title={CLOSE_BUTTON_TITLE} type='button' onClick={closeContextHelp}>
           {CLOSE_BUTTON_TEXT}
         </button>
       </div>

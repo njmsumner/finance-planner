@@ -40,7 +40,9 @@ describe('PlannerUtils browser storage', () => {
     localStorage.setItem('account2', 'old');
     PlannerUtils().saveConfigItem({ account1: { balance: 100 } }, [1, 2], 'account');
 
-    expect(JSON.parse(localStorage.getItem('account1'))).toEqual({ balance: 100 });
+    expect(JSON.parse(localStorage.getItem('account1'))).toEqual({
+      balance: 100,
+    });
     expect(localStorage.getItem('account2')).toBeNull();
     expect(warn).toHaveBeenCalledWith('saveConfigItem: account 2 not found in jsondata');
 
@@ -134,12 +136,10 @@ describe('PlannerUtils DOM helpers', () => {
     expect(main.querySelector('tr').classList.contains('detail')).toBe(false);
     expect(main.querySelector('tr').classList.contains('detail_show')).toBe(true);
     expect(openedWindow.document.body.innerHTML).toContain('Hidden row');
-    expect(openedWindow.document.body.innerHTML).toContain('<style>th {text-align: left; white-space: nowrap;} </style>');
-    expect(open).toHaveBeenCalledWith(
-      '',
-      'Results',
-      expect.stringContaining(`width=${window.innerWidth - 120}`),
+    expect(openedWindow.document.body.innerHTML).toContain(
+      '<style>th {text-align: left; white-space: nowrap;} </style>',
     );
+    expect(open).toHaveBeenCalledWith('', 'Results', expect.stringContaining(`width=${window.innerWidth - 120}`));
   });
 });
 
@@ -157,8 +157,18 @@ describe('PlannerUtils event descriptions', () => {
     expect(PlannerUtils().getAffected(event, 'property')).toBe('');
     expect(PlannerUtils().getAffected(event, 'amount')).toBe('1,234');
     expect(PlannerUtils().getAffected({ event_type: 'unknown' }, 'account')).toBe('');
-    expect(PlannerUtils().getEventName({ event_name: '  My Event ', event_desc: ' £5' })).toBe('My Event   £5');
-    expect(PlannerUtils().getEventName({ event_type_name: 'Payment', event_desc: '' })).toBe('Payment');
+    expect(
+      PlannerUtils().getEventName({
+        event_name: '  My Event ',
+        event_desc: ' £5',
+      }),
+    ).toBe('My Event   £5');
+    expect(
+      PlannerUtils().getEventName({
+        event_type_name: 'Payment',
+        event_desc: '',
+      }),
+    ).toBe('Payment');
   });
 
   it('formats target amounts from the event amount field', () => {
@@ -173,7 +183,11 @@ describe('PlannerUtils event descriptions', () => {
 
   it.each([
     [
-      { event_type: 'stop_payment_plan', event_account_from: '1', event_amount: 500 },
+      {
+        event_type: 'stop_payment_plan',
+        event_account_from: '1',
+        event_amount: 500,
+      },
       [{ type: 'account', num: '1', account_name: 'Current' }],
       [],
       { event_type_name: 'Stop Payment Plan', event_desc: 'Current £500' },
@@ -197,7 +211,11 @@ describe('PlannerUtils event descriptions', () => {
       { type: 'account', num: '2', account_name: 'Savings' },
     ];
     const payment = PlannerUtils().getEventWithDesc(
-      { event_type: 'cash_payment', event_account_from: '1', event_amount: 500 },
+      {
+        event_type: 'cash_payment',
+        event_account_from: '1',
+        event_amount: 500,
+      },
       accounts,
       [],
       'num',
@@ -216,8 +234,14 @@ describe('PlannerUtils event descriptions', () => {
     );
     const unchanged = { event_type: '', event_desc: 'unchanged' };
 
-    expect(payment).toMatchObject({ event_type_name: 'Cash Payment', event_desc: 'Current £500' });
-    expect(transfer).toMatchObject({ event_type_name: 'Cash Transfer', event_desc: 'All to Savings Keep £25' });
+    expect(payment).toMatchObject({
+      event_type_name: 'Cash Payment',
+      event_desc: 'Current £500',
+    });
+    expect(transfer).toMatchObject({
+      event_type_name: 'Cash Transfer',
+      event_desc: 'All to Savings Keep £25',
+    });
     expect(PlannerUtils().getEventWithDesc(unchanged, [], [], 'num')).toBe(unchanged);
     expect(
       PlannerUtils().getEventWithDesc({ event_type: 'cash_payment', event_amount: 10 }, null, [], 'num').event_desc,
@@ -237,7 +261,11 @@ describe('PlannerUtils event descriptions', () => {
     );
     localStorage.setItem(
       'event2',
-      JSON.stringify({ event_num: 2, event_type: 'cash_payment', event_date: '2025-02-15' }),
+      JSON.stringify({
+        event_num: 2,
+        event_type: 'cash_payment',
+        event_date: '2025-02-15',
+      }),
     );
 
     const withoutStop = PlannerUtils().loadEventData(false);
@@ -266,15 +294,34 @@ describe('PlannerUtils event descriptions', () => {
 
 describe('PlannerUtils naming and loan helpers', () => {
   it('formats item names and account/property descriptions', () => {
-    expect(PlannerUtils().getItemName({ type: 'account', account_name: 'Current', num: 1 })).toBe('Current');
+    expect(
+      PlannerUtils().getItemName({
+        type: 'account',
+        account_name: 'Current',
+        num: 1,
+      }),
+    ).toBe('Current');
     expect(PlannerUtils().getItemName({ type: 'loan', loan_name: '', num: 2 })).toBe('Loan 2');
-    expect(PlannerUtils().getItemName({ type: 'property', property_name: 'Home', num: 1 })).toBe('Home');
+    expect(
+      PlannerUtils().getItemName({
+        type: 'property',
+        property_name: 'Home',
+        num: 1,
+      }),
+    ).toBe('Home');
     expect(PlannerUtils().getItemName({ name: 'Rent', num: 3 })).toBe('Rent');
     expect(PlannerUtils().getItemName(null)).toBe('Event undefined');
 
-    const items = { account1: { account_name: 'Current' }, account2: { account_name: '' } };
-    expect(PlannerUtils().createNamesDesc(items, [1, 2], 'account', 'accounts', 'account_name')).toBe('Current, Account 2');
-    expect(PlannerUtils().createNamesDesc({ account1: { account_name: '' } }, [1], 'account', 'accounts', 'account_name')).toBe('1 account');
+    const items = {
+      account1: { account_name: 'Current' },
+      account2: { account_name: '' },
+    };
+    expect(PlannerUtils().createNamesDesc(items, [1, 2], 'account', 'accounts', 'account_name')).toBe(
+      'Current, Account 2',
+    );
+    expect(
+      PlannerUtils().createNamesDesc({ account1: { account_name: '' } }, [1], 'account', 'accounts', 'account_name'),
+    ).toBe('1 account');
     expect(PlannerUtils().createNamesDesc({}, [], 'account', 'accounts', 'account_name')).toBe('');
   });
 
@@ -284,7 +331,11 @@ describe('PlannerUtils naming and loan helpers', () => {
       { id: 1, name: 'Current', enabled: true },
     ]);
 
-    const loan = { loan_amount: 100_000, monthly_payment: 700, interest_rate: 6 };
+    const loan = {
+      loan_amount: 100_000,
+      monthly_payment: 700,
+      interest_rate: 6,
+    };
     expect(PlannerUtils().getLoanRates(loan)).toEqual({
       loan_amount: 100_000,
       monthly_payment: 700,
@@ -294,7 +345,11 @@ describe('PlannerUtils naming and loan helpers', () => {
       interest_month: 500,
       repayment_year: 2400,
     });
-    const zeroRate = { loan_amount: 100, monthly_payment: 10, interest_rate: 0 };
+    const zeroRate = {
+      loan_amount: 100,
+      monthly_payment: 10,
+      interest_rate: 0,
+    };
     expect(PlannerUtils().getLoanRates(zeroRate)).toBe(zeroRate);
   });
 });

@@ -62,4 +62,3 @@ function DataValue({
 }
 
 export default DataValue;
-

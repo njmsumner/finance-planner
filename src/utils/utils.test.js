@@ -53,7 +53,11 @@ describe('collection helpers', () => {
     ['numeric-desc', 'value', [{ value: '2' }, { value: '10' }], ['10', '2']],
     ['date', 'date', [{ date: '2025-02-01' }, { date: '2025-01-01' }], ['2025-01-01', '2025-02-01']],
   ])('sorts nested values in %s order', (mode, key, values, expected) => {
-    expect(Utils().sortObjectsByKey(values, key, mode).map((item) => Utils().getDescendantProp(item, key))).toEqual(expected);
+    expect(
+      Utils()
+        .sortObjectsByKey(values, key, mode)
+        .map((item) => Utils().getDescendantProp(item, key)),
+    ).toEqual(expected);
   });
 
   it('returns undefined for a missing nested property', () => {

@@ -63,7 +63,8 @@ function normalizeTerm(data) {
 
   return {
     [YEAR_FIELD]: data[YEAR_FIELD] === undefined ? DEFAULT_TERM[YEAR_FIELD] : normalizeInputValue(data[YEAR_FIELD]),
-    [PAYMENT_FIELD]: data[PAYMENT_FIELD] === undefined ? DEFAULT_TERM[PAYMENT_FIELD] : normalizeInputValue(data[PAYMENT_FIELD]),
+    [PAYMENT_FIELD]:
+      data[PAYMENT_FIELD] === undefined ? DEFAULT_TERM[PAYMENT_FIELD] : normalizeInputValue(data[PAYMENT_FIELD]),
   };
 }
 
@@ -72,22 +73,20 @@ function getMortgageResult(sharedData, paymentCount) {
   const annualRate = parseAmount(sharedData.interest_rate);
   const months = parseAmount(paymentCount);
   if (
-    principal === null
-    || principal < 0
-    || annualRate === null
-    || annualRate < 0
-    || annualRate > MAX_ANNUAL_RATE
-    || months === null
-    || !Number.isInteger(months)
-    || months <= 0
+    principal === null ||
+    principal < 0 ||
+    annualRate === null ||
+    annualRate < 0 ||
+    annualRate > MAX_ANNUAL_RATE ||
+    months === null ||
+    !Number.isInteger(months) ||
+    months <= 0
   ) {
     return null;
   }
 
   const result = calculateMortgagePayment(principal, annualRate, months);
-  return Number.isFinite(result.monthlyPayment) && Number.isFinite(result.totalInterest)
-    ? result
-    : null;
+  return Number.isFinite(result.monthlyPayment) && Number.isFinite(result.totalInterest) ? result : null;
 }
 
 function MortgagePaymentTool({ sharedData, handleChange }) {
@@ -130,38 +129,81 @@ function MortgagePaymentTool({ sharedData, handleChange }) {
   }
 
   return (
-    <div className="panelitem">
+    <div className='panelitem'>
       <form className={classes.form} onSubmit={(event) => event.preventDefault()}>
         <h2>{CALCULATOR_TITLE}</h2>
-        <NumberInput data-id={LOAN_AMOUNT_FIELD} title={LOAN_AMOUNT_TITLE} required val={safeSharedData[LOAN_AMOUNT_FIELD]} inputChangeHandler={updateShared} />
+        <NumberInput
+          data-id={LOAN_AMOUNT_FIELD}
+          title={LOAN_AMOUNT_TITLE}
+          required
+          val={safeSharedData[LOAN_AMOUNT_FIELD]}
+          inputChangeHandler={updateShared}
+        />
         <div className={classes.form_item}>
           <label>
             {INTEREST_RATE_TITLE}: &nbsp;
-            <input type="number" data-id={INTEREST_RATE_FIELD} required min={MIN_RATE} max={MAX_ANNUAL_RATE} step={RATE_STEP} value={safeSharedData[INTEREST_RATE_FIELD]} onChange={(event) => updateShared(INTEREST_RATE_FIELD, event.target.value)} />
+            <input
+              type='number'
+              data-id={INTEREST_RATE_FIELD}
+              required
+              min={MIN_RATE}
+              max={MAX_ANNUAL_RATE}
+              step={RATE_STEP}
+              value={safeSharedData[INTEREST_RATE_FIELD]}
+              onChange={(event) => updateShared(INTEREST_RATE_FIELD, event.target.value)}
+            />
           </label>
         </div>
         <div className={classes.form_item}>
           <label>
             {TERM_YEARS_TITLE}: &nbsp;
-            <input type="number" data-id={YEAR_FIELD} min={MIN_YEARS} max={MAX_YEARS} step={INTEGER_STEP} value={term[YEAR_FIELD]} onChange={(event) => updateTerm(YEAR_FIELD, event.target.value)} />
+            <input
+              type='number'
+              data-id={YEAR_FIELD}
+              min={MIN_YEARS}
+              max={MAX_YEARS}
+              step={INTEGER_STEP}
+              value={term[YEAR_FIELD]}
+              onChange={(event) => updateTerm(YEAR_FIELD, event.target.value)}
+            />
           </label>
         </div>
         <div className={classes.form_item}>
           <label>
             {TERM_MONTHS_TITLE}: &nbsp;
-            <input type="number" data-id={PAYMENT_FIELD} required min={MIN_MONTHS} max={MAX_MONTHS} step={INTEGER_STEP} value={term[PAYMENT_FIELD]} onChange={(event) => updateTerm(PAYMENT_FIELD, event.target.value)} />
+            <input
+              type='number'
+              data-id={PAYMENT_FIELD}
+              required
+              min={MIN_MONTHS}
+              max={MAX_MONTHS}
+              step={INTEGER_STEP}
+              value={term[PAYMENT_FIELD]}
+              onChange={(event) => updateTerm(PAYMENT_FIELD, event.target.value)}
+            />
           </label>
         </div>
-        <DataValue data-type={INFO_DATA_TYPE} title={MONTHLY_PAYMENT_TITLE} id={MONTHLY_PAYMENT_ID} value={result ? formatResult(result.monthlyPayment) : EMPTY_VALUE} />
-        <DataValue data-type={INFO_DATA_TYPE} title={TOTAL_INTEREST_TITLE} id={TOTAL_INTEREST_ID} value={result ? formatResult(result.totalInterest) : EMPTY_VALUE} />
+        <DataValue
+          data-type={INFO_DATA_TYPE}
+          title={MONTHLY_PAYMENT_TITLE}
+          id={MONTHLY_PAYMENT_ID}
+          value={result ? formatResult(result.monthlyPayment) : EMPTY_VALUE}
+        />
+        <DataValue
+          data-type={INFO_DATA_TYPE}
+          title={TOTAL_INTEREST_TITLE}
+          id={TOTAL_INTEREST_ID}
+          value={result ? formatResult(result.totalInterest) : EMPTY_VALUE}
+        />
         <div className={classes.actions}>
-          <button className="hide" type="submit">{SUBMIT_LABEL}</button>
+          <button className='hide' type='submit'>
+            {SUBMIT_LABEL}
+          </button>
         </div>
-        <div className="clearfix" />
+        <div className='clearfix' />
       </form>
     </div>
   );
 }
 
 export default MortgagePaymentTool;
-

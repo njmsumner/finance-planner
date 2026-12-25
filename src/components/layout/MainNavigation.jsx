@@ -27,12 +27,7 @@ function MainNavigation() {
         <ul>
           {navigationItems.map(({ id, label, to }) => (
             <li key={to}>
-              <NavLink
-                id={id}
-                to={to}
-                end={to === HOME_ROUTE}
-                className={getNavigationClassName}
-              >
+              <NavLink id={id} to={to} end={to === HOME_ROUTE} className={getNavigationClassName}>
                 {label}
               </NavLink>
             </li>

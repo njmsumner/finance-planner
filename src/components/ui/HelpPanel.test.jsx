@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 import HelpPanel from './HelpPanel.jsx';
 
 const HELP_PANEL_ID = 'context_help_panel';
@@ -11,7 +11,7 @@ function renderHelpPanel() {
   return render(
     <main>
       <HelpPanel />
-    </main>
+    </main>,
   );
 }
 

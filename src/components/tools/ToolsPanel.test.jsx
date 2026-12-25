@@ -96,26 +96,38 @@ describe('ToolsPanel default values', () => {
   });
 
   it('replaces previously stored blank inputs with defaults once', () => {
-    localStorage.setItem('tool_Panel', JSON.stringify({
-      loan_amount: '',
-      interest_rate: '',
-      monthly_payment: '',
-      amount: '',
-      rate: '',
-    }));
-    localStorage.setItem('tool_MortgagePayment', JSON.stringify({
-      num_years: '',
-      num_payments: '',
-    }));
-    localStorage.setItem('tool_Amortization', JSON.stringify({
-      num_years: '',
-      num_payments: '',
-      start_date: '2026-01-01',
-    }));
-    localStorage.setItem('tool_Accumulation', JSON.stringify({
-      num_years: '',
-      num_payments: '',
-    }));
+    localStorage.setItem(
+      'tool_Panel',
+      JSON.stringify({
+        loan_amount: '',
+        interest_rate: '',
+        monthly_payment: '',
+        amount: '',
+        rate: '',
+      }),
+    );
+    localStorage.setItem(
+      'tool_MortgagePayment',
+      JSON.stringify({
+        num_years: '',
+        num_payments: '',
+      }),
+    );
+    localStorage.setItem(
+      'tool_Amortization',
+      JSON.stringify({
+        num_years: '',
+        num_payments: '',
+        start_date: '2026-01-01',
+      }),
+    );
+    localStorage.setItem(
+      'tool_Accumulation',
+      JSON.stringify({
+        num_years: '',
+        num_payments: '',
+      }),
+    );
 
     render(
       <main>
@@ -137,13 +149,16 @@ describe('ToolsPanel default values', () => {
 
 describe('ToolsPanel saved shared data', () => {
   it('uses defaults for invalid field values and preserves valid saved values', () => {
-    localStorage.setItem('tool_Panel', JSON.stringify({
-      loan_amount: { value: '1000' },
-      interest_rate: '4.5',
-      monthly_payment: null,
-      amount: ['1000'],
-      rate: '3',
-    }));
+    localStorage.setItem(
+      'tool_Panel',
+      JSON.stringify({
+        loan_amount: { value: '1000' },
+        interest_rate: '4.5',
+        monthly_payment: null,
+        amount: ['1000'],
+        rate: '3',
+      }),
+    );
 
     render(
       <main>

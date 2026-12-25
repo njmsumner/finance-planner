@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../../package.json', () => ({
   default: null,
@@ -22,9 +22,6 @@ describe('Version', () => {
     );
 
     expect(screen.getByText(/Finance Planner unknown/)).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'React' })).toHaveAttribute(
-      'src',
-      '/custom-base/logo192.png',
-    );
+    expect(screen.getByRole('img', { name: 'React' })).toHaveAttribute('src', '/custom-base/logo192.png');
   });
 });

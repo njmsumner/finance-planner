@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { describe, expect, it } from 'vitest';
 import HomePage from './HomePage.jsx';
 
 function renderHomePage() {
@@ -31,10 +31,18 @@ describe('HomePage', () => {
     expect(screen.getByRole('heading', { name: 'Results' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Plans' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Tools' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Continue planning' })).toBeInTheDocument();
   });
 
   it('links to the correct routes', () => {
+    localStorage.setItem(
+      'user',
+      JSON.stringify({
+        scenario_name: 'Test plan',
+        startdate: '2027-01-01',
+        total_months: 12,
+      }),
+    );
+
     renderHomePage();
 
     expect(screen.getByRole('link', { name: 'Open Planner' })).toHaveAttribute('href', '/planner');
@@ -54,6 +62,7 @@ describe('HomePage', () => {
     expect(screen.getByText('Start a new plan in the Planner to track your finances.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Planner' })).toBeInTheDocument();
     expect(screen.queryByText(/Planning horizon/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Continue planning' })).not.toBeInTheDocument();
   });
 
   it('shows the planning horizon for a valid current plan', () => {
@@ -74,6 +83,7 @@ describe('HomePage', () => {
     expect(screen.getByText(/Planning horizon for/)).toHaveTextContent('2027-01-01');
     expect(screen.getByText(/Planning horizon for/)).toHaveTextContent('2032-01-01');
     expect(screen.getByText(/Planning horizon for/)).toHaveTextContent('60 months');
+    expect(screen.getByRole('heading', { name: 'Continue planning' })).toBeInTheDocument();
   });
 
   it('derives total_months from max_months when total_months is absent', () => {
@@ -97,7 +107,14 @@ describe('HomePage', () => {
     ['non-object JSON', '42'],
     ['array record', JSON.stringify([{ scenario_name: 'Plan' }])],
     ['missing scenario name', JSON.stringify({ startdate: '2027-01-01', total_months: 12 })],
-    ['empty scenario name', JSON.stringify({ scenario_name: '', startdate: '2027-01-01', total_months: 12 })],
+    [
+      'empty scenario name',
+      JSON.stringify({
+        scenario_name: '',
+        startdate: '2027-01-01',
+        total_months: 12,
+      }),
+    ],
     ['missing start date', JSON.stringify({ scenario_name: 'Plan', total_months: 12 })],
     ['missing duration', JSON.stringify({ scenario_name: 'Plan', startdate: '2027-01-01' })],
   ])('shows an onboarding prompt when plan data is malformed (%s)', (_label, storedUser) => {

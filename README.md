@@ -34,6 +34,12 @@ Vitest discovery is scoped to `src/**/*.test.{js,jsx,ts,tsx}`; Playwright specs 
 Vitest uses the `vmThreads` pool to reuse jsdom per worker while retaining per-file isolation.
 The Python unittest exercises the Python CLI wrapper and Node plan bridge; it requires Python 3 and Node.js. It writes the result to `tests/cli/output.json`.
 
+## GitHub Actions
+
+- `.github/workflows/test.yml` runs `npm test` on pushes to any branch, pull requests targeting `main`, and manual runs.
+- `.github/workflows/deploy.yml` runs on pushes to `main` and manual runs. It installs dependencies, runs `npm test`, builds the site, and deploys `dist/` to GitHub Pages. Keeping its own test step ensures a failing test run blocks that deployment.
+- Both workflows run tests on pushes to `main`; this overlap is intentional so the deployment workflow independently gates publishing.
+
 ## Main workflows
 
 - Enter accounts, loans and property in the Planner.

@@ -30,7 +30,7 @@ function renderProperty(removeProperty = vi.fn()) {
   const view = render(
     <main>
       <Property num={PROPERTY_NUMBER} removeProperty={removeProperty} />
-    </main>
+    </main>,
   );
 
   return { ...view, removeProperty };
@@ -46,9 +46,13 @@ describe('Property', () => {
     expect(panel).toHaveAttribute('data-help', 'property');
 
     expect(screen.getByRole('textbox', { name: 'Property 1 name' })).toHaveValue(SAVED_PROPERTY.property_name);
-    expect(screen.getByRole('textbox', { name: 'Property 1 property value' })).toHaveValue(SAVED_PROPERTY.property_value);
+    expect(screen.getByRole('textbox', { name: 'Property 1 property value' })).toHaveValue(
+      SAVED_PROPERTY.property_value,
+    );
     expect(screen.getByRole('textbox', { name: 'Property 1 loan amount' })).toHaveValue(SAVED_PROPERTY.loan_amount);
-    expect(screen.getByRole('textbox', { name: 'Property 1 monthly payment' })).toHaveValue(SAVED_PROPERTY.monthly_payment);
+    expect(screen.getByRole('textbox', { name: 'Property 1 monthly payment' })).toHaveValue(
+      SAVED_PROPERTY.monthly_payment,
+    );
     expect(screen.getByRole('checkbox', { name: 'Property 1 already purchased' })).toBeChecked();
   });
 
@@ -73,14 +77,14 @@ describe('Property', () => {
     render(
       <main>
         <Property num={PROPERTY_NUMBER} removeProperty={vi.fn()} />
-      </main>
+      </main>,
     );
 
     expect(screen.getByRole('textbox', { name: 'Property 1 name' })).toHaveValue('');
     expect(screen.getByRole('checkbox', { name: 'Property 1 already purchased' })).toBeChecked();
     expect(warn).toHaveBeenCalledWith(
       `Could not load saved property: ${PROPERTY_STORAGE_KEY}`,
-      expect.any(SyntaxError)
+      expect.any(SyntaxError),
     );
   });
 
@@ -93,13 +97,13 @@ describe('Property', () => {
         interest_rate: null,
         enabled: 'false',
         monthly_overpayment: 'invalid',
-      })
+      }),
     );
 
     render(
       <main>
         <Property num={PROPERTY_NUMBER} removeProperty={vi.fn()} />
-      </main>
+      </main>,
     );
 
     expect(screen.getByRole('textbox', { name: 'Property 1 name' })).toHaveValue('');

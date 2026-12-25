@@ -1,13 +1,9 @@
 import { act, renderHook } from '@testing-library/react';
 import { useContext } from 'react';
 import { describe, expect, it } from 'vitest';
-import FavoritesContext, {
-  FavoritesContextProvider
-} from './favorites-context';
+import FavoritesContext, { FavoritesContextProvider } from './favorites-context';
 
-const wrapper = ({ children }) => (
-  <FavoritesContextProvider>{children}</FavoritesContextProvider>
-);
+const wrapper = ({ children }) => <FavoritesContextProvider>{children}</FavoritesContextProvider>;
 
 function useFavorites() {
   return useContext(FavoritesContext);

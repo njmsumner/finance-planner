@@ -17,15 +17,20 @@ describe('MortgagePaymentTool', () => {
     expect(screen.getByLabelText(/Mortgage Term Years/)).toHaveValue(25);
     expect(screen.getByLabelText(/Or Mortgage Term Months/)).toHaveValue(300);
 
-    fireEvent.change(screen.getByLabelText(/Or Mortgage Term Months/), { target: { value: '12' } });
+    fireEvent.change(screen.getByLabelText(/Or Mortgage Term Months/), {
+      target: { value: '12' },
+    });
     expect(screen.getByLabelText(/Or Mortgage Term Months/)).toHaveValue(12);
   });
 
   it('normalizes malformed saved term values before rendering controlled inputs', () => {
-    localStorage.setItem('tool_MortgagePayment', JSON.stringify({
-      num_years: { value: '10' },
-      num_payments: ['120'],
-    }));
+    localStorage.setItem(
+      'tool_MortgagePayment',
+      JSON.stringify({
+        num_years: { value: '10' },
+        num_payments: ['120'],
+      }),
+    );
 
     render(
       <main>
@@ -41,14 +46,13 @@ describe('MortgagePaymentTool', () => {
   it('does not calculate a mortgage for values outside the input constraints', () => {
     render(
       <main>
-        <MortgagePaymentTool
-          sharedData={{ loan_amount: '-1000', interest_rate: '101' }}
-          handleChange={() => {}}
-        />
+        <MortgagePaymentTool sharedData={{ loan_amount: '-1000', interest_rate: '101' }} handleChange={() => {}} />
       </main>,
     );
 
-    fireEvent.change(screen.getByLabelText(/Or Mortgage Term Months/), { target: { value: '12' } });
+    fireEvent.change(screen.getByLabelText(/Or Mortgage Term Months/), {
+      target: { value: '12' },
+    });
 
     expect(document.getElementById('monthly_payment')).toHaveValue('');
     expect(document.getElementById('total_interest')).toHaveValue('');

@@ -74,15 +74,15 @@ export function createResultsExport({ planName, dataStart, dataEnd, monthlyResul
   const failureMessage = textValue(dataEnd?.failedMsg) || '';
   const startTotal = monetaryValue(dataStart?.total);
   const finalTotal = monetaryValue(dataEnd?.total);
-  const cashGain = finiteNumber(dataEnd?.total_balance) !== null && finiteNumber(dataStart?.total_balance) !== null
-    ? monetaryValue(dataEnd.total_balance - dataStart.total_balance)
-    : null;
-  const equityGain = finiteNumber(dataEnd?.total_equity) !== null && finiteNumber(dataStart?.total_equity) !== null
-    ? monetaryValue(dataEnd.total_equity - dataStart.total_equity)
-    : null;
-  const netWorthGain = finalTotal !== null && startTotal !== null
-    ? monetaryValue(finalTotal - startTotal)
-    : null;
+  const cashGain =
+    finiteNumber(dataEnd?.total_balance) !== null && finiteNumber(dataStart?.total_balance) !== null
+      ? monetaryValue(dataEnd.total_balance - dataStart.total_balance)
+      : null;
+  const equityGain =
+    finiteNumber(dataEnd?.total_equity) !== null && finiteNumber(dataStart?.total_equity) !== null
+      ? monetaryValue(dataEnd.total_equity - dataStart.total_equity)
+      : null;
+  const netWorthGain = finalTotal !== null && startTotal !== null ? monetaryValue(finalTotal - startTotal) : null;
   const months = finiteNumber(dataEnd?.counter) ?? 0;
 
   return {
@@ -111,9 +111,8 @@ export function createResultsExport({ planName, dataStart, dataEnd, monthlyResul
       cashGain,
       equityGain,
       netWorthGain,
-      averageMonthlyGain: finiteNumber(dataEnd?.counter) > 0 && netWorthGain !== null
-        ? monetaryValue(netWorthGain / dataEnd.counter)
-        : 0,
+      averageMonthlyGain:
+        finiteNumber(dataEnd?.counter) > 0 && netWorthGain !== null ? monetaryValue(netWorthGain / dataEnd.counter) : 0,
     },
     monthlyResults: mapRecords(monthlyResults, mapMonthlyResult),
   };

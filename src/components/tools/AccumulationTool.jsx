@@ -54,9 +54,7 @@ function normalizeIntegerValue(value, minimum, maximum) {
   if (!/^\d+$/.test(normalized)) return EMPTY_VALUE;
 
   const number = Number(normalized);
-  return Number.isInteger(number) && number >= minimum && number <= maximum
-    ? normalized
-    : EMPTY_VALUE;
+  return Number.isInteger(number) && number >= minimum && number <= maximum ? normalized : EMPTY_VALUE;
 }
 
 function normalizeSharedData(data) {
@@ -91,23 +89,21 @@ function getAccumulationResult(sharedData, paymentCount) {
   const annualRate = parseAmount(sharedData[RATE_FIELD]);
   const months = parseAmount(paymentCount);
   if (
-    principal === null
-    || principal < 0
-    || annualRate === null
-    || annualRate < MIN_RATE
-    || annualRate > MAX_RATE
-    || months === null
-    || !Number.isInteger(months)
-    || months < 0
-    || months > MAX_MONTHS
+    principal === null ||
+    principal < 0 ||
+    annualRate === null ||
+    annualRate < MIN_RATE ||
+    annualRate > MAX_RATE ||
+    months === null ||
+    !Number.isInteger(months) ||
+    months < 0 ||
+    months > MAX_MONTHS
   ) {
     return null;
   }
 
   const result = calculateAccumulation(principal, annualRate, months);
-  return Number.isFinite(result.increase) && Number.isFinite(result.amount)
-    ? result
-    : null;
+  return Number.isFinite(result.increase) && Number.isFinite(result.amount) ? result : null;
 }
 
 function AccumulationTool({ sharedData, handleChange }) {
@@ -124,11 +120,7 @@ function AccumulationTool({ sharedData, handleChange }) {
   );
 
   function updateShared(id, value) {
-    if (
-      typeof handleChange === 'function'
-      && SHARED_DATA_FIELDS.has(id)
-      && typeof value === 'string'
-    ) {
+    if (typeof handleChange === 'function' && SHARED_DATA_FIELDS.has(id) && typeof value === 'string') {
       handleChange({ ...safeSharedData, [id]: value });
     }
   }
@@ -148,8 +140,8 @@ function AccumulationTool({ sharedData, handleChange }) {
     }
 
     if (
-      id === PAYMENT_FIELD
-      && (value === EMPTY_VALUE || normalizeIntegerValue(value, 0, MAX_MONTHS) !== EMPTY_VALUE)
+      id === PAYMENT_FIELD &&
+      (value === EMPTY_VALUE || normalizeIntegerValue(value, 0, MAX_MONTHS) !== EMPTY_VALUE)
     ) {
       setTerm((current) => ({ ...current, [PAYMENT_FIELD]: value }));
     }
@@ -160,7 +152,7 @@ function AccumulationTool({ sharedData, handleChange }) {
   }
 
   return (
-    <div className="panelitem">
+    <div className='panelitem'>
       <form className={classes.form} onSubmit={(event) => event.preventDefault()}>
         <h2>{CALCULATOR_TITLE}</h2>
         <NumberInput
@@ -174,7 +166,7 @@ function AccumulationTool({ sharedData, handleChange }) {
           <label>
             {RATE_TITLE}: &nbsp;
             <input
-              type="number"
+              type='number'
               data-id={RATE_FIELD}
               required
               min={MIN_RATE}
@@ -189,9 +181,9 @@ function AccumulationTool({ sharedData, handleChange }) {
           <label>
             {YEARS_TITLE}: &nbsp;
             <input
-              type="number"
+              type='number'
               data-id={YEAR_FIELD}
-              min="0"
+              min='0'
               max={MAX_YEARS}
               step={INTEGER_STEP}
               value={term[YEAR_FIELD]}
@@ -203,10 +195,10 @@ function AccumulationTool({ sharedData, handleChange }) {
           <label>
             {MONTHS_TITLE}: &nbsp;
             <input
-              type="number"
+              type='number'
               data-id={PAYMENT_FIELD}
               required
-              min="0"
+              min='0'
               max={MAX_MONTHS}
               step={INTEGER_STEP}
               value={term[PAYMENT_FIELD]}
@@ -227,9 +219,11 @@ function AccumulationTool({ sharedData, handleChange }) {
           value={result ? formatResult(result.amount) : EMPTY_VALUE}
         />
         <div className={classes.actions}>
-          <button className="hide" type="submit">{SUBMIT_LABEL}</button>
+          <button className='hide' type='submit'>
+            {SUBMIT_LABEL}
+          </button>
         </div>
-        <div className="clearfix" />
+        <div className='clearfix' />
       </form>
     </div>
   );

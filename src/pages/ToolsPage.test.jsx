@@ -1,14 +1,10 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ToolsPage from './ToolsPage.jsx';
 
 const PAGE_HEADING = 'Tools Page';
-const TOOL_PANEL_HEADINGS = [
-  'Mortgage Payment Calculator',
-  'Amortization Calculator',
-  'Accumulation Calculator',
-];
+const TOOL_PANEL_HEADINGS = ['Mortgage Payment Calculator', 'Amortization Calculator', 'Accumulation Calculator'];
 const HELP_BUTTON_NAME = 'Help';
 const HELP_TOPIC = 'tools';
 const STATUS_BAR_ID = 'statusbar';

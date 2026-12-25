@@ -11,9 +11,25 @@ const dataStart = {
   total_equity: 300,
   total_save: 100,
   gain_month: 100,
-  accounts: [{ num: '1', account_name: 'Current', balance: 900, save_rate: 100, interest_rate: 2 }],
+  accounts: [
+    {
+      num: '1',
+      account_name: 'Current',
+      balance: 900,
+      save_rate: 100,
+      interest_rate: 2,
+    },
+  ],
   loans: [{ num: '1', loan_name: 'Loan', loan_amount: 200, monthly_payment: 50 }],
-  properties: [{ num: '1', property_name: 'Home', property_value: 500, loan_amount: 200, equity: 300 }],
+  properties: [
+    {
+      num: '1',
+      property_name: 'Home',
+      property_value: 500,
+      loan_amount: 200,
+      equity: 300,
+    },
+  ],
   messages: [],
   failedMsg: '',
 };
@@ -40,7 +56,11 @@ describe('structured results export', () => {
     expect(result).toMatchObject({
       format: 'finance-planner-results',
       version: 1,
-      plan: { name: 'Household plan', startDate: '01/01/2025', endDate: '01/02/2025' },
+      plan: {
+        name: 'Household plan',
+        startDate: '01/01/2025',
+        endDate: '01/02/2025',
+      },
       status: { state: 'success', message: null },
       summary: {
         currency: 'GBP',
@@ -65,9 +85,25 @@ describe('structured results export', () => {
             monthlySavings: 100,
             monthlyGain: 100,
           },
-          accounts: [{ id: '1', name: 'Current', balance: 900, monthlySavings: 100, annualInterestRatePercent: 2 }],
+          accounts: [
+            {
+              id: '1',
+              name: 'Current',
+              balance: 900,
+              monthlySavings: 100,
+              annualInterestRatePercent: 2,
+            },
+          ],
           loans: [{ id: '1', name: 'Loan', balance: 200, monthlyPayment: 50 }],
-          properties: [{ id: '1', name: 'Home', value: 500, mortgageBalance: 200, equity: 300 }],
+          properties: [
+            {
+              id: '1',
+              name: 'Home',
+              value: 500,
+              mortgageBalance: 200,
+              equity: 300,
+            },
+          ],
           messages: [],
         },
         { month: 1, date: '01/02/2025', totals: { netWorth: 1100 } },
@@ -86,7 +122,10 @@ describe('structured results export', () => {
       monthlyResults: [dataStart, failedData],
     });
 
-    expect(result.status).toEqual({ state: 'failed', message: 'Overdrawn Current' });
+    expect(result.status).toEqual({
+      state: 'failed',
+      message: 'Overdrawn Current',
+    });
     expect(result.monthlyResults).toHaveLength(2);
     expect(result.summary.finalTotal).toBe(1100);
   });

@@ -1,8 +1,8 @@
-import Card from '../components/ui/Card';
+import classes from '../components/planner/Planner.module.css';
 import ToolsPanel from '../components/tools/ToolsPanel';
+import Card from '../components/ui/Card';
 import Version from '../components/ui/Version';
 import { PopupUtils } from '../utils/popup-utils.js';
-import classes from '../components/planner/Planner.module.css';
 
 const PAGE_TITLE = 'Tools Page';
 const HELP_BUTTON_ID = 'help_button';
@@ -20,28 +20,23 @@ function ToolsPage() {
   return (
     <div>
       <section>
-         <h1>{PAGE_TITLE}</h1>
+        <h1>{PAGE_TITLE}</h1>
         <Card>
-           <ToolsPanel />
+          <ToolsPanel />
 
           <div className={classes.actions}>
-             <button
-               data-id={HELP_BUTTON_ID}
-               type="button"
-               data-help={HELP_TOPIC}
-               onClick={openToolsHelp}
-             >
-               {HELP_BUTTON_LABEL}
-             </button>
+            <button data-id={HELP_BUTTON_ID} type='button' data-help={HELP_TOPIC} onClick={openToolsHelp}>
+              {HELP_BUTTON_LABEL}
+            </button>
           </div>
 
-           <div className={CLEARFIX_CLASS} />
+          <div className={CLEARFIX_CLASS} />
         </Card>
       </section>
       <Card>
-         <div id={STATUS_BAR_ID}>
-           <Version />
-         </div>
+        <div id={STATUS_BAR_ID}>
+          <Version />
+        </div>
       </Card>
       <div className={SPACER_CLASS} />
     </div>

@@ -3,8 +3,14 @@ import { importPlans, parsePlanImport, previewPlanImport } from './plan-import.j
 
 beforeEach(() => localStorage.clear());
 
-const firstPlan = { user: { safe_name: 'FirstPlan', scenario_name: 'First Plan' }, account1: { balance: 1000 } };
-const secondPlan = { user: { safe_name: 'SecondPlan', scenario_name: 'Second Plan' }, account1: { balance: 2000 } };
+const firstPlan = {
+  user: { safe_name: 'FirstPlan', scenario_name: 'First Plan' },
+  account1: { balance: 1000 },
+};
+const secondPlan = {
+  user: { safe_name: 'SecondPlan', scenario_name: 'Second Plan' },
+  account1: { balance: 2000 },
+};
 
 describe('parsePlanImport', () => {
   it('accepts the exported array of saved plans', () => {
@@ -31,7 +37,10 @@ describe('previewPlanImport', () => {
 
     expect(preview.plans).toEqual([firstPlan, secondPlan]);
     expect(preview.issues).toEqual([
-      { record: 2, message: 'Plan 2 must be a JSON object with a non-empty user.safe_name.' },
+      {
+        record: 2,
+        message: 'Plan 2 must be a JSON object with a non-empty user.safe_name.',
+      },
     ]);
     expect(preview.canImport).toBe(false);
     expect(localStorage.length).toBe(0);

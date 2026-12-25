@@ -1,24 +1,24 @@
-import { DateUtils } from "../utils/date-utils.js";
-import { PlannerUtils } from "../utils/planner-utils.js";
-import { createResultsExport } from "../utils/results-export.js";
-import { Utils } from "../utils/utils.js";
+import { DateUtils } from '../utils/date-utils.js';
+import { PlannerUtils } from '../utils/planner-utils.js';
+import { createResultsExport } from '../utils/results-export.js';
+import { Utils } from '../utils/utils.js';
 
 const DEFAULT_ACCOUNT_DATA = {
-  account_name: "",
+  account_name: '',
   balance: 0,
   save_rate: 0,
   interest_rate: 0,
 };
 const DEFAULT_LOAN_DATA = {
-  loan_name: "",
-  account_from: "",
+  loan_name: '',
+  account_from: '',
   monthly_payment: 0,
   num_months: 0,
   loan_amount: 0,
 };
 const DEFAULT_PROPERTY_DATA = {
   enabled: true,
-  property_name: "",
+  property_name: '',
   property_value: 0,
   loan_amount: 0,
   monthly_payment: 0,
@@ -29,31 +29,31 @@ const DEFAULT_PROPERTY_DATA = {
 };
 
 function isRecord(value) {
-  return value !== null && typeof value === "object" && !Array.isArray(value);
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
 function parsePlanInput(input) {
-  const plan = typeof input === "string" ? JSON.parse(input) : input;
+  const plan = typeof input === 'string' ? JSON.parse(input) : input;
   if (!isRecord(plan) || !isRecord(plan.user)) {
-    throw new TypeError("A plan object with a user object is required.");
+    throw new TypeError('A plan object with a user object is required.');
   }
-  if (typeof plan.user.safe_name !== "string" || plan.user.safe_name.trim() === "") {
-    throw new TypeError("The plan must include a non-empty user.safe_name.");
+  if (typeof plan.user.safe_name !== 'string' || plan.user.safe_name.trim() === '') {
+    throw new TypeError('The plan must include a non-empty user.safe_name.');
   }
   return plan;
 }
 
 function parseCurrency(value) {
-  if (value === undefined || value === null || value === "") return 0;
-  const parsed = Number.parseInt(String(value).replaceAll(",", ""));
-  if (!Number.isFinite(parsed)) throw new TypeError("Plan monetary and duration values must be numeric.");
+  if (value === undefined || value === null || value === '') return 0;
+  const parsed = Number.parseInt(String(value).replaceAll(',', ''));
+  if (!Number.isFinite(parsed)) throw new TypeError('Plan monetary and duration values must be numeric.');
   return parsed;
 }
 
 function parseRate(value) {
-  if (value === undefined || value === null || value === "") return 0;
+  if (value === undefined || value === null || value === '') return 0;
   const rate = Number.parseFloat(value);
-  if (!Number.isFinite(rate)) throw new TypeError("Plan interest and appreciation rates must be numeric.");
+  if (!Number.isFinite(rate)) throw new TypeError('Plan interest and appreciation rates must be numeric.');
   return rate;
 }
 
@@ -79,9 +79,9 @@ function normalizeEntity(value, defaults, id, type, numericFields, rateFields = 
 
 function normalizePlan(plan) {
   const user = plan.user;
-  const accountIds = getEntityIds(plan, user, "accounts", "account");
-  const loanIds = getEntityIds(plan, user, "loans", "loan");
-  const propertyIds = getEntityIds(plan, user, "properties", "property");
+  const accountIds = getEntityIds(plan, user, 'accounts', 'account');
+  const loanIds = getEntityIds(plan, user, 'loans', 'loan');
+  const propertyIds = getEntityIds(plan, user, 'properties', 'property');
   const eventIds = Array.isArray(user.events) ? user.events.map(String) : [];
 
   const accounts = accountIds.map((id) =>
@@ -89,22 +89,22 @@ function normalizePlan(plan) {
       plan[`account${id}`],
       DEFAULT_ACCOUNT_DATA,
       id,
-      "account",
-      ["balance", "save_rate"],
-      ["interest_rate"],
+      'account',
+      ['balance', 'save_rate'],
+      ['interest_rate'],
     ),
   );
   const loans = loanIds.map((id) =>
-    normalizeEntity(plan[`loan${id}`], DEFAULT_LOAN_DATA, id, "loan", ["monthly_payment", "num_months", "loan_amount"]),
+    normalizeEntity(plan[`loan${id}`], DEFAULT_LOAN_DATA, id, 'loan', ['monthly_payment', 'num_months', 'loan_amount']),
   );
   const properties = propertyIds.map((id) =>
     normalizeEntity(
       plan[`property${id}`],
       DEFAULT_PROPERTY_DATA,
       id,
-      "property",
-      ["property_value", "loan_amount", "monthly_payment", "monthly_overpayment", "cost"],
-      ["interest_rate", "appreciation_rate"],
+      'property',
+      ['property_value', 'loan_amount', 'monthly_payment', 'monthly_overpayment', 'cost'],
+      ['interest_rate', 'appreciation_rate'],
     ),
   );
 
@@ -115,7 +115,7 @@ function normalizePlan(plan) {
       return {
         ...value,
         event_num: value.event_num ?? id,
-        enabled: typeof value.enabled === "boolean" ? value.enabled : true,
+        enabled: typeof value.enabled === 'boolean' ? value.enabled : true,
         complete: false,
       };
     })
@@ -124,15 +124,15 @@ function normalizePlan(plan) {
   const plannerUtils = PlannerUtils();
 
   for (const event of events) {
-    plannerUtils.getEventWithDesc(event, accounts, properties, "num");
-    if (event.event_type === "start_payment_plan") {
+    plannerUtils.getEventWithDesc(event, accounts, properties, 'num');
+    if (event.event_type === 'start_payment_plan') {
       const stopEvent = { ...event };
       stopEvent.event_num = 0 - (events.length + 1);
-      stopEvent.event_type = "stop_payment_plan";
-      stopEvent.event_type_name = Utils().toTitleCase(stopEvent.event_type.replaceAll("_", " "));
+      stopEvent.event_type = 'stop_payment_plan';
+      stopEvent.event_type_name = Utils().toTitleCase(stopEvent.event_type.replaceAll('_', ' '));
       const stopDate = DateUtils().monthsFromDate(event.event_date, event.num_months);
       stopEvent.event_date = DateUtils().formatDateForInput(DateUtils().parseDMY(stopDate));
-      stopEvent.event_desc = plannerUtils.getEventWithDesc(stopEvent, accounts, properties, "num").event_desc;
+      stopEvent.event_desc = plannerUtils.getEventWithDesc(stopEvent, accounts, properties, 'num').event_desc;
       stopEvent.complete = false;
       events.push(stopEvent);
     }
@@ -144,16 +144,16 @@ function normalizePlan(plan) {
   const maxMonths = parseCurrency(user.max_months ?? 12);
   const maxYears = parseCurrency(user.max_years ?? 5);
   if (!Number.isInteger(maxMonths) || maxMonths < 0 || !Number.isInteger(maxYears) || maxYears < 0) {
-    throw new RangeError("Plan durations must be non-negative whole numbers of months and years.");
+    throw new RangeError('Plan durations must be non-negative whole numbers of months and years.');
   }
-  if (typeof startDate !== "string") throw new TypeError("The plan must include a valid user.startdate.");
+  if (typeof startDate !== 'string') throw new TypeError('The plan must include a valid user.startdate.');
   const parsedStartDate = new Date(startDate);
   if (Number.isNaN(parsedStartDate.getTime())) {
-    throw new TypeError("The plan must include a valid user.startdate.");
+    throw new TypeError('The plan must include a valid user.startdate.');
   }
   for (const event of events) {
-    if (typeof event.event_date !== "string" || Number.isNaN(new Date(event.event_date).getTime())) {
-      throw new TypeError("Every saved event must include a valid event_date.");
+    if (typeof event.event_date !== 'string' || Number.isNaN(new Date(event.event_date).getTime())) {
+      throw new TypeError('Every saved event must include a valid event_date.');
     }
   }
 
@@ -171,7 +171,7 @@ function normalizePlan(plan) {
 }
 
 function transferCash(transferType, accountTo, account, amount) {
-  if (transferType === "keep") {
+  if (transferType === 'keep') {
     accountTo.balance += account.balance - amount;
     account.balance = amount;
   } else {
@@ -204,11 +204,11 @@ class PlanCalculation {
       msg: messageText,
       msgdate: messageDate,
     };
-    if (msgType === "event" || !data.all_messages.includes(messageText)) {
+    if (msgType === 'event' || !data.all_messages.includes(messageText)) {
       data.messages.push(message);
       data.all_messages.push(messageText);
     }
-    if (msgType === "error" && data.failedMsg === "") data.failedMsg = messageText;
+    if (msgType === 'error' && data.failedMsg === '') data.failedMsg = messageText;
   }
 
   endMortgage(account, property) {
@@ -228,12 +228,12 @@ class PlanCalculation {
       target_total_balance: {
         process: (data, event, totalBalance, amount) => {
           if (!Number.isFinite(amount) || amount <= 0) {
-            this.addMessage(data, "error", "Target Total Balance amount must be greater than 0", event.event_date);
+            this.addMessage(data, 'error', 'Target Total Balance amount must be greater than 0', event.event_date);
             return false;
           }
           this.addMessage(
             data,
-            totalBalance <= amount ? "error" : "info",
+            totalBalance <= amount ? 'error' : 'info',
             PlannerUtils().getEventName(event),
             event.event_date,
           );
@@ -243,12 +243,12 @@ class PlanCalculation {
       target_total: {
         process: (data, event, _totalBalance, amount) => {
           if (!Number.isFinite(amount) || amount <= 0) {
-            this.addMessage(data, "error", "Target Total amount must be greater than 0", event.event_date);
+            this.addMessage(data, 'error', 'Target Total amount must be greater than 0', event.event_date);
             return false;
           }
           this.addMessage(
             data,
-            this.getTotalWealth(data) <= amount ? "error" : "info",
+            this.getTotalWealth(data) <= amount ? 'error' : 'info',
             PlannerUtils().getEventName(event),
             event.event_date,
           );
@@ -257,8 +257,8 @@ class PlanCalculation {
       },
       target_property_own: {
         process: (data, event, _totalBalance, _amount, _accountTo, _accountFrom, property) => {
-          const status = property.loan_amount > 0 ? "error" : "info";
-          this.addMessage(data, status, event.event_type_name + " " + property.property_name, event.event_date);
+          const status = property.loan_amount > 0 ? 'error' : 'info';
+          this.addMessage(data, status, event.event_type_name + ' ' + property.property_name, event.event_date);
           return false;
         },
       },
@@ -275,7 +275,7 @@ class PlanCalculation {
       cash_transfer: {
         process: (data, event, _totalBalance, amount, accountTo, accountFrom) => {
           const accountToId = event.event_account_to;
-          if (event.event_account_from === "All") {
+          if (event.event_account_from === 'All') {
             for (const account of data.accounts) {
               if (Number.parseInt(account.num) !== Number.parseInt(accountToId)) {
                 transferCash(event.event_transfer_type, accountTo, account, amount);
@@ -304,9 +304,9 @@ class PlanCalculation {
       remortgage: {
         process: (data, event, _totalBalance, _amount, accountTo, _accountFrom, property) => {
           if (!property.enabled) {
-            this.addMessage(data, "error", "Property not yet purchased " + event.event_desc);
+            this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
           } else if (property.loan_amount <= 0) {
-            this.addMessage(data, "error", "Mortgage already settled " + event.event_desc);
+            this.addMessage(data, 'error', 'Mortgage already settled ' + event.event_desc);
           } else {
             const previousPayment = property.monthly_payment;
             property.monthly_payment = Number.parseInt(
@@ -326,11 +326,11 @@ class PlanCalculation {
       overpayment: {
         process: (data, event, _totalBalance, amount, _accountTo, accountFrom, property) => {
           if (!property.enabled) {
-            this.addMessage(data, "error", "Property not yet purchased " + event.event_desc);
+            this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
           } else if (property.loan_amount <= 0) {
-            this.addMessage(data, "error", "Mortgage already settled " + event.event_desc);
+            this.addMessage(data, 'error', 'Mortgage already settled ' + event.event_desc);
           } else if (property.loan_amount < amount) {
-            this.addMessage(data, "error", "Overpayment exceeds loan amount " + event.event_desc);
+            this.addMessage(data, 'error', 'Overpayment exceeds loan amount ' + event.event_desc);
           } else {
             accountFrom.balance -= amount;
             property.loan_amount -= amount;
@@ -340,11 +340,11 @@ class PlanCalculation {
       overpayment_plan: {
         process: (data, event, _totalBalance, amount, _accountTo, accountFrom, property) => {
           if (!property.enabled) {
-            this.addMessage(data, "error", "Property not yet purchased " + event.event_desc);
+            this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
           } else if (property.loan_amount <= 0) {
-            this.addMessage(data, "error", "Mortgage already settled " + event.event_desc);
+            this.addMessage(data, 'error', 'Mortgage already settled ' + event.event_desc);
           } else if (property.loan_amount < amount) {
-            this.addMessage(data, "error", "Overpayment exceeds loan amount " + event.event_desc);
+            this.addMessage(data, 'error', 'Overpayment exceeds loan amount ' + event.event_desc);
           } else {
             const previousOverpayment = property.monthly_overpayment || 0;
             accountFrom.save_rate -= amount - previousOverpayment;
@@ -355,9 +355,9 @@ class PlanCalculation {
       settle_mortgage: {
         process: (data, event, _totalBalance, _amount, _accountTo, accountFrom, property) => {
           if (!property.enabled) {
-            this.addMessage(data, "error", "Property not yet purchased " + event.event_desc);
+            this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
           } else if (property.loan_amount <= 0) {
-            this.addMessage(data, "error", "Mortgage already settled " + event.event_desc);
+            this.addMessage(data, 'error', 'Mortgage already settled ' + event.event_desc);
           } else {
             this.endMortgage(accountFrom, property);
           }
@@ -366,7 +366,7 @@ class PlanCalculation {
       revalue_property: {
         process: (data, event, _totalBalance, amount, _accountTo, _accountFrom, property) => {
           if (!property.enabled) {
-            this.addMessage(data, "error", "Property not yet purchased " + event.event_desc);
+            this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
           } else {
             const previousValue = property.property_value;
             property.property_value = amount;
@@ -378,9 +378,9 @@ class PlanCalculation {
       sell_property: {
         process: (data, event, _totalBalance, _amount, accountTo, accountFrom, property) => {
           if (!property.enabled) {
-            this.addMessage(data, "error", "Property not yet purchased " + event.event_desc);
+            this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
           } else if (property.property_value <= 0) {
-            this.addMessage(data, "error", "Property already sold " + event.event_desc);
+            this.addMessage(data, 'error', 'Property already sold ' + event.event_desc);
           } else {
             accountTo.balance += Number.parseInt(event.event_amount);
             property.property_value = 0;
@@ -400,13 +400,13 @@ class PlanCalculation {
       let_property: {
         process: (data, event, _totalBalance, amount, accountTo, _accountFrom, property) => {
           if (!property.enabled) {
-            this.addMessage(data, "error", "Property not yet purchased " + event.event_desc);
+            this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
           } else if (property.property_value <= 0) {
-            this.addMessage(data, "error", "Property not owned " + event.event_desc);
+            this.addMessage(data, 'error', 'Property not owned ' + event.event_desc);
           } else if (amount === 0) {
-            this.addMessage(data, "error", "Rent value not set " + event.event_desc);
+            this.addMessage(data, 'error', 'Rent value not set ' + event.event_desc);
           } else if (property.rent_value) {
-            this.addMessage(data, "error", "Property already let " + event.event_desc);
+            this.addMessage(data, 'error', 'Property already let ' + event.event_desc);
           } else {
             property.rent_value = amount;
             accountTo.save_rate += amount;
@@ -416,9 +416,9 @@ class PlanCalculation {
       let_property_stop: {
         process: (data, event, _totalBalance, _amount, accountTo, _accountFrom, property) => {
           if (!property.enabled) {
-            this.addMessage(data, "error", "Property not yet purchased " + event.event_desc);
+            this.addMessage(data, 'error', 'Property not yet purchased ' + event.event_desc);
           } else if (property.property_value <= 0) {
-            this.addMessage(data, "error", "Property not owned " + event.event_desc);
+            this.addMessage(data, 'error', 'Property not owned ' + event.event_desc);
           } else {
             property.rent_value = 0;
             accountTo.save_rate -= property.rent_value;
@@ -428,9 +428,9 @@ class PlanCalculation {
       buy_property: {
         process: (data, event, _totalBalance, amount, _accountTo, accountFrom, property) => {
           if (property.enabled) {
-            this.addMessage(data, "error", "Property already purchased " + event.event_desc);
+            this.addMessage(data, 'error', 'Property already purchased ' + event.event_desc);
           } else if (accountFrom.balance < amount) {
-            this.addMessage(data, "error", "Not enough funds to buy property " + event.event_desc);
+            this.addMessage(data, 'error', 'Not enough funds to buy property ' + event.event_desc);
           } else {
             const propertyToBuy = this.propertiesToBuy[Number(event.event_property) - 1];
             if (propertyToBuy) {
@@ -450,19 +450,19 @@ class PlanCalculation {
     if (event.enabled && !event.complete) {
       const eventDate = new Date(event.event_date);
       if (DateUtils().daysDiff(currentDate, eventDate) < 0) {
-        const accountTo = Utils().findObjectWithKey(data.accounts, "num", event.event_account_to);
-        const accountFrom = Utils().findObjectWithKey(data.accounts, "num", event.event_account_from);
-        const property = Utils().findObjectWithKey(data.properties, "num", event.event_property);
+        const accountTo = Utils().findObjectWithKey(data.accounts, 'num', event.event_account_to);
+        const accountFrom = Utils().findObjectWithKey(data.accounts, 'num', event.event_account_from);
+        const property = Utils().findObjectWithKey(data.properties, 'num', event.event_property);
         const amount = Utils().parseNumber(event.event_amount);
         let showEventMessage = true;
         const config = this.eventProcessConfig[event.event_type];
         if (config) {
-          const totalBalance = this.addAllValues(data.accounts, "balance");
+          const totalBalance = this.addAllValues(data.accounts, 'balance');
           if (config.process(data, event, totalBalance, amount, accountTo, accountFrom, property) === false) {
             showEventMessage = false;
           }
         }
-        if (showEventMessage) this.addMessage(data, "event", PlannerUtils().getEventName(event), event.event_date);
+        if (showEventMessage) this.addMessage(data, 'event', PlannerUtils().getEventName(event), event.event_date);
         event.complete = true;
       }
     }
@@ -474,12 +474,12 @@ class PlanCalculation {
   }
 
   getTotalWealth(data) {
-    const totalBalance = this.addAllValues(data.accounts, "balance");
+    const totalBalance = this.addAllValues(data.accounts, 'balance');
     const totalEquity = data.properties.reduce(
       (total, property) => total + (property.enabled ? property.property_value - property.loan_amount : 0),
       0,
     );
-    const totalDebt = this.addAllValues(data.loans, "loan_amount");
+    const totalDebt = this.addAllValues(data.loans, 'loan_amount');
     return totalBalance + totalEquity - totalDebt;
   }
 
@@ -488,16 +488,16 @@ class PlanCalculation {
     const loanName = PlannerUtils().getItemName(loan);
     if (counter > 0 && loan.loan_amount > 0) loan.loan_amount -= loan.monthly_payment;
     if (loan.loan_amount <= 0 && !loan.loan_complete) {
-      const account = Utils().findObjectWithKey(data.accounts, "num", loan.account_from);
+      const account = Utils().findObjectWithKey(data.accounts, 'num', loan.account_from);
       if (account) {
         account.balance -= loan.loan_amount;
         account.save_rate += loan.monthly_payment;
       } else {
-        this.addMessage(data, "error", "Could not find account for loan " + loanName);
+        this.addMessage(data, 'error', 'Could not find account for loan ' + loanName);
       }
       loan.monthly_payment = 0;
       loan.loan_amount = 0;
-      this.addMessage(data, "info", "Loan Complete " + loanName);
+      this.addMessage(data, 'info', 'Loan Complete ' + loanName);
       loan.loan_complete = true;
     }
   }
@@ -536,10 +536,10 @@ class PlanCalculation {
     if (property.monthly_payment > 0) {
       const account = Utils().getFirstItem(data.accounts);
       if (account) this.endMortgage(account, property);
-      else this.addMessage(data, "error", "No account associated with property " + propertyName);
+      else this.addMessage(data, 'error', 'No account associated with property ' + propertyName);
     }
     if (!property.months_to_0) property.months_to_0 = counter;
-    this.addMessage(data, "info", "Mortgage Complete " + propertyName);
+    this.addMessage(data, 'info', 'Mortgage Complete ' + propertyName);
   }
 
   clearUnpurchasedProperty(property) {
@@ -579,7 +579,7 @@ class PlanCalculation {
   }
 
   applyEvents(data) {
-    data.total_balance = this.addAllValues(data.accounts, "balance");
+    data.total_balance = this.addAllValues(data.accounts, 'balance');
     for (const event of this.events) data = this.processEvent(data, event);
     return data;
   }
@@ -613,9 +613,9 @@ class PlanCalculation {
     for (let index = 0; index < data.loans.length; index++) this.processLoan(data, data.counter, index);
     for (let index = 0; index < data.properties.length; index++) this.processProperty(data, data.counter, index);
 
-    data.total_balance = this.addAllValues(data.accounts, "balance");
-    data.total_save = this.addAllValues(data.accounts, "save_rate");
-    data.total_debt = this.addAllValues(data.loans, "loan_amount");
+    data.total_balance = this.addAllValues(data.accounts, 'balance');
+    data.total_save = this.addAllValues(data.accounts, 'save_rate');
+    data.total_debt = this.addAllValues(data.loans, 'loan_amount');
     data.total = data.total_balance + data.total_equity - data.total_debt;
     const previousBalance = this.monthlyResults.at(-1)?.total_balance ?? data.total_balance;
     data.balance_growth = data.total_balance - previousBalance - (data.monthly_contribution || 0);
@@ -624,11 +624,11 @@ class PlanCalculation {
     data.minBalance = data.minBalance === 0 ? data.total_balance : Math.min(data.minBalance, data.total_balance);
 
     for (const account of data.accounts) {
-      if (account.balance < 0) this.addMessage(data, "error", "Overdrawn " + PlannerUtils().getItemName(account));
+      if (account.balance < 0) this.addMessage(data, 'error', 'Overdrawn ' + PlannerUtils().getItemName(account));
     }
     for (const property of data.properties) {
       if (property.loan_amount > 0 && property.loan_amount <= data.total_balance && property.enabled) {
-        this.addMessage(data, "info", "Could Settle Mortgage " + PlannerUtils().getItemName(property));
+        this.addMessage(data, 'info', 'Could Settle Mortgage ' + PlannerUtils().getItemName(property));
       }
     }
 
@@ -643,7 +643,7 @@ class PlanCalculation {
       loans: structuredClone(this.planData.loans),
       properties: structuredClone(this.planData.properties),
       user: this.user,
-      failedMsg: "",
+      failedMsg: '',
       all_messages: [],
       yearly_messages: [],
       minBalance: 0,
@@ -657,7 +657,7 @@ function calculateDetailed(input, monthLimit) {
   const planData = normalizePlan(parsePlanInput(input));
   const totalMonths = monthLimit ?? planData.totalMonths;
   if (!Number.isInteger(totalMonths) || totalMonths < 0) {
-    throw new RangeError("monthLimit must be a non-negative integer.");
+    throw new RangeError('monthLimit must be a non-negative integer.');
   }
   const calculation = new PlanCalculation(planData);
   const monthlyData = calculation.run(totalMonths);

@@ -23,7 +23,10 @@ function formatCurrencyInput(value, blur = false) {
   const hasDecimal = decimalIndex >= 0;
   const wholeDigits = (hasDecimal ? sanitized.slice(0, decimalIndex) : sanitized) || ZERO_VALUE;
   let decimalDigits = hasDecimal
-    ? sanitized.slice(decimalIndex + 1).replace(EXTRA_DECIMAL_PATTERN, EMPTY_VALUE).slice(0, CURRENCY_DECIMAL_PLACES)
+    ? sanitized
+        .slice(decimalIndex + 1)
+        .replace(EXTRA_DECIMAL_PATTERN, EMPTY_VALUE)
+        .slice(0, CURRENCY_DECIMAL_PLACES)
     : EMPTY_VALUE;
 
   if (blur && hasDecimal && decimalDigits.length === 1) decimalDigits += '0';
@@ -46,17 +49,20 @@ function getCaretPosition(value, digitsBeforeCaret) {
   return value.length;
 }
 
-const NumberInput = forwardRef(function NumberInput({
-  'data-id': dataId,
-  'data-help': dataHelp,
-  ariaLabel,
-  title,
-  val = '',
-  required = false,
-  inputChangeHandler,
-  id,
-  innerRef,
-}, forwardedRef) {
+const NumberInput = forwardRef(function NumberInput(
+  {
+    'data-id': dataId,
+    'data-help': dataHelp,
+    ariaLabel,
+    title,
+    val = '',
+    required = false,
+    inputChangeHandler,
+    id,
+    innerRef,
+  },
+  forwardedRef,
+) {
   function setInputRef(element) {
     for (const ref of [forwardedRef, innerRef]) {
       if (typeof ref === 'function') ref(element);
@@ -84,12 +90,12 @@ const NumberInput = forwardRef(function NumberInput({
           id={id}
           aria-label={ariaLabel}
           ref={setInputRef}
-          type="text"
+          type='text'
           data-id={dataId}
-          data-type="currency"
+          data-type='currency'
           data-title={title}
           value={val ?? ''}
-          placeholder=""
+          placeholder=''
           required={required}
           onChange={(event) => handleValueChange(event)}
           onBlur={(event) => handleValueChange(event, true)}
@@ -100,4 +106,3 @@ const NumberInput = forwardRef(function NumberInput({
 });
 
 export default NumberInput;
-

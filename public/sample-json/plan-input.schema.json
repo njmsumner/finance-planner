@@ -3,9 +3,7 @@
   "title": "Finance Planner saved-plan input",
   "description": "One saved-plan object accepted by the standalone plan API. This is not an array of plans.",
   "type": "object",
-  "required": [
-    "user"
-  ],
+  "required": ["user"],
   "properties": {
     "user": {
       "$ref": "#/$defs/user"
@@ -66,9 +64,7 @@
     },
     "user": {
       "type": "object",
-      "required": [
-        "safe_name"
-      ],
+      "required": ["safe_name"],
       "properties": {
         "safe_name": {
           "type": "string",
@@ -125,10 +121,7 @@
         },
         "step": {
           "type": "string",
-          "enum": [
-            "step1",
-            "step2"
-          ]
+          "enum": ["step1", "step2"]
         },
         "total_months": {
           "$ref": "#/$defs/durationInput",
@@ -229,10 +222,7 @@
     },
     "event": {
       "type": "object",
-      "required": [
-        "event_date",
-        "event_type"
-      ],
+      "required": ["event_date", "event_type"],
       "properties": {
         "event_num": {
           "$ref": "#/$defs/id"
@@ -250,12 +240,7 @@
         },
         "event_group": {
           "type": "string",
-          "enum": [
-            "",
-            "account",
-            "property",
-            "target"
-          ]
+          "enum": ["", "account", "property", "target"]
         },
         "event_type": {
           "type": "string",
@@ -304,11 +289,7 @@
         },
         "event_transfer_type": {
           "type": "string",
-          "enum": [
-            "",
-            "send",
-            "keep"
-          ]
+          "enum": ["", "send", "keep"]
         },
         "num_years": {
           "$ref": "#/$defs/durationInput"
@@ -322,20 +303,13 @@
           "if": {
             "properties": {
               "event_type": {
-                "enum": [
-                  "target_total",
-                  "target_total_balance"
-                ]
+                "enum": ["target_total", "target_total_balance"]
               }
             },
-            "required": [
-              "event_type"
-            ]
+            "required": ["event_type"]
           },
           "then": {
-            "required": [
-              "event_amount"
-            ]
+            "required": ["event_amount"]
           }
         },
         {
@@ -345,69 +319,46 @@
                 "const": "target_property_own"
               }
             },
-            "required": [
-              "event_type"
-            ]
+            "required": ["event_type"]
           },
           "then": {
-            "required": [
-              "event_property"
-            ]
+            "required": ["event_property"]
           }
         },
         {
           "if": {
             "properties": {
               "event_type": {
-                "enum": [
-                  "cash_payment",
-                  "overpayment",
-                  "overpayment_plan"
-                ]
+                "enum": ["cash_payment", "overpayment", "overpayment_plan"]
               }
             },
-            "required": [
-              "event_type"
-            ]
+            "required": ["event_type"]
           },
           "then": {
-            "required": [
-              "event_account_from",
-              "event_amount"
-            ]
+            "required": ["event_account_from", "event_amount"]
           }
         },
         {
           "if": {
             "properties": {
               "event_type": {
-                "enum": [
-                  "cash_receipt",
-                  "change_save_rate"
-                ]
+                "enum": ["cash_receipt", "change_save_rate"]
               }
             },
-            "required": [
-              "event_type"
-            ]
+            "required": ["event_type"]
           },
           "then": {
-            "required": [
-              "event_account_to",
-              "event_amount"
-            ]
+            "required": ["event_account_to", "event_amount"]
           }
         },
         {
           "if": {
             "properties": {
               "event_type": {
-                  "const": "cash_transfer"
+                "const": "cash_transfer"
               }
             },
-            "required": [
-              "event_type"
-            ]
+            "required": ["event_type"]
           },
           "then": {
             "required": [
@@ -425,16 +376,10 @@
                 "const": "start_payment_plan"
               }
             },
-            "required": [
-              "event_type"
-            ]
+            "required": ["event_type"]
           },
           "then": {
-            "required": [
-              "event_account_from",
-              "event_amount",
-              "num_months"
-            ]
+            "required": ["event_account_from", "event_amount", "num_months"]
           }
         },
         {
@@ -444,15 +389,10 @@
                 "const": "stop_payment_plan"
               }
             },
-            "required": [
-              "event_type"
-            ]
+            "required": ["event_type"]
           },
           "then": {
-            "required": [
-              "event_account_from",
-              "event_amount"
-            ]
+            "required": ["event_account_from", "event_amount"]
           }
         },
         {
@@ -462,16 +402,10 @@
                 "const": "remortgage"
               }
             },
-            "required": [
-              "event_type"
-            ]
+            "required": ["event_type"]
           },
           "then": {
-            "required": [
-              "event_property",
-              "event_interest",
-              "num_years"
-            ]
+            "required": ["event_property", "event_interest", "num_years"]
           }
         },
         {
@@ -481,15 +415,10 @@
                 "const": "overpayment_plan"
               }
             },
-            "required": [
-              "event_type"
-            ]
+            "required": ["event_type"]
           },
           "then": {
-            "required": [
-              "event_property",
-              "num_months"
-            ]
+            "required": ["event_property", "num_months"]
           }
         },
         {
@@ -508,14 +437,10 @@
                 ]
               }
             },
-            "required": [
-              "event_type"
-            ]
+            "required": ["event_type"]
           },
           "then": {
-            "required": [
-              "event_property"
-            ]
+            "required": ["event_property"]
           }
         },
         {
@@ -525,14 +450,10 @@
                 "const": "settle_mortgage"
               }
             },
-            "required": [
-              "event_type"
-            ]
+            "required": ["event_type"]
           },
           "then": {
-            "required": [
-              "event_account_from"
-            ]
+            "required": ["event_account_from"]
           }
         },
         {
@@ -542,34 +463,23 @@
                 "const": "revalue_property"
               }
             },
-            "required": [
-              "event_type"
-            ]
+            "required": ["event_type"]
           },
           "then": {
-            "required": [
-              "event_amount"
-            ]
+            "required": ["event_amount"]
           }
         },
         {
           "if": {
             "properties": {
               "event_type": {
-                "enum": [
-                  "sell_property",
-                  "let_property"
-                ]
+                "enum": ["sell_property", "let_property"]
               }
             },
-            "required": [
-              "event_type"
-            ]
+            "required": ["event_type"]
           },
           "then": {
-            "required": [
-              "event_account_to"
-            ]
+            "required": ["event_account_to"]
           }
         },
         {
@@ -579,14 +489,10 @@
                 "const": "buy_property"
               }
             },
-            "required": [
-              "event_type"
-            ]
+            "required": ["event_type"]
           },
           "then": {
-            "required": [
-              "event_account_from"
-            ]
+            "required": ["event_account_from"]
           }
         },
         {
@@ -596,14 +502,10 @@
                 "const": "let_property"
               }
             },
-            "required": [
-              "event_type"
-            ]
+            "required": ["event_type"]
           },
           "then": {
-            "required": [
-              "event_amount"
-            ]
+            "required": ["event_amount"]
           }
         }
       ],

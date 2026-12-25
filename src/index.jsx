@@ -1,9 +1,9 @@
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 
-import './tokens.css';
-import './index.css';
 import App from './App';
+import './index.css';
+import './tokens.css';
 
 const ROOT_ELEMENT_ID = 'root';
 const MISSING_ROOT_ERROR = 'Missing application root element';
@@ -22,4 +22,3 @@ createRoot(rootElement).render(
     <App />
   </BrowserRouter>,
 );
-

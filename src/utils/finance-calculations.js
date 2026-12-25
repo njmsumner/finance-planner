@@ -31,9 +31,8 @@ export function calculateMortgagePayment(principal, annualRatePercent, months) {
   const termMonths = validateMonths(months);
   const monthlyRate = annualRate / 1200;
 
-  const monthlyPayment = monthlyRate === 0
-    ? amount / termMonths
-    : amount * monthlyRate / (1 - (1 + monthlyRate) ** -termMonths);
+  const monthlyPayment =
+    monthlyRate === 0 ? amount / termMonths : (amount * monthlyRate) / (1 - (1 + monthlyRate) ** -termMonths);
   const rawInterest = monthlyPayment * termMonths - amount;
 
   return {
@@ -50,9 +49,10 @@ export function calculateAmortization(principal, annualRatePercent, monthlyPayme
   const remainingMonths = validateMonths(months);
   const monthlyRate = annualRate / 1200;
 
-  const amountRemaining = monthlyRate === 0
-    ? payment * remainingMonths
-    : payment * (1 - (1 + monthlyRate) ** -remainingMonths) / monthlyRate;
+  const amountRemaining =
+    monthlyRate === 0
+      ? payment * remainingMonths
+      : (payment * (1 - (1 + monthlyRate) ** -remainingMonths)) / monthlyRate;
 
   return {
     amountPaid: amount - amountRemaining,
@@ -77,7 +77,9 @@ export function calculateAccumulation(principal, annualRatePercent, months) {
 /** Parse user-entered amounts such as "£12,345.67" without losing cents. */
 export function parseAmount(value) {
   if (value === null || value === undefined || String(value).trim() === '') return null;
-  const normalized = String(value).trim().replace(/[£,\s]/g, '');
+  const normalized = String(value)
+    .trim()
+    .replace(/[£,\s]/g, '');
   if (!/^-?(?:\d+\.?\d*|\.\d+)$/.test(normalized)) return null;
   const amount = Number(normalized);
   return Number.isFinite(amount) ? amount : null;

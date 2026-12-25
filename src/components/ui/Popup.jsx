@@ -42,11 +42,7 @@ function Popup({ title }) {
     }
 
     function movePopup(event) {
-      if (
-        event.buttons !== 1 ||
-        !Number.isFinite(event.clientX) ||
-        !Number.isFinite(event.clientY)
-      ) return;
+      if (event.buttons !== 1 || !Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
 
       popup.style.position = POSITION_ABSOLUTE;
       popup.style.left = `${event.clientX - offsetRef.current.x}px`;
@@ -71,10 +67,14 @@ function Popup({ title }) {
   }, []);
 
   return (
-    <div ref={popupRef} className={classes.popup} id={POPUP_ID} role="dialog" aria-labelledby={POPUP_TITLE_ID}>
+    <div ref={popupRef} className={classes.popup} id={POPUP_ID} role='dialog' aria-labelledby={POPUP_TITLE_ID}>
       <div ref={barRef} id={POPUP_BAR_ID} className={classes.popup_bar}>
-        <span ref={titleRef} id={POPUP_TITLE_ID}>{title}</span>
-        <button ref={closeButtonRef} id={CLOSE_BUTTON_ID} className={classes.btn_close} type="button">Close</button>
+        <span ref={titleRef} id={POPUP_TITLE_ID}>
+          {title}
+        </span>
+        <button ref={closeButtonRef} id={CLOSE_BUTTON_ID} className={classes.btn_close} type='button'>
+          Close
+        </button>
       </div>
       <div ref={contentRef} className={classes.popup_content} id={POPUP_CONTENT_ID} />
     </div>
@@ -82,4 +82,3 @@ function Popup({ title }) {
 }
 
 export default Popup;
-

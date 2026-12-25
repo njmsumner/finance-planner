@@ -1,6 +1,6 @@
+import { fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
 import NumberInput from './NumberInput.jsx';
 
 function ControlledNumberInput(props) {
@@ -17,7 +17,7 @@ function ControlledNumberInput(props) {
 function renderNumberInput(props = {}) {
   return render(
     <main>
-      <ControlledNumberInput data-id="balance" title="Balance" {...props} />
+      <ControlledNumberInput data-id='balance' title='Balance' {...props} />
     </main>,
   );
 }
@@ -55,15 +55,19 @@ describe('NumberInput', () => {
   });
 
   it('accepts a null value and does not require a change handler', () => {
-    expect(() => render(
-      <main>
-        <NumberInput data-id="balance" title="Balance" val={null} />
-      </main>,
-    )).not.toThrow();
+    expect(() =>
+      render(
+        <main>
+          <NumberInput data-id='balance' title='Balance' val={null} />
+        </main>,
+      ),
+    ).not.toThrow();
     expect(screen.getByRole('textbox', { name: /balance/i })).toHaveValue('');
-    expect(() => fireEvent.change(screen.getByRole('textbox', { name: /balance/i }), {
-      target: { value: '12' },
-    })).not.toThrow();
+    expect(() =>
+      fireEvent.change(screen.getByRole('textbox', { name: /balance/i }), {
+        target: { value: '12' },
+      }),
+    ).not.toThrow();
   });
 
   it('uses a contextual accessible name without changing the visible label', () => {

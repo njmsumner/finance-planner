@@ -66,9 +66,7 @@ function isValidDate(value) {
   const [year, month, day] = value.split('-').map(Number);
   if (year < 1970 || year > 2099) return false;
   const date = new Date(Date.UTC(year, month - 1, day));
-  return date.getUTCFullYear() === year
-    && date.getUTCMonth() === month - 1
-    && date.getUTCDate() === day;
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
 }
 
 function normalizeIntegerValue(value, minimum, maximum) {
@@ -76,9 +74,7 @@ function normalizeIntegerValue(value, minimum, maximum) {
   if (!/^\d+$/.test(normalized)) return EMPTY_VALUE;
 
   const number = Number(normalized);
-  return Number.isInteger(number) && number >= minimum && number <= maximum
-    ? normalized
-    : EMPTY_VALUE;
+  return Number.isInteger(number) && number >= minimum && number <= maximum ? normalized : EMPTY_VALUE;
 }
 
 function normalizeSharedData(data) {
@@ -106,9 +102,7 @@ function normalizeTerm(data) {
       1,
       MAX_MONTHS,
     ),
-    [START_DATE_FIELD]: isValidDate(data[START_DATE_FIELD])
-      ? data[START_DATE_FIELD]
-      : DEFAULT_TERM[START_DATE_FIELD],
+    [START_DATE_FIELD]: isValidDate(data[START_DATE_FIELD]) ? data[START_DATE_FIELD] : DEFAULT_TERM[START_DATE_FIELD],
   };
 }
 
@@ -119,25 +113,23 @@ function getAmortizationResult(sharedData, paymentCount) {
   const months = parseAmount(paymentCount);
 
   if (
-    principal === null
-    || principal < 0
-    || annualRate === null
-    || annualRate < 0
-    || annualRate > MAX_ANNUAL_RATE
-    || payment === null
-    || payment < 0
-    || months === null
-    || !Number.isInteger(months)
-    || months <= 0
-    || months > MAX_MONTHS
+    principal === null ||
+    principal < 0 ||
+    annualRate === null ||
+    annualRate < 0 ||
+    annualRate > MAX_ANNUAL_RATE ||
+    payment === null ||
+    payment < 0 ||
+    months === null ||
+    !Number.isInteger(months) ||
+    months <= 0 ||
+    months > MAX_MONTHS
   ) {
     return null;
   }
 
   const result = calculateAmortization(principal, annualRate, payment, months);
-  return Number.isFinite(result.amountPaid) && Number.isFinite(result.amountRemaining)
-    ? result
-    : null;
+  return Number.isFinite(result.amountPaid) && Number.isFinite(result.amountRemaining) ? result : null;
 }
 
 function AmortizationTool({ sharedData, handleChange }) {
@@ -176,8 +168,8 @@ function AmortizationTool({ sharedData, handleChange }) {
     if (id === YEAR_FIELD) {
       const years = value === EMPTY_VALUE ? null : Number(value);
       if (
-        value !== EMPTY_VALUE
-        && (!/^\d+$/.test(value) || !Number.isInteger(years) || years < 0 || years > MAX_YEARS)
+        value !== EMPTY_VALUE &&
+        (!/^\d+$/.test(value) || !Number.isInteger(years) || years < 0 || years > MAX_YEARS)
       ) {
         return;
       }
@@ -201,7 +193,7 @@ function AmortizationTool({ sharedData, handleChange }) {
   }
 
   return (
-    <div className="panelitem">
+    <div className='panelitem'>
       <form className={classes.form} onSubmit={(event) => event.preventDefault()}>
         <h2>{CALCULATOR_TITLE}</h2>
         <NumberInput
@@ -215,7 +207,7 @@ function AmortizationTool({ sharedData, handleChange }) {
           <label>
             {INTEREST_RATE_TITLE}: &nbsp;
             <input
-              type="number"
+              type='number'
               data-id={INTEREST_RATE_FIELD}
               required
               min={MIN_RATE}
@@ -237,7 +229,7 @@ function AmortizationTool({ sharedData, handleChange }) {
           <label>
             {START_DATE_TITLE}: &nbsp;
             <input
-              type="date"
+              type='date'
               required
               data-id={START_DATE_FIELD}
               min={MIN_DATE}
@@ -251,7 +243,7 @@ function AmortizationTool({ sharedData, handleChange }) {
           <label>
             {YEARS_REMAINING_TITLE}: &nbsp;
             <input
-              type="number"
+              type='number'
               data-id={YEAR_FIELD}
               min={MIN_YEARS}
               max={MAX_YEARS}
@@ -265,7 +257,7 @@ function AmortizationTool({ sharedData, handleChange }) {
           <label>
             {MONTHS_REMAINING_TITLE}: &nbsp;
             <input
-              type="number"
+              type='number'
               data-id={PAYMENT_FIELD}
               required
               min={MIN_MONTHS}
@@ -289,9 +281,11 @@ function AmortizationTool({ sharedData, handleChange }) {
           value={result ? formatResult(result.amountRemaining) : EMPTY_VALUE}
         />
         <div className={classes.actions}>
-          <button className="hide" type="submit">{SUBMIT_LABEL}</button>
+          <button className='hide' type='submit'>
+            {SUBMIT_LABEL}
+          </button>
         </div>
-        <div className="clearfix" />
+        <div className='clearfix' />
       </form>
     </div>
   );

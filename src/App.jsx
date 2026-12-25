@@ -1,12 +1,12 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 
+import Layout from './components/layout/Layout';
 import HomePage from './pages/HomePage';
-import PlannerPage from './pages/PlannerPage';
 import ImportPage from './pages/ImportPage';
+import PlannerPage from './pages/PlannerPage';
 import ResultsPage from './pages/ResultsPage';
 import ScenariosPage from './pages/ScenariosPage';
 import ToolsPage from './pages/ToolsPage';
-import Layout from './components/layout/Layout';
 
 const ROUTE_PATHS = {
   HOME: '/',
@@ -28,10 +28,7 @@ function App() {
         <Route path={ROUTE_PATHS.RESULTS} element={<ResultsPage />} />
         <Route path={ROUTE_PATHS.TOOLS} element={<ToolsPage />} />
         <Route path={ROUTE_PATHS.IMPORT} element={<ImportPage />} />
-        <Route
-          path={ROUTE_PATHS.FALLBACK}
-          element={<Navigate to={ROUTE_PATHS.HOME} replace />}
-        />
+        <Route path={ROUTE_PATHS.FALLBACK} element={<Navigate to={ROUTE_PATHS.HOME} replace />} />
       </Routes>
     </Layout>
   );

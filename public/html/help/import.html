@@ -1,9 +1,28 @@
 <h3>Import plans</h3>
 
-<p>Import restores saved plan inputs from JSON. Export a plan or all plans from <a href="plans.html">Plans</a>, then paste the downloaded file's contents into the Saved plan JSON box.</p>
+<p>
+  Import restores saved plan inputs from JSON. Export a plan or all plans from
+  <a href="plans.html">Plans</a>, then paste the downloaded file's contents into
+  the Saved plan JSON box.
+</p>
 
-<p>The importer accepts one saved plan object or an array of saved plan objects. Each plan must have a non-blank <code>user.safe_name</code>, which determines its <code>cfg_&lt;safe_name&gt;</code> storage key. Use <strong>Preview import</strong> to check all records before selecting <strong>Import plans</strong>.</p>
+<p>
+  The importer accepts one saved plan object or an array of saved plan objects.
+  Each plan must have a non-blank <code>user.safe_name</code>, which determines
+  its <code>cfg_&lt;safe_name&gt;</code> storage key. Use
+  <strong>Preview import</strong> to check all records before selecting
+  <strong>Import plans</strong>.
+</p>
 
-<p>Import is all-or-nothing. Invalid records, duplicate names in the import, and keys already present in this browser block the import; existing plans are never overwritten. Successful imports are saved in this browser's local storage. Return to <a href="plans.html">Plans</a> to find them.</p>
+<p>
+  Import is all-or-nothing. Invalid records, duplicate names in the import, and
+  keys already present in this browser block the import; existing plans are
+  never overwritten. Successful imports are saved in this browser's local
+  storage. Return to <a href="plans.html">Plans</a> to find them.
+</p>
 
-<p>The public plan input schema and complete sample are available under <code>/finance-planner/sample-json/</code> as <code>plan-input.schema.json</code> and <code>sample-input.json</code>.</p>
+<p>
+  The public plan input schema and complete sample are available under
+  <code>/finance-planner/sample-json/</code> as
+  <code>plan-input.schema.json</code> and <code>sample-input.json</code>.
+</p>

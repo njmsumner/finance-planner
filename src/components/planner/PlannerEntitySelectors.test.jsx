@@ -30,8 +30,20 @@ describe('planner entity selectors', () => {
         <Loan num={2} account_names={accountNames} removeLoan={removeLoan} />
         <Property num={1} removeProperty={removeProperty} />
         <Property num={2} removeProperty={removeProperty} />
-        <Event num={1} account_names={accountNames} property_names={propertyNames} min_date="2000-01-01" removeEvent={removeEvent} />
-        <Event num={2} account_names={accountNames} property_names={propertyNames} min_date="2000-01-01" removeEvent={removeEvent} />
+        <Event
+          num={1}
+          account_names={accountNames}
+          property_names={propertyNames}
+          min_date='2000-01-01'
+          removeEvent={removeEvent}
+        />
+        <Event
+          num={2}
+          account_names={accountNames}
+          property_names={propertyNames}
+          min_date='2000-01-01'
+          removeEvent={removeEvent}
+        />
       </main>,
     );
 
@@ -69,7 +81,9 @@ describe('planner entity selectors', () => {
       ['property', removeProperty],
       ['event', removeEvent],
     ]) {
-      const deleteButton = screen.getByRole('button', { name: `Delete ${entity} 2` });
+      const deleteButton = screen.getByRole('button', {
+        name: `Delete ${entity} 2`,
+      });
       fireEvent.click(deleteButton);
       expect(remove).toHaveBeenCalledOnce();
       expect(remove.mock.calls[0][0].target).toHaveAttribute('data-id', '2');

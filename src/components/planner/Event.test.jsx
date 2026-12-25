@@ -53,7 +53,7 @@ function renderEvent(num = EVENT_NUMBER, removeEvent = vi.fn()) {
   const view = render(
     <main>
       <Event num={num} account_names={ACCOUNTS} property_names={PROPERTIES} removeEvent={removeEvent} />
-    </main>
+    </main>,
   );
 
   return { ...view, removeEvent };
@@ -113,7 +113,7 @@ describe('Event', () => {
     render(
       <main>
         <Event num={EVENT_NUMBER} account_names={null} property_names={null} />
-      </main>
+      </main>,
     );
 
     expect(screen.getByRole('textbox', { name: 'Event 1 name' })).toHaveValue('');

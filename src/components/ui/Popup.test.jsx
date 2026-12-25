@@ -1,5 +1,5 @@
+import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
 import Popup from './Popup.jsx';
 
 beforeEach(() => {
@@ -8,7 +8,7 @@ beforeEach(() => {
 });
 
 function renderPopup() {
-  return render(<Popup title="My Popup Title" />);
+  return render(<Popup title='My Popup Title' />);
 }
 
 describe('Popup', () => {
@@ -77,7 +77,11 @@ describe('Popup', () => {
     const bar = document.getElementById('popup_bar');
 
     fireEvent.mouseDown(bar, { clientX: 100, clientY: 100 });
-    const moveEvent = new MouseEvent('mousemove', { clientX: 150, clientY: 200, buttons: 1 });
+    const moveEvent = new MouseEvent('mousemove', {
+      clientX: 150,
+      clientY: 200,
+      buttons: 1,
+    });
     window.dispatchEvent(moveEvent);
 
     expect(popup.style.position).toBe('absolute');
@@ -92,7 +96,11 @@ describe('Popup', () => {
     const bar = document.getElementById('popup_bar');
 
     fireEvent.mouseDown(bar, { clientX: 100, clientY: 100 });
-    const moveEvent = new MouseEvent('mousemove', { clientX: 150, clientY: 200, buttons: 0 });
+    const moveEvent = new MouseEvent('mousemove', {
+      clientX: 150,
+      clientY: 200,
+      buttons: 0,
+    });
     window.dispatchEvent(moveEvent);
 
     expect(popup.style.position).toBe('');
@@ -104,11 +112,18 @@ describe('Popup', () => {
     const popup = document.getElementById('popup');
     const bar = document.getElementById('popup_bar');
 
-    const mouseDownEvent = new MouseEvent('mousedown', { clientX: 0, clientY: 100 });
+    const mouseDownEvent = new MouseEvent('mousedown', {
+      clientX: 0,
+      clientY: 100,
+    });
     Object.defineProperty(mouseDownEvent, 'clientX', { value: Number.NaN });
     bar.dispatchEvent(mouseDownEvent);
 
-    const mouseMoveEvent = new MouseEvent('mousemove', { clientX: 0, clientY: 200, buttons: 1 });
+    const mouseMoveEvent = new MouseEvent('mousemove', {
+      clientX: 0,
+      clientY: 200,
+      buttons: 1,
+    });
     Object.defineProperty(mouseMoveEvent, 'clientX', { value: Number.NaN });
     window.dispatchEvent(mouseMoveEvent);
 

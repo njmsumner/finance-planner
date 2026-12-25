@@ -1,6 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import PlannerPage from './PlannerPage.jsx';
 import ResultsPage from './ResultsPage.jsx';
 
@@ -30,7 +30,15 @@ describe('PlannerPage', () => {
     const user = userEvent.setup();
     const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
     localStorage.setItem('user', JSON.stringify({ accounts: [1], loans: [], properties: [], events: [] }));
-    localStorage.setItem('account1', JSON.stringify({ account_name: 'Current', balance: '100', save_rate: '0', interest_rate: '0' }));
+    localStorage.setItem(
+      'account1',
+      JSON.stringify({
+        account_name: 'Current',
+        balance: '100',
+        save_rate: '0',
+        interest_rate: '0',
+      }),
+    );
 
     renderPlannerPage();
     await user.click(screen.getByRole('button', { name: 'Delete account 1' }));
@@ -125,12 +133,33 @@ describe('PlannerPage', () => {
     const user = userEvent.setup();
     localStorage.setItem(
       'user',
-      JSON.stringify({ scenario_name: 'Existing Plan', accounts: [1], loans: [], properties: [], events: [] }),
+      JSON.stringify({
+        scenario_name: 'Existing Plan',
+        accounts: [1],
+        loans: [],
+        properties: [],
+        events: [],
+      }),
     );
-    localStorage.setItem('account1', JSON.stringify({ account_name: 'Current', balance: '100', save_rate: '0', interest_rate: '0' }));
+    localStorage.setItem(
+      'account1',
+      JSON.stringify({
+        account_name: 'Current',
+        balance: '100',
+        save_rate: '0',
+        interest_rate: '0',
+      }),
+    );
     localStorage.setItem('results_html', '<p>Previous calculation</p>');
     localStorage.setItem('data_end', JSON.stringify({ failedMsg: '' }));
-    localStorage.setItem('results_json', JSON.stringify({ format: 'finance-planner-results', version: 1, status: { state: 'success' } }));
+    localStorage.setItem(
+      'results_json',
+      JSON.stringify({
+        format: 'finance-planner-results',
+        version: 1,
+        status: { state: 'success' },
+      }),
+    );
     const downloadClick = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
     const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
@@ -145,7 +174,9 @@ describe('PlannerPage', () => {
 
     expect(localStorage.getItem('results_json')).toBeNull();
     expect(downloadClick).not.toHaveBeenCalled();
-    expect(warning).toHaveBeenCalledWith('Structured calculation results are unavailable; recalculate the plan before exporting JSON.');
+    expect(warning).toHaveBeenCalledWith(
+      'Structured calculation results are unavailable; recalculate the plan before exporting JSON.',
+    );
     downloadClick.mockRestore();
     warning.mockRestore();
   });

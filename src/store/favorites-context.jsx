@@ -1,16 +1,14 @@
 import { createContext, useState } from 'react';
 
-const INVALID_FAVORITE_MESSAGE =
-  'A favorite must be an object with a non-empty string or finite numeric id.';
-const INVALID_MEETUP_ID_MESSAGE =
-  'A meetup id must be a non-empty string or finite number.';
+const INVALID_FAVORITE_MESSAGE = 'A favorite must be an object with a non-empty string or finite numeric id.';
+const INVALID_MEETUP_ID_MESSAGE = 'A meetup id must be a non-empty string or finite number.';
 
 const FavoritesContext = createContext({
   favorites: [],
   totalFavorites: 0,
   addFavorite: () => {},
   removeFavorite: () => {},
-  itemIsFavorite: () => {}
+  itemIsFavorite: () => {},
 });
 
 function isValidMeetupId(meetupId) {
@@ -49,9 +47,7 @@ export function FavoritesContextProvider({ children }) {
 
   function removeFavoriteHandler(meetupId) {
     validateMeetupId(meetupId);
-    setUserFavorites((previousFavorites) =>
-      previousFavorites.filter((favorite) => favorite.id !== meetupId)
-    );
+    setUserFavorites((previousFavorites) => previousFavorites.filter((favorite) => favorite.id !== meetupId));
   }
 
   function itemIsFavoriteHandler(meetupId) {
@@ -64,14 +60,10 @@ export function FavoritesContextProvider({ children }) {
     totalFavorites: userFavorites.length,
     addFavorite: addFavoriteHandler,
     removeFavorite: removeFavoriteHandler,
-    itemIsFavorite: itemIsFavoriteHandler
+    itemIsFavorite: itemIsFavoriteHandler,
   };
 
-  return (
-    <FavoritesContext.Provider value={context}>
-      {children}
-    </FavoritesContext.Provider>
-  );
+  return <FavoritesContext.Provider value={context}>{children}</FavoritesContext.Provider>;
 }
 
 export default FavoritesContext;

@@ -18,11 +18,7 @@ export function DateUtils() {
       if (!Number.isInteger(offset)) throw new TypeError('months must be an integer');
 
       const targetMonth = new Date(date.getFullYear(), date.getMonth() + offset, 1);
-      const finalDayOfMonth = new Date(
-        targetMonth.getFullYear(),
-        targetMonth.getMonth() + 1,
-        0,
-      ).getDate();
+      const finalDayOfMonth = new Date(targetMonth.getFullYear(), targetMonth.getMonth() + 1, 0).getDate();
       const result = new Date(
         targetMonth.getFullYear(),
         targetMonth.getMonth(),

@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { describe, expect, it } from 'vitest';
 import Content from './Content.jsx';
 
 function renderContent(contentid = 'home1') {
@@ -26,9 +26,7 @@ describe('Content', () => {
     expect(
       screen.getByText('Choose how far ahead to project, then see how your finances may change over time.').tagName,
     ).toBe('P');
-    expect(
-      screen.getByText(/Wondering how a different choice could affect your future/).tagName,
-    ).toBe('P');
+    expect(screen.getByText(/Wondering how a different choice could affect your future/).tagName).toBe('P');
   });
 
   it('renders home instructions for the supported content ID', () => {
@@ -39,9 +37,9 @@ describe('Content', () => {
     );
     expect(screen.getByText('How to use Finance Planner')).toBeInTheDocument();
     expect(screen.getAllByRole('article')).toHaveLength(4);
-    expect(
-      screen.getByRole('heading', { name: 'Enter your finances' }).closest('article'),
-    ).toHaveTextContent(/Bank balances\/Other Incomes\./);
+    expect(screen.getByRole('heading', { name: 'Enter your finances' }).closest('article')).toHaveTextContent(
+      /Bank balances\/Other Incomes\./,
+    );
     const eventsStep = screen.getByRole('heading', { name: 'Schedule events' }).closest('article');
     expect(eventsStep).toHaveTextContent(/Account events - payments, receipts, transfers and savings changes/);
     expect(eventsStep).not.toHaveTextContent(/Select your planning period/);
@@ -59,12 +57,9 @@ describe('Content', () => {
     expect(scenariosStep).toHaveTextContent(/Compare projected totals and gains/);
   });
 
-  it.each([null, '', 'unsupported', {}])(
-    'renders nothing for an unsupported content ID (%s)',
-    (contentid) => {
-      const { container } = renderContent(contentid);
+  it.each([null, '', 'unsupported', {}])('renders nothing for an unsupported content ID (%s)', (contentid) => {
+    const { container } = renderContent(contentid);
 
-      expect(container.querySelector('main')).toBeEmptyDOMElement();
-    },
-  );
+    expect(container.querySelector('main')).toBeEmptyDOMElement();
+  });
 });

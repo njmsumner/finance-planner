@@ -41,23 +41,14 @@ describe('MainNavigation', () => {
   it('marks the matching route as the current page', () => {
     renderNavigation(['/tools']);
 
-    expect(screen.getByRole('link', { name: 'Tools' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
-    expect(screen.getByRole('link', { name: 'Home', exact: true })).not.toHaveAttribute(
-      'aria-current',
-    );
+    expect(screen.getByRole('link', { name: 'Tools' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Home', exact: true })).not.toHaveAttribute('aria-current');
   });
 
   it('exposes the brand link and navigation region to assistive technology', () => {
     renderNavigation();
 
-    expect(
-      screen.getByRole('link', { name: 'Finance Planner home' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('navigation', { name: 'Main navigation' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Finance Planner home' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
   });
 });

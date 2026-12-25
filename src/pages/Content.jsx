@@ -4,8 +4,7 @@ import classes from './Content.module.css';
 const HOME_CONTENT_ID = 'home1';
 const HOME_CONTENT = {
   productName: 'Predict your finances',
-  description:
-    'based on your current balances, rate of savings, loans and mortgages.',
+  description: 'based on your current balances, rate of savings, loans and mortgages.',
   instructionsHeading: 'How to use Finance Planner',
   steps: [
     {
@@ -18,7 +17,9 @@ const HOME_CONTENT = {
             <li>Savings/Pensions - current balances and interest rates.</li>
             <li>Loans - amount, interest rate, monthly payment.</li>
             <li>Properties - value, mortgages, interest rates, monthly payment.</li>
-            <li><Link to="/planner">Go to Planner</Link></li>
+            <li>
+              <Link to='/planner'>Go to Planner</Link>
+            </li>
           </ul>
         </>
       ),
@@ -43,7 +44,9 @@ const HOME_CONTENT = {
         <>
           <p>Choose how far ahead to project, then see how your finances may change over time.</p>
           <ul>
-            <li>Set the planning period in months or years, and add a plan name and description so you can find it later.</li>
+            <li>
+              Set the planning period in months or years, and add a plan name and description so you can find it later.
+            </li>
             <li>Review your projected results month by month or year by year to spot changes in your finances.</li>
             <li>Export a copy in CSV or HTML format for later review.</li>
           </ul>
@@ -55,12 +58,16 @@ const HOME_CONTENT = {
       description: (
         <>
           <p>
-            Wondering how a different choice could affect your future? Try alternative assumptions and see how the results change.
+            Wondering how a different choice could affect your future? Try alternative assumptions and see how the
+            results change.
           </p>
           <ul>
-            <li>Change monthly savings, mortgage repayments or your planning period, then save each version as a separate plan.</li>
+            <li>
+              Change monthly savings, mortgage repayments or your planning period, then save each version as a separate
+              plan.
+            </li>
             <li>Compare projected totals and gains to see which approach best supports your goals.</li>
-          </ul> 
+          </ul>
         </>
       ),
     },
@@ -75,7 +82,7 @@ function Content({ contentid }) {
       <p>
         <strong>{HOME_CONTENT.productName}</strong> {HOME_CONTENT.description}
       </p>
-      <p>{HOME_CONTENT.instructionsHeading}</p> 
+      <p>{HOME_CONTENT.instructionsHeading}</p>
       <div className={classes.steps}>
         {HOME_CONTENT.steps.map(({ title, description }) => (
           <article className={classes.step} key={title}>

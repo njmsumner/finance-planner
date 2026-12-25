@@ -44,7 +44,7 @@ describe('Saved plans', () => {
     render(
       <main>
         <Scenarios />
-        <div id="statusbar" />
+        <div id='statusbar' />
       </main>,
     );
 
@@ -67,7 +67,7 @@ describe('Saved plans', () => {
     render(
       <main>
         <Scenarios />
-        <div id="statusbar" />
+        <div id='statusbar' />
       </main>,
     );
 
@@ -88,13 +88,8 @@ describe('Saved plans', () => {
     render(
       <main>
         <Scenarios />
-        <button
-          id="menu_planner"
-          type="button"
-          aria-label="Planner navigation"
-          onClick={plannerNavigation}
-        />
-        <div id="statusbar" />
+        <button id='menu_planner' type='button' aria-label='Planner navigation' onClick={plannerNavigation} />
+        <div id='statusbar' />
       </main>,
     );
 
@@ -111,15 +106,21 @@ describe('Saved plans', () => {
   });
 
   it('announces failures attached to a saved plan as an alert', async () => {
-    localStorage.setItem('cfg_SavedPlan', JSON.stringify({
-      ...savedPlan,
-      result_data: { ...savedPlan.result_data, failedMsg: 'Mortgage already settled Home' },
-    }));
+    localStorage.setItem(
+      'cfg_SavedPlan',
+      JSON.stringify({
+        ...savedPlan,
+        result_data: {
+          ...savedPlan.result_data,
+          failedMsg: 'Mortgage already settled Home',
+        },
+      }),
+    );
 
     render(
       <main>
         <Scenarios />
-        <div id="statusbar" />
+        <div id='statusbar' />
       </main>,
     );
 
@@ -133,22 +134,31 @@ describe('Saved plans', () => {
     localStorage.setItem('cfg_Incomplete', JSON.stringify({ user: {} }));
     localStorage.setItem(
       'cfg_DanglingEvent',
-      JSON.stringify({ ...savedPlan, user: { ...savedPlan.user, events: ['missing'] } }),
+      JSON.stringify({
+        ...savedPlan,
+        user: { ...savedPlan.user, events: ['missing'] },
+      }),
     );
     localStorage.setItem(
       'cfg_BlankName',
-      JSON.stringify({ ...savedPlan, user: { ...savedPlan.user, safe_name: '   ' } }),
+      JSON.stringify({
+        ...savedPlan,
+        user: { ...savedPlan.user, safe_name: '   ' },
+      }),
     );
     localStorage.setItem(
       'cfg_InvalidResults',
-      JSON.stringify({ ...savedPlan, result_data: { ...savedPlan.result_data, data_end: null } }),
+      JSON.stringify({
+        ...savedPlan,
+        result_data: { ...savedPlan.result_data, data_end: null },
+      }),
     );
     const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
     render(
       <main>
         <Scenarios />
-        <div id="statusbar" />
+        <div id='statusbar' />
       </main>,
     );
 
@@ -159,21 +169,24 @@ describe('Saved plans', () => {
   });
 
   it('lists and loads an imported config-only plan with a default start date', async () => {
-    localStorage.setItem('cfg_ExamplePlan', JSON.stringify({
-      user: {
-        safe_name: 'ExamplePlan',
-        scenario_name: 'Example Plan',
-      },
-      account1: {
-        balance: 1000,
-      },
-    }));
+    localStorage.setItem(
+      'cfg_ExamplePlan',
+      JSON.stringify({
+        user: {
+          safe_name: 'ExamplePlan',
+          scenario_name: 'Example Plan',
+        },
+        account1: {
+          balance: 1000,
+        },
+      }),
+    );
 
     render(
       <main>
         <Scenarios />
-        <button id="menu_planner" type="button" aria-label="Planner navigation" />
-        <div id="statusbar" />
+        <button id='menu_planner' type='button' aria-label='Planner navigation' />
+        <div id='statusbar' />
       </main>,
     );
 

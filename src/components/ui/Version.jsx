@@ -12,9 +12,7 @@ function getNonEmptyString(value, fallback) {
 }
 
 function getLogoUrl(baseUrl) {
-  const normalizedBaseUrl = getNonEmptyString(baseUrl, DEFAULT_BASE_URL)
-    .trim()
-    .replace(/\/+$/, '');
+  const normalizedBaseUrl = getNonEmptyString(baseUrl, DEFAULT_BASE_URL).trim().replace(/\/+$/, '');
 
   return `${normalizedBaseUrl}/${LOGO_FILE_NAME}`;
 }
@@ -27,11 +25,10 @@ const PACKAGE_VERSION = getNonEmptyString(packageInfo?.version, UNKNOWN_VERSION)
 function Version() {
   return (
     <div>
-      <img className="logo" width="30" src={LOGO_URL} alt={LOGO_ALT_TEXT} />
+      <img className='logo' width='30' src={LOGO_URL} alt={LOGO_ALT_TEXT} />
       &nbsp; React {REACT_VERSION} - {PACKAGE_NAME} {PACKAGE_VERSION}
     </div>
   );
 }
 
 export default Version;
-

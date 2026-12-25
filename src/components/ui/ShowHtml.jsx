@@ -12,7 +12,11 @@ function getSavedHtml(stored) {
 }
 
 function ShowHtml({ filename }) {
-  const [result, setResult] = useState({ filename: null, content: '', error: '' });
+  const [result, setResult] = useState({
+    filename: null,
+    content: '',
+    error: '',
+  });
 
   useEffect(() => {
     let isCurrent = true;
@@ -20,7 +24,9 @@ function ShowHtml({ filename }) {
 
     if (typeof filename !== 'string' || filename.trim() === '') {
       setResult({ filename, content: '', error: INVALID_FILENAME_ERROR });
-      return () => { isCurrent = false; };
+      return () => {
+        isCurrent = false;
+      };
     }
 
     const storageKey = `html_${filename}`;
@@ -29,7 +35,9 @@ function ShowHtml({ filename }) {
 
     if (typeof savedHtml === 'string') {
       setResult({ filename, content: getDocumentBody(savedHtml), error: '' });
-      return () => { isCurrent = false; };
+      return () => {
+        isCurrent = false;
+      };
     }
 
     const fileUrl = `${import.meta.env.BASE_URL}html/${encodeURIComponent(filename)}.html`;
@@ -43,22 +51,28 @@ function ShowHtml({ filename }) {
       })
       .catch((loadError) => {
         if (isCurrent) {
-          const error = loadError instanceof Error && loadError.message
-            ? loadError.message
-            : `Could not load ${filename} help content`;
+          const error =
+            loadError instanceof Error && loadError.message
+              ? loadError.message
+              : `Could not load ${filename} help content`;
           setResult({ filename, content: '', error });
         }
       });
 
-    return () => { isCurrent = false; };
+    return () => {
+      isCurrent = false;
+    };
   }, [filename]);
 
   const currentResult = result.filename === filename ? result : { content: '', error: '' };
   if (currentResult.error) {
-    return <p role="alert" aria-live="assertive">{currentResult.error}</p>;
+    return (
+      <p role='alert' aria-live='assertive'>
+        {currentResult.error}
+      </p>
+    );
   }
   return <div dangerouslySetInnerHTML={{ __html: currentResult.content }} />;
 }
 
 export default ShowHtml;
-
