@@ -1,7 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PopupUtils } from '../utils/popup-utils.js';
-// Silence axe accessibility checks for this focused test suite
-global.axe = () => Promise.resolve({ results: [] });
 
 // Helper to create DOM element with id
 function createElement(id, attrs = {}) {
@@ -36,6 +34,19 @@ describe('PopupUtils', () => {
     mockGetHtml.mockRestore();
   });
 
+  it('openPopup warns and does not load help when the popup is missing', () => {
+    const pu = PopupUtils();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const getHtml = vi.spyOn(pu, 'getHtml');
+
+    pu.openPopup('foo');
+
+    expect(warn).toHaveBeenCalledWith('Popup does not exist');
+    expect(getHtml).not.toHaveBeenCalled();
+    warn.mockRestore();
+    getHtml.mockRestore();
+  });
+
   it('loadCategories should extract categories from UL data-category', () => {
     const html = `<ul data-category="cat1"><li><a href="a.html">Alpha</a></li><li><a href="b.html">Beta</a></li></ul>`;
     const pu = PopupUtils();
@@ -56,16 +67,24 @@ describe('PopupUtils', () => {
     expect(breadcrumbs[1]).toBe('<a href="#" data-href="foo">Foo Title</a>');
   });
 
+  it('getBreadcrumbs returns an empty breadcrumb entry for the contents page', () => {
+    const pu = PopupUtils();
+
+    expect(pu.getBreadcrumbs('contents')).toEqual(['']);
+  });
+
   it('addDataToLinks sets data-href and href for plain anchors', () => {
     const pu = PopupUtils();
     const div = document.createElement('div');
-    div.innerHTML = '<a href="page.html">Link</a> <a href="#already">NoChange</a>';
+    div.innerHTML = '<a href="page.html">Link</a> <a href="#already">NoChange</a> <a>No href</a>';
     pu.addDataToLinks(div);
     const links = div.querySelectorAll('a');
     expect(links[0].getAttribute('data-href')).toBe('page');
     expect(links[0].getAttribute('href')).toBe('#page.html');
     expect(links[1].getAttribute('data-href')).toBe(null);
     expect(links[1].getAttribute('href')).toBe('#already');
+    expect(links[2].getAttribute('data-href')).toBe(null);
+    expect(links[2].getAttribute('href')).toBe(null);
   });
 
   it('getBody returns innerHTML after processing', () => {
@@ -76,23 +95,26 @@ describe('PopupUtils', () => {
     expect(body).toContain('<p>Test <a href="#link.html" data-href="link">Link</a></p>');
   });
 
-  it.skip('loadHtml renders breadcrumbs and body', () => {
+  it('loadHtml renders breadcrumbs and processed body links', () => {
     const pu = PopupUtils();
-    // prepare elements
-    const mainEl = createElement('main');
-    const titleEl = createElement('h2', { id: 'popup_title' });
-    const contentEl = createElement('popup_content');
-    mainEl.appendChild(titleEl);
-    mainEl.appendChild(contentEl);
-    document.body.appendChild(mainEl);
+    const main = document.createElement('main');
+    const title = document.createElement('h2');
+    title.id = 'popup_title';
+    const content = document.createElement('div');
+    content.id = 'popup_content';
+    main.append(title, content);
+    document.body.appendChild(main);
 
-    pu.titles['foo'] = 'Foo';
-    pu.categories['foo'] = 'foo';
-    const bodyHtml = '<p>Content</p>';
-    pu.loadHtml('foo', bodyHtml, true);
-    // popup title receives 'Help'
-    expect(titleEl.innerHTML).toBe('Help');
-    expect(contentEl.innerHTML).toContain('Content');
-    expect(contentEl.innerHTML).toContain('Contents'); // breadcrumb
+    pu.titles.overview = 'Overview';
+    pu.categories.article = 'overview';
+    pu.loadHtml('article', '<p>Content <a href="next.html">Next page</a></p>', true);
+
+    expect(title.textContent).toBe('Help');
+    expect(content.textContent).toContain('Contents');
+    expect(content.textContent).toContain('Overview');
+    expect(content.querySelector('hr + p')?.textContent).toBe('Content Next page');
+    const nextLink = content.querySelector('a[data-href="next"]');
+    expect(nextLink?.getAttribute('href')).toBe('#next.html');
+    expect(nextLink?.onclick).toBe(pu.clickLink);
   });
 });

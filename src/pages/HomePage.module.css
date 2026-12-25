@@ -22,6 +22,16 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .actionCard {
+    transition: none;
+  }
+
+  .actionCard:hover {
+    transform: none;
+  }
+}
+
 .actionCard:focus-within {
   outline: 2px solid #77002e;
   outline-offset: 2px;

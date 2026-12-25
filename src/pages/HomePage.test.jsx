@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
@@ -124,5 +125,13 @@ describe('HomePage', () => {
 
     expect(screen.getByText('No active plan')).toBeInTheDocument();
     expect(screen.queryByText(/Planning horizon/)).not.toBeInTheDocument();
+  });
+
+  it('disables action-card lift motion for reduced-motion users', () => {
+    const homePageStyles = readFileSync('src/pages/HomePage.module.css', 'utf8');
+
+    expect(homePageStyles).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+    expect(homePageStyles).toMatch(/\.actionCard\s*\{\s*transition:\s*none;/);
+    expect(homePageStyles).toMatch(/\.actionCard:hover\s*\{\s*transform:\s*none;/);
   });
 });
