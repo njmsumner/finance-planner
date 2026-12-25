@@ -36,7 +36,7 @@ class SelectFromList extends React.Component {
             required={isRequired}
           >
             {this.props.optBlank && (
-              <option key='' value=''>
+              <option key="" value="">
                 {' '}
               </option>
             )}

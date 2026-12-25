@@ -152,7 +152,7 @@ function AccumulationTool({ sharedData, handleChange }) {
   }
 
   return (
-    <div className='panelitem'>
+    <div className="panelitem">
       <form className={classes.form} onSubmit={(event) => event.preventDefault()}>
         <h2>{CALCULATOR_TITLE}</h2>
         <NumberInput
@@ -166,7 +166,7 @@ function AccumulationTool({ sharedData, handleChange }) {
           <label>
             {RATE_TITLE}: &nbsp;
             <input
-              type='number'
+              type="number"
               data-id={RATE_FIELD}
               required
               min={MIN_RATE}
@@ -181,9 +181,9 @@ function AccumulationTool({ sharedData, handleChange }) {
           <label>
             {YEARS_TITLE}: &nbsp;
             <input
-              type='number'
+              type="number"
               data-id={YEAR_FIELD}
-              min='0'
+              min="0"
               max={MAX_YEARS}
               step={INTEGER_STEP}
               value={term[YEAR_FIELD]}
@@ -195,10 +195,10 @@ function AccumulationTool({ sharedData, handleChange }) {
           <label>
             {MONTHS_TITLE}: &nbsp;
             <input
-              type='number'
+              type="number"
               data-id={PAYMENT_FIELD}
               required
-              min='0'
+              min="0"
               max={MAX_MONTHS}
               step={INTEGER_STEP}
               value={term[PAYMENT_FIELD]}
@@ -219,11 +219,11 @@ function AccumulationTool({ sharedData, handleChange }) {
           value={result ? formatResult(result.amount) : EMPTY_VALUE}
         />
         <div className={classes.actions}>
-          <button className='hide' type='submit'>
+          <button className="hide" type="submit">
             {SUBMIT_LABEL}
           </button>
         </div>
-        <div className='clearfix' />
+        <div className="clearfix" />
       </form>
     </div>
   );

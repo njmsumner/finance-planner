@@ -89,12 +89,12 @@ function ImportPage() {
       <section>
         <h1>Import Page</h1>
         <Card>
-          <div className='panelWide'>
+          <div className="panelWide">
             <div className={classes.article}>
-              <label className={classes.jsonLabel} htmlFor='json'>
+              <label className={classes.jsonLabel} htmlFor="json">
                 Saved plan JSON
               </label>
-              <textarea id='json' rows='16' className={classes.wide} value={json} onChange={handleJsonChange} />
+              <textarea id="json" rows="16" className={classes.wide} value={json} onChange={handleJsonChange} />
               <details>
                 <summary>JSON shape and example</summary>
                 <p>
@@ -104,30 +104,30 @@ function ImportPage() {
                   already saved are rejected; existing plans are never overwritten.
                 </p>
                 <pre>{EXAMPLE_JSON}</pre>
-                <button type='button' onClick={useExample}>
+                <button type="button" onClick={useExample}>
                   Use example
                 </button>
               </details>
             </div>
           </div>
           <div className={classes.actions}>
-            <button type='button' onClick={handlePreview}>
+            <button type="button" onClick={handlePreview}>
               Preview import
             </button>
             <button
-              data-id='import_button'
-              type='button'
-              data-help='import'
+              data-id="import_button"
+              type="button"
+              data-help="import"
               onClick={handleImport}
               disabled={!preview?.canImport}
             >
               Import plans
             </button>
           </div>
-          <div className='clearfix' />
+          <div className="clearfix" />
           {preview && (
-            <section className={classes.article} aria-labelledby='import-preview-heading'>
-              <h2 id='import-preview-heading'>Import preview</h2>
+            <section className={classes.article} aria-labelledby="import-preview-heading">
+              <h2 id="import-preview-heading">Import preview</h2>
               <p>
                 Preview: {preview.recordCount} records; {preview.invalidRecordCount} invalid record
                 {preview.invalidRecordCount === 1 ? '' : 's'}.
@@ -149,7 +149,7 @@ function ImportPage() {
               {preview.issues.length > 0 && (
                 <div>
                   <h3>Issues to fix</h3>
-                  <ul aria-label='Import validation issues'>
+                  <ul aria-label="Import validation issues">
                     {preview.issues.map((issue, index) => (
                       <li key={`${issue.record ?? 'payload'}-${index}`}>
                         {issue.record === null ? '' : `Record ${issue.record}: `}
@@ -173,11 +173,11 @@ function ImportPage() {
         </Card>
       </section>
       <Card>
-        <div id='statusbar'>
+        <div id="statusbar">
           <Version />
         </div>
       </Card>
-      <div className='spacer_50' />
+      <div className="spacer_50" />
     </div>
   );
 }

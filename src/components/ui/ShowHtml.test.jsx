@@ -79,7 +79,7 @@ describe('ShowHtml', () => {
 
     rerender(
       <main>
-        <ShowHtml filename='available' />
+        <ShowHtml filename="available" />
       </main>,
     );
 

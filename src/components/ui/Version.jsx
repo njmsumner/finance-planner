@@ -25,7 +25,7 @@ const PACKAGE_VERSION = getNonEmptyString(packageInfo?.version, UNKNOWN_VERSION)
 function Version() {
   return (
     <div>
-      <img className='logo' width='30' src={LOGO_URL} alt={LOGO_ALT_TEXT} />
+      <img className="logo" width="30" src={LOGO_URL} alt={LOGO_ALT_TEXT} />
       &nbsp; React {REACT_VERSION} - {PACKAGE_NAME} {PACKAGE_VERSION}
     </div>
   );

@@ -67,12 +67,12 @@ function Popup({ title }) {
   }, []);
 
   return (
-    <div ref={popupRef} className={classes.popup} id={POPUP_ID} role='dialog' aria-labelledby={POPUP_TITLE_ID}>
+    <div ref={popupRef} className={classes.popup} id={POPUP_ID} role="dialog" aria-labelledby={POPUP_TITLE_ID}>
       <div ref={barRef} id={POPUP_BAR_ID} className={classes.popup_bar}>
         <span ref={titleRef} id={POPUP_TITLE_ID}>
           {title}
         </span>
-        <button ref={closeButtonRef} id={CLOSE_BUTTON_ID} className={classes.btn_close} type='button'>
+        <button ref={closeButtonRef} id={CLOSE_BUTTON_ID} className={classes.btn_close} type="button">
           Close
         </button>
       </div>

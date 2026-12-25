@@ -94,10 +94,10 @@ class Account extends React.Component {
 
   render() {
     return (
-      <div className='panelitem highlight' data-id={this.accountId} data-help='account'>
+      <div className="panelitem highlight" data-id={this.accountId} data-help="account">
         <div className={classes.actions}>
           <button
-            type='button'
+            type="button"
             data-id={this.props.num}
             aria-label={`Delete account ${this.props.num}`}
             onClick={this.props.removeAccount}
@@ -108,30 +108,30 @@ class Account extends React.Component {
         </div>
 
         <input
-          type='text'
-          data-inline='true'
-          data-id='account_name'
-          placeholder='Enter Name'
+          type="text"
+          data-inline="true"
+          data-id="account_name"
+          placeholder="Enter Name"
           aria-label={`Account ${this.props.num} name`}
           className={classes.inline_edit}
           onChange={this.onChangeStored}
           value={this.state.account_name}
         />
-        <div className='clearfix'></div>
+        <div className="clearfix"></div>
 
         <NumberInput
-          data-id='balance'
-          title='Balance'
+          data-id="balance"
+          title="Balance"
           ariaLabel={`Account ${this.props.num} balance`}
-          required='required'
+          required="required"
           inputChangeHandler={this.inputChangeHandler}
           val={this.state.balance}
         />
         <NumberInput
-          data-id='save_rate'
-          title='Save Rate'
+          data-id="save_rate"
+          title="Save Rate"
           ariaLabel={`Account ${this.props.num} save rate`}
-          required='required'
+          required="required"
           inputChangeHandler={this.inputChangeHandler}
           val={this.state.save_rate}
         />
@@ -141,14 +141,14 @@ class Account extends React.Component {
             {' '}
             Interest Rate: &nbsp;
             <input
-              type='number'
-              data-id='interest_rate'
+              type="number"
+              data-id="interest_rate"
               aria-label={`Account ${this.props.num} interest rate`}
-              required='required'
-              min='0'
-              max='100'
-              step='0.1'
-              data-type='percent'
+              required="required"
+              min="0"
+              max="100"
+              step="0.1"
+              data-type="percent"
               onChange={this.onChangeStored}
               value={this.state.interest_rate}
             />

@@ -17,7 +17,7 @@ function ControlledNumberInput(props) {
 function renderNumberInput(props = {}) {
   return render(
     <main>
-      <ControlledNumberInput data-id='balance' title='Balance' {...props} />
+      <ControlledNumberInput data-id="balance" title="Balance" {...props} />
     </main>,
   );
 }
@@ -58,7 +58,7 @@ describe('NumberInput', () => {
     expect(() =>
       render(
         <main>
-          <NumberInput data-id='balance' title='Balance' val={null} />
+          <NumberInput data-id="balance" title="Balance" val={null} />
         </main>,
       ),
     ).not.toThrow();

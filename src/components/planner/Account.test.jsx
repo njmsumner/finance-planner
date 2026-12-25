@@ -13,7 +13,7 @@ afterEach(() => {
 function renderAccount() {
   render(
     <main>
-      <Account num='1' removeAccount={vi.fn()} />
+      <Account num="1" removeAccount={vi.fn()} />
     </main>,
   );
 }

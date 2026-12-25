@@ -67,7 +67,7 @@ function ShowHtml({ filename }) {
   const currentResult = result.filename === filename ? result : { content: '', error: '' };
   if (currentResult.error) {
     return (
-      <p role='alert' aria-live='assertive'>
+      <p role="alert" aria-live="assertive">
         {currentResult.error}
       </p>
     );

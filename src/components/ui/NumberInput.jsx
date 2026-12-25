@@ -90,12 +90,12 @@ const NumberInput = forwardRef(function NumberInput(
           id={id}
           aria-label={ariaLabel}
           ref={setInputRef}
-          type='text'
+          type="text"
           data-id={dataId}
-          data-type='currency'
+          data-type="currency"
           data-title={title}
           value={val ?? ''}
-          placeholder=''
+          placeholder=""
           required={required}
           onChange={(event) => handleValueChange(event)}
           onBlur={(event) => handleValueChange(event, true)}

@@ -357,10 +357,10 @@ class Event extends React.Component {
 
     return (
       <div>
-        <div className='panelitem wide highlight' ref={this.elMain} data-id={this.eventId} data-help='event'>
+        <div className="panelitem wide highlight" ref={this.elMain} data-id={this.eventId} data-help="event">
           <div className={classes.actions}>
             <button
-              type='button'
+              type="button"
               data-id={this.props.num}
               aria-label={`Delete event ${this.props.num}`}
               onClick={this.props.removeEvent}
@@ -371,32 +371,32 @@ class Event extends React.Component {
           </div>
 
           <input
-            data-title='Event Name'
-            type='text'
-            data-inline='true'
-            data-id='event_name'
-            placeholder='Enter Name'
+            data-title="Event Name"
+            type="text"
+            data-inline="true"
+            data-id="event_name"
+            placeholder="Enter Name"
             aria-label={`Event ${this.props.num} name`}
             className={classes.inline_edit}
             onChange={this.onChangeStored}
             value={this.state.event_name}
           />
-          <div className='clearfix' />
+          <div className="clearfix" />
 
-          <ul className='event_list'>
+          <ul className="event_list">
             <li>
               <label>
                 {' '}
                 Event Date: &nbsp;
                 <input
-                  type='date'
-                  required='required'
-                  data-key='event'
-                  data-id='event_date'
+                  type="date"
+                  required="required"
+                  data-key="event"
+                  data-id="event_date"
                   aria-label={`Event ${this.props.num} event date`}
-                  data-type='date'
+                  data-type="date"
                   min={this.props.min_date}
-                  max='2099-12-31'
+                  max="2099-12-31"
                   onChange={this.onChangeStored}
                   value={this.state.event_date}
                 />
@@ -408,21 +408,21 @@ class Event extends React.Component {
                 Select Group: &nbsp;
                 <select
                   required
-                  data-key='event'
-                  data-id='event_group'
+                  data-key="event"
+                  data-id="event_group"
                   aria-label={`Event ${this.props.num} select group`}
                   onChange={this.onChangeStored}
                   value={this.state.event_group}
                   ref={this.elEventGroup}
                 >
                   <option></option>
-                  <option data-requires='account1' value='account'>
+                  <option data-requires="account1" value="account">
                     Account
                   </option>
-                  <option data-requires='property1' value='property'>
+                  <option data-requires="property1" value="property">
                     Property
                   </option>
-                  <option data-requires='' value='target'>
+                  <option data-requires="" value="target">
                     Target
                   </option>
                 </select>
@@ -434,64 +434,64 @@ class Event extends React.Component {
                 Event Type: &nbsp;
                 <select
                   required
-                  data-key='event'
-                  data-id='event_type'
+                  data-key="event"
+                  data-id="event_type"
                   aria-label={`Event ${this.props.num} event type`}
                   onChange={this.onChangeStored}
                   value={this.state.event_type}
                   ref={this.elEventType}
                 >
-                  <option data-group=''></option>
-                  <option className='hide' data-requires='' data-group='target' value='target_total_balance'>
+                  <option data-group=""></option>
+                  <option className="hide" data-requires="" data-group="target" value="target_total_balance">
                     Total Balance
                   </option>
-                  <option className='hide' data-requires='' data-group='target' value='target_total'>
+                  <option className="hide" data-requires="" data-group="target" value="target_total">
                     Total
                   </option>
-                  <option className='hide' data-requires='' data-group='target' value='target_property_own'>
+                  <option className="hide" data-requires="" data-group="target" value="target_property_own">
                     Own property
                   </option>
 
-                  <option className='hide' data-requires='account1' data-group='account' value='cash_payment'>
+                  <option className="hide" data-requires="account1" data-group="account" value="cash_payment">
                     Cash Payment
                   </option>
-                  <option className='hide' data-requires='account1' data-group='account' value='cash_receipt'>
+                  <option className="hide" data-requires="account1" data-group="account" value="cash_receipt">
                     Cash Receipt
                   </option>
-                  <option className='hide' data-requires='account2' data-group='account' value='cash_transfer'>
+                  <option className="hide" data-requires="account2" data-group="account" value="cash_transfer">
                     Cash Transfer
                   </option>
-                  <option className='hide' data-requires='account1' data-group='account' value='change_save_rate'>
+                  <option className="hide" data-requires="account1" data-group="account" value="change_save_rate">
                     Change Save Rate
                   </option>
-                  <option className='hide' data-requires='account1' data-group='account' value='start_payment_plan'>
+                  <option className="hide" data-requires="account1" data-group="account" value="start_payment_plan">
                     Start Payment Plan
                   </option>
-                  <option className='hide' data-requires='property1' data-group='property' value='remortgage'>
+                  <option className="hide" data-requires="property1" data-group="property" value="remortgage">
                     Remortgage
                   </option>
-                  <option className='hide' data-requires='property1' data-group='property' value='overpayment'>
+                  <option className="hide" data-requires="property1" data-group="property" value="overpayment">
                     Overpayment
                   </option>
-                  <option className='hide' data-requires='property1' data-group='property' value='overpayment_plan'>
+                  <option className="hide" data-requires="property1" data-group="property" value="overpayment_plan">
                     Overpayment Plan
                   </option>
-                  <option className='hide' data-requires='property1' data-group='property' value='settle_mortgage'>
+                  <option className="hide" data-requires="property1" data-group="property" value="settle_mortgage">
                     Settle Mortgage
                   </option>
-                  <option className='hide' data-requires='property1' data-group='property' value='revalue_property'>
+                  <option className="hide" data-requires="property1" data-group="property" value="revalue_property">
                     Revalue Property
                   </option>
-                  <option className='hide' data-requires='property1' data-group='property' value='sell_property'>
+                  <option className="hide" data-requires="property1" data-group="property" value="sell_property">
                     Sell Property
                   </option>
-                  <option className='hide' data-requires='property1' data-group='property' value='let_property'>
+                  <option className="hide" data-requires="property1" data-group="property" value="let_property">
                     Let Property
                   </option>
-                  <option className='hide' data-requires='property1' data-group='property' value='let_property_stop'>
+                  <option className="hide" data-requires="property1" data-group="property" value="let_property_stop">
                     Stop Property Let
                   </option>
-                  <option className='hide' data-requires='property_to_buy' data-group='property' value='buy_property'>
+                  <option className="hide" data-requires="property_to_buy" data-group="property" value="buy_property">
                     Buy Property
                   </option>
                 </select>
@@ -502,10 +502,10 @@ class Event extends React.Component {
                 {' '}
                 Enabled: &nbsp;
                 <input
-                  data-title='Enabled'
-                  type='checkbox'
-                  data-key='event'
-                  data-id='enabled'
+                  data-title="Enabled"
+                  type="checkbox"
+                  data-key="event"
+                  data-id="enabled"
                   aria-label={`Event ${this.props.num} enabled`}
                   onChange={this.onChangeStored}
                   checked={this.state.enabled}
@@ -514,15 +514,15 @@ class Event extends React.Component {
             </li>
           </ul>
 
-          <div ref={this.elContainer} className='hide'>
-            <ul className='event_list'>
-              <li ref={this.elProperty} className='hide'>
+          <div ref={this.elContainer} className="hide">
+            <ul className="event_list">
+              <li ref={this.elProperty} className="hide">
                 <label>
                   {' '}
                   Property: &nbsp;
                   <select
-                    data-key='event'
-                    data-id='event_property'
+                    data-key="event"
+                    data-id="event_property"
                     aria-label={`Event ${this.props.num} property`}
                     onChange={this.onChangeStored}
                     value={this.state.event_property}
@@ -538,13 +538,13 @@ class Event extends React.Component {
                 </label>
               </li>
 
-              <li ref={this.elAccountFrom} className='hide'>
+              <li ref={this.elAccountFrom} className="hide">
                 <label>
                   {' '}
                   From Account: &nbsp;
                   <select
-                    data-key='event'
-                    data-id='event_account_from'
+                    data-key="event"
+                    data-id="event_account_from"
                     aria-label={`Event ${this.props.num} from account`}
                     onChange={this.onChangeStored}
                     value={this.state.event_account_from}
@@ -557,12 +557,12 @@ class Event extends React.Component {
                       </option>
                     ))}
                     {accounts.length > 2 && this.state.event_type === 'cash_transfer' && (
-                      <option key='all' value={'All'}>
+                      <option key="all" value={'All'}>
                         All
                       </option>
                     )}
                     {accounts.length > 1 && this.state.event_type === 'overpayment' && (
-                      <option disabled key='any' value={'Any'}>
+                      <option disabled key="any" value={'Any'}>
                         Any
                       </option>
                     )}
@@ -570,13 +570,13 @@ class Event extends React.Component {
                 </label>
               </li>
 
-              <li ref={this.elAccountTo} className='hide'>
+              <li ref={this.elAccountTo} className="hide">
                 <label>
                   {' '}
                   To Account: &nbsp;
                   <select
-                    data-key='event'
-                    data-id='event_account_to'
+                    data-key="event"
+                    data-id="event_account_to"
                     aria-label={`Event ${this.props.num} to account`}
                     onChange={this.onChangeStored}
                     value={this.state.event_account_to}
@@ -592,83 +592,83 @@ class Event extends React.Component {
                 </label>
               </li>
 
-              <li ref={this.elAmount} className='hide'>
+              <li ref={this.elAmount} className="hide">
                 <NumberInput
-                  data-id='event_amount'
-                  title='Amount'
+                  data-id="event_amount"
+                  title="Amount"
                   ariaLabel={`Event ${this.props.num} amount`}
-                  required='required'
+                  required="required"
                   inputChangeHandler={this.inputChangeHandler}
                   val={this.state.event_amount}
                 />
               </li>
 
-              <li ref={this.elTransferType} className='hide'>
+              <li ref={this.elTransferType} className="hide">
                 <label>
                   {' '}
                   Transfer Type: &nbsp;
                   <select
-                    data-key='event'
-                    data-id='event_transfer_type'
+                    data-key="event"
+                    data-id="event_transfer_type"
                     aria-label={`Event ${this.props.num} transfer type`}
                     onChange={this.onChangeStored}
                     value={this.state.event_transfer_type}
                     required
                   >
-                    <option value='send'>Send</option>
-                    <option value='keep'>Keep</option>
+                    <option value="send">Send</option>
+                    <option value="keep">Keep</option>
                   </select>
                 </label>
               </li>
 
-              <li ref={this.elInterest} className='hide'>
+              <li ref={this.elInterest} className="hide">
                 <label>
                   {' '}
                   Interest Rate: &nbsp;
                   <input
-                    type='number'
-                    data-id='event_interest'
+                    type="number"
+                    data-id="event_interest"
                     aria-label={`Event ${this.props.num} interest rate`}
-                    required='required'
-                    min='0'
-                    max='100'
-                    step='0.01'
-                    data-type='percent'
+                    required="required"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    data-type="percent"
                     onChange={this.onChangeStored}
                     value={this.state.event_interest}
                   />
                 </label>
               </li>
 
-              <li ref={this.elNumYears} className='hide'>
+              <li ref={this.elNumYears} className="hide">
                 <label>
                   {' '}
                   Number of Years: &nbsp;
                   <input
-                    type='number'
-                    data-id='num_years'
+                    type="number"
+                    data-id="num_years"
                     aria-label={`Event ${this.props.num} number of years`}
-                    required='required'
-                    min='1'
-                    max='99'
-                    step='1'
+                    required="required"
+                    min="1"
+                    max="99"
+                    step="1"
                     onChange={this.onChangeStored}
                     value={this.state.num_years}
                   />
                 </label>
               </li>
-              <li ref={this.elNumMonths} className='hide'>
+              <li ref={this.elNumMonths} className="hide">
                 <label>
                   {' '}
                   Number of Months: &nbsp;
                   <input
-                    type='number'
-                    data-id='num_months'
+                    type="number"
+                    data-id="num_months"
                     aria-label={`Event ${this.props.num} number of months`}
-                    required='required'
-                    min='1'
-                    max='999'
-                    step='1'
+                    required="required"
+                    min="1"
+                    max="999"
+                    step="1"
                     onChange={this.onChangeStored}
                     value={this.state.num_months}
                   />
@@ -677,10 +677,10 @@ class Event extends React.Component {
             </ul>
           </div>
 
-          <div className='error_message_container'>
-            <div id={msg_elem} className='error_message hide' />
+          <div className="error_message_container">
+            <div id={msg_elem} className="error_message hide" />
           </div>
-          <div className='clearfix' />
+          <div className="clearfix" />
         </div>
       </div>
     );

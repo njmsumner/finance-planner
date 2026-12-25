@@ -59,23 +59,19 @@
         <h3>Date range</h3>
 
         <p>
-          Set the first day of the forecast with <strong>Start Date</strong>.
-          Use <strong>Months</strong> and/or <strong>Years</strong> to choose
-          its length. If both are set, the forecast uses the longer of the two
-          periods. The calculated Total Months and End Date show the resulting
-          horizon.
+          Set the first day of the forecast with <strong>Start Date</strong>. Use <strong>Months</strong> and/or
+          <strong>Years</strong> to choose its length. If both are set, the forecast uses the longer of the two periods.
+          The calculated Total Months and End Date show the resulting horizon.
         </p>
 
         <p>
-          The app begins the monthly projection at the start date and processes
-          scheduled events by date. Make sure event dates fall within the period
-          you want to review. Changing the date range can change which events
-          are included and the final figures.
+          The app begins the monthly projection at the start date and processes scheduled events by date. Make sure
+          event dates fall within the period you want to review. Changing the date range can change which events are
+          included and the final figures.
         </p>
 
         <p>
-          Next: review the <a href="#summary">Summary</a>, update your
-          <a href="#plan">Plan details</a>, or return to
+          Next: review the <a href="#summary">Summary</a>, update your <a href="#plan">Plan details</a>, or return to
           <a href="#step2">step 2</a>.
         </p>
       </section>
@@ -100,47 +96,41 @@
         </p>
         <p>
           <b>Start Payment Plan</b>
-          <br />Reduce the amount saved into this account for a set number of
-          months
+          <br />Reduce the amount saved into this account for a set number of months
         </p>
         <p>
           <b>Target Total Balance</b>
-          <br />Checks whether account balances exceed the target. Property
-          equity and loan debt are not included.
+          <br />Checks whether account balances exceed the target. Property equity and loan debt are not included.
         </p>
         <p>
           <b>Target Total</b>
-          <br />Checks whether net worth exceeds the target: account balances
-          plus property equity, minus loan balances. The total must be greater
-          than the target; equality does not count as reaching it.
+          <br />Checks whether net worth exceeds the target: account balances plus property equity, minus loan balances.
+          The total must be greater than the target; equality does not count as reaching it.
         </p>
       </section>
       <section id="export">
         <h3>Export plans and results</h3>
 
         <p>
-          Saved-plan exports and calculated-results exports contain different
-          data. Choose the export that matches what you need to keep or share.
+          Saved-plan exports and calculated-results exports contain different data. Choose the export that matches what
+          you need to keep or share.
         </p>
 
         <h4>Saved plan backups</h4>
 
         <ul>
           <li>
-            On <a href="#plans">Plans</a>, select the download icon on a plan
-            card to export that plan as JSON. Use the
-            <strong>Export</strong> button below the cards to download all saved
-            plans as <code>plans.json</code>.
+            On <a href="#plans">Plans</a>, select the download icon on a plan card to export that plan as JSON. Use the
+            <strong>Export</strong> button below the cards to download all saved plans as <code>plans.json</code>.
           </li>
           <li>
-            Plan JSON contains the saved plan inputs but omits cached
-            calculation results. You can restore it later from the
+            Plan JSON contains the saved plan inputs but omits cached calculation results. You can restore it later from
+            the
             <a href="#import">Import</a> page.
           </li>
           <li>
-            The browser downloads the JSON file to your device. Plans remain
-            stored in the current browser and are not automatically synced
-            elsewhere.
+            The browser downloads the JSON file to your device. Plans remain stored in the current browser and are not
+            automatically synced elsewhere.
           </li>
         </ul>
 
@@ -148,56 +138,44 @@
 
         <ul>
           <li>
-            On <a href="#results">Results</a>, choose <strong>CSV</strong> to
-            download the displayed table, <strong>HTML</strong> to open a
-            printable view, or <strong>JSON</strong> to download structured
-            calculation results.
+            On <a href="#results">Results</a>, choose <strong>CSV</strong> to download the displayed table,
+            <strong>HTML</strong> to open a printable view, or <strong>JSON</strong> to download structured calculation
+            results.
           </li>
           <li>
-            Results JSON is named <code>export_results_YYYY-MM-DD.json</code>.
-            It is a versioned calculation snapshot, not a saved-plan backup, and
-            cannot be restored through Import.
+            Results JSON is named <code>export_results_YYYY-MM-DD.json</code>. It is a versioned calculation snapshot,
+            not a saved-plan backup, and cannot be restored through Import.
           </li>
         </ul>
       </section>
       <section id="home1">
         <h3>Finance Planner</h3>
 
-        <p>
-          Predict your finances, based on your current rate of savings and
-          mortgages.
-        </p>
+        <p>Predict your finances, based on your current rate of savings and mortgages.</p>
       </section>
       <section id="import">
         <h3>Import plans</h3>
 
         <p>
-          Import restores saved plan inputs from JSON. Export a plan or all
-          plans from <a href="#plans">Plans</a>, then paste the downloaded
-          file's contents into the Saved plan JSON box.
+          Import restores saved plan inputs from JSON. Export a plan or all plans from <a href="#plans">Plans</a>, then
+          paste the downloaded file's contents into the Saved plan JSON box.
         </p>
 
         <p>
-          The importer accepts one saved plan object or an array of saved plan
-          objects. Each plan must have a non-blank
-          <code>user.safe_name</code>, which determines its
-          <code>cfg_&lt;safe_name&gt;</code> storage key. Use
-          <strong>Preview import</strong> to check all records before selecting
-          <strong>Import plans</strong>.
+          The importer accepts one saved plan object or an array of saved plan objects. Each plan must have a non-blank
+          <code>user.safe_name</code>, which determines its <code>cfg_&lt;safe_name&gt;</code> storage key. Use
+          <strong>Preview import</strong> to check all records before selecting <strong>Import plans</strong>.
         </p>
 
         <p>
-          Import is all-or-nothing. Invalid records, duplicate names in the
-          import, and keys already present in this browser block the import;
-          existing plans are never overwritten. Successful imports are saved in
-          this browser's local storage. Return to <a href="#plans">Plans</a> to
-          find them.
+          Import is all-or-nothing. Invalid records, duplicate names in the import, and keys already present in this
+          browser block the import; existing plans are never overwritten. Successful imports are saved in this browser's
+          local storage. Return to <a href="#plans">Plans</a> to find them.
         </p>
 
         <p>
           The public plan input schema and complete sample are available under
-          <code>/finance-planner/sample-json/</code> as
-          <code>plan-input.schema.json</code> and
+          <code>/finance-planner/sample-json/</code> as <code>plan-input.schema.json</code> and
           <code>sample-input.json</code>.
         </p>
       </section>
@@ -205,28 +183,21 @@
         <h3>Loans and payment plans</h3>
 
         <p>
-          Use a loan entry for a balance repaid from an account through regular
-          monthly payments. Select the account that will fund the payments, then
-          enter the monthly payment and number of months.
+          Use a loan entry for a balance repaid from an account through regular monthly payments. Select the account
+          that will fund the payments, then enter the monthly payment and number of months.
         </p>
 
         <p>
-          <strong>Total Loan Amount</strong> is calculated from the monthly
-          payment and number of months. You can adjust the amount if the final
-          payment differs from the regular monthly payment; changing the amount
-          recalculates the number of months from the payment amount. This basic
-          loan entry does not ask for an interest rate; enter property mortgages
-          under <a href="#properties">Properties</a>.
+          <strong>Total Loan Amount</strong> is calculated from the monthly payment and number of months. You can adjust
+          the amount if the final payment differs from the regular monthly payment; changing the amount recalculates the
+          number of months from the payment amount. This basic loan entry does not ask for an interest rate; enter
+          property mortgages under <a href="#properties">Properties</a>.
         </p>
 
-        <p>
-          The summary shows the number of loans and total debt. Add or remove
-          entries with the plus and X buttons.
-        </p>
+        <p>The summary shows the number of loans and total debt. Add or remove entries with the plus and X buttons.</p>
 
         <p>
-          Next: <a href="#accounts">Accounts</a> ·
-          <a href="#properties">Properties</a> ·
+          Next: <a href="#accounts">Accounts</a> · <a href="#properties">Properties</a> ·
           <a href="#contents">Contents</a>
         </p>
       </section>
@@ -234,35 +205,26 @@
         <h3>Plan details and actions</h3>
 
         <p>
-          Enter a <strong>Plan Name</strong> to identify and save this scenario.
-          Add a description to record the assumptions or differences from other
-          plans. The plan name is required for <strong>Save</strong>.
+          Enter a <strong>Plan Name</strong> to identify and save this scenario. Add a description to record the
+          assumptions or differences from other plans. The plan name is required for <strong>Save</strong>.
         </p>
 
         <ul>
           <li>
-            <strong>Save</strong> calculates the plan and stores the named plan,
-            including its inputs and results, in this browser.
+            <strong>Save</strong> calculates the plan and stores the named plan, including its inputs and results, in
+            this browser.
           </li>
+          <li><strong>Results</strong> calculates and displays the monthly table. It does not require a name.</li>
           <li>
-            <strong>Results</strong> calculates and displays the monthly table.
-            It does not require a name.
+            <strong>New</strong> clears the current working data to start another plan. Save or export the current
+            scenario first if you want to keep it.
           </li>
-          <li>
-            <strong>New</strong> clears the current working data to start
-            another plan. Save or export the current scenario first if you want
-            to keep it.
-          </li>
-          <li>
-            <strong>Back</strong> returns to step 1 so you can edit accounts,
-            loans and properties.
-          </li>
+          <li><strong>Back</strong> returns to step 1 so you can edit accounts, loans and properties.</li>
         </ul>
 
         <p>
           Saved plans can be reopened, compared, exported or deleted from
-          <a href="#plans">Plans</a>. See also the
-          <a href="#date_ranges">date range</a> and
+          <a href="#plans">Plans</a>. See also the <a href="#date_ranges">date range</a> and
           <a href="#summary">summary</a>.
         </p>
       </section>
@@ -270,78 +232,63 @@
         <h3>Saved plans</h3>
 
         <p>
-          The Plans page lists named scenarios saved in this browser. Select a
-          plan card to load it into the planner. Each card shows its forecast
-          period, accounts/loans/properties, event count, final total, gains and
+          The Plans page lists named scenarios saved in this browser. Select a plan card to load it into the planner.
+          Each card shows its forecast period, accounts/loans/properties, event count, final total, gains and
           description.
         </p>
 
         <ul>
           <li>
-            Use <strong>Sort</strong> to order plans by name, start date, final
-            total, total gain or gain per month.
+            Use <strong>Sort</strong> to order plans by name, start date, final total, total gain or gain per month.
+          </li>
+          <li><strong>New</strong> starts a blank plan in Planner. Save any current changes before starting over.</li>
+          <li>
+            <strong>Export</strong> downloads all saved plans as JSON so you can keep a backup or move them to another
+            browser.
           </li>
           <li>
-            <strong>New</strong> starts a blank plan in Planner. Save any
-            current changes before starting over.
+            <strong>Import</strong> opens the import screen. Existing saved-plan keys and duplicate names block an
+            import; existing plans are never overwritten. See <a href="#import">Import plans</a> for details.
           </li>
           <li>
-            <strong>Export</strong> downloads all saved plans as JSON so you can
-            keep a backup or move them to another browser.
-          </li>
-          <li>
-            <strong>Import</strong> opens the import screen. Existing saved-plan
-            keys and duplicate names block an import; existing plans are never
-            overwritten. See <a href="#import">Import plans</a> for details.
-          </li>
-          <li>
-            <strong>X</strong> deletes one saved plan after confirmation.
-            <strong>Clear</strong> deletes all saved plans after confirmation.
+            <strong>X</strong> deletes one saved plan after confirmation. <strong>Clear</strong> deletes all saved plans
+            after confirmation.
           </li>
         </ul>
 
         <p>
-          Plans are stored locally in the current browser and are not
-          automatically synced. Export important plans before clearing browser
-          storage. See <a href="#export">Export plans and results</a> for export
-          details, or <a href="#import">Import plans</a> to restore a backup.
+          Plans are stored locally in the current browser and are not automatically synced. Export important plans
+          before clearing browser storage. See <a href="#export">Export plans and results</a> for export details, or
+          <a href="#import">Import plans</a> to restore a backup.
         </p>
       </section>
       <section id="properties">
         <h3>Properties</h3>
 
         <p>
-          Add a property to model its value, mortgage and equity over the
-          forecast. At least one account is required before you can add a
-          property.
+          Add a property to model its value, mortgage and equity over the forecast. At least one account is required
+          before you can add a property.
         </p>
 
         <ul>
+          <li><strong>Property Value</strong> and <strong>Loan Amount</strong> set the starting value and mortgage.</li>
           <li>
-            <strong>Property Value</strong> and <strong>Loan Amount</strong> set
-            the starting value and mortgage.
-          </li>
-          <li>
-            <strong>Monthly Payment</strong> and
-            <strong>Interest Rate</strong> describe the mortgage repayment
+            <strong>Monthly Payment</strong> and <strong>Interest Rate</strong> describe the mortgage repayment
             assumption.
           </li>
           <li>
-            <strong>Appreciation Rate</strong> is the annual change assumed for
-            the property value. It can be negative.
+            <strong>Appreciation Rate</strong> is the annual change assumed for the property value. It can be negative.
           </li>
           <li>
-            <strong>Already Purchased</strong> indicates whether you own the
-            property at the start of the plan. Leave it unchecked for a property
-            you plan to buy through an event.
+            <strong>Already Purchased</strong> indicates whether you own the property at the start of the plan. Leave it
+            unchecked for a property you plan to buy through an event.
           </li>
         </ul>
 
         <p>
-          Interest/month, repayment/month and loan-to-value (LTV) are displayed
-          as calculated figures. Total Value and Total Equity summarize all
-          properties. Property events can model buying, selling, revaluation,
-          letting, remortgaging, overpayments and mortgage settlement; see
+          Interest/month, repayment/month and loan-to-value (LTV) are displayed as calculated figures. Total Value and
+          Total Equity summarize all properties. Property events can model buying, selling, revaluation, letting,
+          remortgaging, overpayments and mortgage settlement; see
           <a href="#events">Events</a>.
         </p>
 
@@ -354,56 +301,41 @@
         <h3>Results table</h3>
 
         <p>
-          Choose <strong>Results</strong> on planner step 2 to calculate and
-          display the monthly projection. The table includes dates, account
-          balances and saving, loan amounts and payments, property values and
-          equity, gains, and any event messages relevant to each period.
+          Choose <strong>Results</strong> on planner step 2 to calculate and display the monthly projection. The table
+          includes dates, account balances and saving, loan amounts and payments, property values and equity, gains, and
+          any event messages relevant to each period.
         </p>
 
         <ul>
+          <li><strong>Edit</strong> returns to the planner so you can change assumptions or events.</li>
           <li>
-            <strong>Edit</strong> returns to the planner so you can change
-            assumptions or events.
+            <strong>Details</strong> reveals additional monthly rows, such as interest, repayments and other property
+            measures.
           </li>
+          <li><strong>CSV</strong> downloads the displayed table as a CSV file that spreadsheet apps can open.</li>
+          <li><strong>HTML</strong> opens a separate printable view of the table.</li>
           <li>
-            <strong>Details</strong> reveals additional monthly rows, such as
-            interest, repayments and other property measures.
-          </li>
-          <li>
-            <strong>CSV</strong> downloads the displayed table as a CSV file
-            that spreadsheet apps can open.
-          </li>
-          <li>
-            <strong>HTML</strong> opens a separate printable view of the table.
-          </li>
-          <li>
-            <strong>JSON</strong> downloads a structured snapshot of the
-            calculated results. It is not a saved-plan backup.
+            <strong>JSON</strong> downloads a structured snapshot of the calculated results. It is not a saved-plan
+            backup.
           </li>
         </ul>
 
         <p>
-          You can also open Results from the main navigation to view the most
-          recently calculated table. If no table is available yet, calculate one
-          from the planner. Editing plan inputs invalidates the previous
-          calculation; run Results again to refresh it.
+          You can also open Results from the main navigation to view the most recently calculated table. If no table is
+          available yet, calculate one from the planner. Editing plan inputs invalidates the previous calculation; run
+          Results again to refresh it.
         </p>
 
         <p>
           To preserve a named scenario as well as its results, use
-          <strong>Save</strong> on the planner. See
-          <a href="#plans">Saved plans</a>. See
-          <a href="#export">Export plans and results</a> for details about each
-          export format.
+          <strong>Save</strong> on the planner. See <a href="#plans">Saved plans</a>. See
+          <a href="#export">Export plans and results</a> for details about each export format.
         </p>
       </section>
       <section id="step1">
         <h3>Planner Step 1</h3>
 
-        <p>
-          Enter starting details for bank accounts, loans/payment plans and
-          properties
-        </p>
+        <p>Enter starting details for bank accounts, loans/payment plans and properties</p>
 
         <p>
           <li><a href="#accounts">Accounts</a></li>
@@ -412,8 +344,7 @@
         </p>
 
         <p>
-          <strong>Events</strong> - Manage scheduled
-          <a href="#events">Events</a> for this plan
+          <strong>Events</strong> - Manage scheduled <a href="#events">Events</a> for this plan
           <br />
           <strong>Next</strong> - Enter date ranges and calculate plan results
           <br />
@@ -436,8 +367,7 @@
         <p>
           <strong>Back</strong> - Return to step 1
           <br />
-          <strong>Save</strong> - Save plan if a plan name is specified, and
-          save results table
+          <strong>Save</strong> - Save plan if a plan name is specified, and save results table
           <br />
           <strong>Results</strong> - View or download the results table
           <br />
@@ -450,37 +380,29 @@
         <h3>Summary figures</h3>
 
         <p>
-          The summary updates from the current plan inputs. It gives a
-          high-level comparison between the beginning and end of the selected
-          forecast.
+          The summary updates from the current plan inputs. It gives a high-level comparison between the beginning and
+          end of the selected forecast.
         </p>
 
         <ul>
           <li>
-            <strong>Start Total</strong> and <strong>Final Total</strong> are
-            the overall totals at the start and end.
+            <strong>Start Total</strong> and <strong>Final Total</strong> are the overall totals at the start and end.
           </li>
           <li><strong>Cash Gain</strong> is the change in account balances.</li>
+          <li><strong>Equity Gain</strong> is the change in property equity.</li>
           <li>
-            <strong>Equity Gain</strong> is the change in property equity.
-          </li>
-          <li>
-            <strong>Total Gain</strong> is the change in the overall total;
-            <strong>Gain/Month</strong> and
+            <strong>Total Gain</strong> is the change in the overall total; <strong>Gain/Month</strong> and
             <strong>Final Gain/Month</strong> show monthly gain measures.
           </li>
           <li>
-            <strong>Result</strong> reports whether the calculation completed
-            without a recorded failure. Read any warning or event messages
-            before relying on a projection.
+            <strong>Result</strong> reports whether the calculation completed without a recorded failure. Read any
+            warning or event messages before relying on a projection.
           </li>
         </ul>
 
         <p>
-          These are estimates derived from your assumptions, not a forecast
-          guarantee. For month-by-month values, choose
-          <strong>Results</strong> and see
-          <a href="#results">the results guide</a>.
+          These are estimates derived from your assumptions, not a forecast guarantee. For month-by-month values, choose
+          <strong>Results</strong> and see <a href="#results">the results guide</a>.
         </p>
       </section>
       <section id="tools">
@@ -493,47 +415,37 @@
         </ul>
 
         <p>
-          <strong
-            ><a name="MortgagePayment">Mortgage Payment Calculator</a></strong
-          >
+          <strong><a name="MortgagePayment">Mortgage Payment Calculator</a></strong>
         </p>
         <p>
-          Enter the initial loan amount, annual interest rate, and mortgage term
-          in years or months. The calculator estimates the fixed monthly payment
-          and total interest over that term, using the annual rate converted to
-          a monthly rate. It does not include taxes, insurance, fees, or other
-          charges.
+          Enter the initial loan amount, annual interest rate, and mortgage term in years or months. The calculator
+          estimates the fixed monthly payment and total interest over that term, using the annual rate converted to a
+          monthly rate. It does not include taxes, insurance, fees, or other charges.
         </p>
 
         <p>
           <strong><a name="Amortization">Amortization Calculator</a></strong>
         </p>
         <p>
-          Enter the initial loan amount, annual interest rate, monthly payment,
-          start date, and remaining term in years or months. The calculator
-          estimates the balance represented by that number of monthly payments
-          and shows the estimated amount paid and amount remaining. The start
-          date is required by the form but does not affect the estimate; this is
-          not a date-by-date payment schedule.
+          Enter the initial loan amount, annual interest rate, monthly payment, start date, and remaining term in years
+          or months. The calculator estimates the balance represented by that number of monthly payments and shows the
+          estimated amount paid and amount remaining. The start date is required by the form but does not affect the
+          estimate; this is not a date-by-date payment schedule.
         </p>
 
         <p>
           <strong><a name="Accumulation">Accumulation Calculator</a></strong>
         </p>
         <p>
-          Enter an initial amount, annual rate, and term in years or months. The
-          calculator shows the estimated accumulated amount and increase,
-          assuming annual compounding and no additional contributions during the
-          term.
+          Enter an initial amount, annual rate, and term in years or months. The calculator shows the estimated
+          accumulated amount and increase, assuming annual compounding and no additional contributions during the term.
         </p>
 
         <p>
-          Results update as you change valid inputs. Calculator values are saved
-          in this browser on this device. Loan amount, annual interest rate, and
-          monthly payment values are shared between the mortgage payment and
-          amortization calculators; the accumulation calculator has its own
-          initial amount and rate. Each calculator also keeps its term settings
-          separately.
+          Results update as you change valid inputs. Calculator values are saved in this browser on this device. Loan
+          amount, annual interest rate, and monthly payment values are shared between the mortgage payment and
+          amortization calculators; the accumulation calculator has its own initial amount and rate. Each calculator
+          also keeps its term settings separately.
         </p>
 
         <hr />

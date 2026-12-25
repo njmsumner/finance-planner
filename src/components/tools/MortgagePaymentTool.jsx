@@ -129,7 +129,7 @@ function MortgagePaymentTool({ sharedData, handleChange }) {
   }
 
   return (
-    <div className='panelitem'>
+    <div className="panelitem">
       <form className={classes.form} onSubmit={(event) => event.preventDefault()}>
         <h2>{CALCULATOR_TITLE}</h2>
         <NumberInput
@@ -143,7 +143,7 @@ function MortgagePaymentTool({ sharedData, handleChange }) {
           <label>
             {INTEREST_RATE_TITLE}: &nbsp;
             <input
-              type='number'
+              type="number"
               data-id={INTEREST_RATE_FIELD}
               required
               min={MIN_RATE}
@@ -158,7 +158,7 @@ function MortgagePaymentTool({ sharedData, handleChange }) {
           <label>
             {TERM_YEARS_TITLE}: &nbsp;
             <input
-              type='number'
+              type="number"
               data-id={YEAR_FIELD}
               min={MIN_YEARS}
               max={MAX_YEARS}
@@ -172,7 +172,7 @@ function MortgagePaymentTool({ sharedData, handleChange }) {
           <label>
             {TERM_MONTHS_TITLE}: &nbsp;
             <input
-              type='number'
+              type="number"
               data-id={PAYMENT_FIELD}
               required
               min={MIN_MONTHS}
@@ -196,11 +196,11 @@ function MortgagePaymentTool({ sharedData, handleChange }) {
           value={result ? formatResult(result.totalInterest) : EMPTY_VALUE}
         />
         <div className={classes.actions}>
-          <button className='hide' type='submit'>
+          <button className="hide" type="submit">
             {SUBMIT_LABEL}
           </button>
         </div>
-        <div className='clearfix' />
+        <div className="clearfix" />
       </form>
     </div>
   );

@@ -34,14 +34,14 @@ describe('planner entity selectors', () => {
           num={1}
           account_names={accountNames}
           property_names={propertyNames}
-          min_date='2000-01-01'
+          min_date="2000-01-01"
           removeEvent={removeEvent}
         />
         <Event
           num={2}
           account_names={accountNames}
           property_names={propertyNames}
-          min_date='2000-01-01'
+          min_date="2000-01-01"
           removeEvent={removeEvent}
         />
       </main>,

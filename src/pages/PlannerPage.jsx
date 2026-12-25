@@ -113,7 +113,7 @@ class PlannerPage extends React.Component {
     return (
       <div>
         {this.state.active === EDIT_PANE && (
-          <section id='edit_section'>
+          <section id="edit_section">
             <PlannerForm
               togglePaneResults={this.togglePaneResults}
               togglePaneAdvanced={this.togglePaneAdvanced}
@@ -123,53 +123,53 @@ class PlannerPage extends React.Component {
         )}
 
         {this.state.active === RESULTS_PANE && (
-          <section id='results_section'>
+          <section id="results_section">
             <h1>{scenarioName}</h1>
             <Card>
-              <div className='panelWide'>
+              <div className="panelWide">
                 <div
-                  id='results'
+                  id="results"
                   className={classes.article}
-                  role='region'
-                  aria-label='Calculated plan results'
+                  role="region"
+                  aria-label="Calculated plan results"
                   dangerouslySetInnerHTML={{ __html: this.state.tbl }}
                 />
 
-                <div className='spacer_50'></div>
+                <div className="spacer_50"></div>
                 <div className={classes.actions}>
-                  <button type='button' onClick={this.togglePaneEdit}>
+                  <button type="button" onClick={this.togglePaneEdit}>
                     Edit
                   </button>
-                  <button type='button' onClick={PlannerUtils().viewDetails}>
+                  <button type="button" onClick={PlannerUtils().viewDetails}>
                     Details
                   </button>
-                  <button type='button' onClick={Utils().exportCsv}>
+                  <button type="button" onClick={Utils().exportCsv}>
                     CSV
                   </button>
-                  <button type='button' onClick={exportStoredResults}>
+                  <button type="button" onClick={exportStoredResults}>
                     JSON
                   </button>
-                  <button type='button' onClick={PlannerUtils().exportHtml}>
+                  <button type="button" onClick={PlannerUtils().exportHtml}>
                     HTML
                   </button>
                 </div>
-                <div className='clearfix'></div>
+                <div className="clearfix"></div>
               </div>
             </Card>
           </section>
         )}
         {this.state.active === ADVANCED_PANE && (
-          <section id='advanced_section'>
+          <section id="advanced_section">
             <h1>Plan Events</h1>
             <PlannerAdvanced togglePaneEdit={this.togglePaneEdit} setModified={this.setModified} />
           </section>
         )}
         <Card>
-          <div id='statusbar' role='status' aria-live='polite'>
+          <div id="statusbar" role="status" aria-live="polite">
             Ready
           </div>
         </Card>
-        <div className='spacer_50'></div>
+        <div className="spacer_50"></div>
       </div>
     );
   }

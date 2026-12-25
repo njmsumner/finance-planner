@@ -18,7 +18,7 @@ const HOME_CONTENT = {
             <li>Loans - amount, interest rate, monthly payment.</li>
             <li>Properties - value, mortgages, interest rates, monthly payment.</li>
             <li>
-              <Link to='/planner'>Go to Planner</Link>
+              <Link to="/planner">Go to Planner</Link>
             </li>
           </ul>
         </>

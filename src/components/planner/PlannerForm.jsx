@@ -856,33 +856,33 @@ class PlannerForm extends React.Component {
     const msgs = this.getAllMessages();
 
     return (
-      <form className={classes.form} onSubmit={this.submitHandler} onChange={this.formChangeHandler} id='form1'>
+      <form className={classes.form} onSubmit={this.submitHandler} onChange={this.formChangeHandler} id="form1">
         <input
-          type='text'
-          id='scenario_name'
-          data-help='plan'
-          data-id='scenario_name'
-          placeholder='Enter Plan Name'
-          aria-label='Plan name'
+          type="text"
+          id="scenario_name"
+          data-help="plan"
+          data-id="scenario_name"
+          placeholder="Enter Plan Name"
+          aria-label="Plan name"
           className={classes.inline_edit}
           onChange={this.onChangeStored}
           value={this.state.scenario_name}
         />
         {this.state.accountError && (
-          <div className='error_message' data-react-managed='true' role='alert' aria-live='assertive'>
+          <div className="error_message" data-react-managed="true" role="alert" aria-live="assertive">
             {this.state.accountError}
           </div>
         )}
         <div>
           {this.state.step === 'step1' && (
             <Card>
-              <div className='panel'>
-                <div className='panelitem' data-help='accounts'>
+              <div className="panel">
+                <div className="panelitem" data-help="accounts">
                   <div className={classes.actions}>
                     <button
-                      data-id='add_button'
-                      type='button'
-                      aria-label='Add account'
+                      data-id="add_button"
+                      type="button"
+                      aria-label="Add account"
                       className={classes.increaseFont}
                       onClick={this.addAccount}
                     >
@@ -890,29 +890,29 @@ class PlannerForm extends React.Component {
                     </button>
                   </div>
                   <h3>Accounts</h3>
-                  <div className='clearfix'></div>
+                  <div className="clearfix"></div>
                   <DataValue
-                    data-type='info'
-                    title='Total Accounts'
-                    id='total_accounts'
+                    data-type="info"
+                    title="Total Accounts"
+                    id="total_accounts"
                     val={this.state.accounts.length}
                   />
-                  <DataValue data-type='info' title='Total Balance' id='total_balance' val='' />
-                  <DataValue data-type='info' title='Total Save' id='total_save' val='' />
+                  <DataValue data-type="info" title="Total Balance" id="total_balance" val="" />
+                  <DataValue data-type="info" title="Total Save" id="total_save" val="" />
                 </div>
                 {this.state.accounts.map((item) => (
                   <Account key={item} num={item} removeAccount={this.removeAccount} />
                 ))}
               </div>
 
-              <div className='panel'>
-                <div className='panelitem' data-help='loans'>
+              <div className="panel">
+                <div className="panelitem" data-help="loans">
                   <div className={classes.actions}>
                     <button
-                      data-id='add_button'
-                      data-requires='account1'
-                      type='button'
-                      aria-label='Add loan'
+                      data-id="add_button"
+                      data-requires="account1"
+                      type="button"
+                      aria-label="Add loan"
                       className={classes.increaseFont}
                       onClick={this.addLoan}
                     >
@@ -920,23 +920,23 @@ class PlannerForm extends React.Component {
                     </button>
                   </div>
                   <h3>Loans</h3>
-                  <div className='clearfix'></div>
-                  <DataValue data-type='info' title='Total Loans' id='total_loans' val={this.state.properties.length} />
-                  <DataValue data-type='info' title='Total Debt' id='total_debt' val='' />
+                  <div className="clearfix"></div>
+                  <DataValue data-type="info" title="Total Loans" id="total_loans" val={this.state.properties.length} />
+                  <DataValue data-type="info" title="Total Debt" id="total_debt" val="" />
                 </div>
                 {this.state.loans.map((item) => (
                   <Loan key={item} num={item} removeLoan={this.removeLoan} account_names={account_names} />
                 ))}
               </div>
 
-              <div className='panel'>
-                <div className='panelitem' data-help='properties'>
+              <div className="panel">
+                <div className="panelitem" data-help="properties">
                   <div className={classes.actions}>
                     <button
-                      data-id='add_button'
-                      data-requires='account1'
-                      type='button'
-                      aria-label='Add property'
+                      data-id="add_button"
+                      data-requires="account1"
+                      type="button"
+                      aria-label="Add property"
                       className={classes.increaseFont}
                       onClick={this.addProperty}
                     >
@@ -944,57 +944,57 @@ class PlannerForm extends React.Component {
                     </button>
                   </div>
                   <h3>Properties</h3>
-                  <div className='clearfix'></div>
+                  <div className="clearfix"></div>
                   <DataValue
-                    data-type='info'
-                    title='Total Properties'
-                    id='total_properties'
+                    data-type="info"
+                    title="Total Properties"
+                    id="total_properties"
                     val={this.state.properties.length}
                   />
-                  <DataValue data-type='info' title='Total Value' id='total_value' val='' />
-                  <DataValue data-type='info' title='Total Equity' id='total_equity' val='' />
+                  <DataValue data-type="info" title="Total Value" id="total_value" val="" />
+                  <DataValue data-type="info" title="Total Equity" id="total_equity" val="" />
                 </div>
                 {this.state.properties.map((item) => (
                   <Property key={item} num={item} removeProperty={this.removeProperty} />
                 ))}
               </div>
-              <div className='clearfix'></div>
+              <div className="clearfix"></div>
 
-              <div className={classes.actions} data-help='plan'>
-                <button data-id='events_button' data-requires='account1' data-action='advanced'>
+              <div className={classes.actions} data-help="plan">
+                <button data-id="events_button" data-requires="account1" data-action="advanced">
                   Events
                 </button>
-                <button data-id='step2_button' data-requires='account1' data-action='step2'>
+                <button data-id="step2_button" data-requires="account1" data-action="step2">
                   Next
                 </button>
-                <button data-id='new_plan_button' type='button' onClick={this.newScenario}>
+                <button data-id="new_plan_button" type="button" onClick={this.newScenario}>
                   New
                 </button>
-                <button data-id='help_button' data-help='step1' type='button' onClick={this.openPopup}>
+                <button data-id="help_button" data-help="step1" type="button" onClick={this.openPopup}>
                   {' '}
                   Help{' '}
                 </button>
               </div>
-              <div className='clearfix'></div>
+              <div className="clearfix"></div>
             </Card>
           )}
 
           {this.state.step === 'step2' && (
             <Card>
-              <div className='panel'>
-                <div className='panelitem' data-help='date_range' data-id='main'>
+              <div className="panel">
+                <div className="panelitem" data-help="date_range" data-id="main">
                   <h3>Date Range</h3>
                   <li>
                     <label>
                       {' '}
                       Start Date: &nbsp;
                       <input
-                        type='date'
-                        data-id='startdate'
-                        required='required'
-                        data-type='date'
-                        min='2000-01-01'
-                        max='2099-12-31'
+                        type="date"
+                        data-id="startdate"
+                        required="required"
+                        data-type="date"
+                        min="2000-01-01"
+                        max="2099-12-31"
                         onChange={this.onChangeStored}
                         value={this.state.startdate}
                       />
@@ -1005,10 +1005,10 @@ class PlannerForm extends React.Component {
                       {' '}
                       Months: &nbsp;
                       <input
-                        type='number'
-                        data-id='max_months'
-                        max='999'
-                        min='0'
+                        type="number"
+                        data-id="max_months"
+                        max="999"
+                        min="0"
                         onChange={this.onChangeStored}
                         value={this.state.max_months}
                       />
@@ -1019,21 +1019,21 @@ class PlannerForm extends React.Component {
                       {' '}
                       Years: &nbsp;
                       <input
-                        type='number'
-                        data-id='max_years'
-                        max='99'
-                        min='0'
+                        type="number"
+                        data-id="max_years"
+                        max="99"
+                        min="0"
                         onChange={this.onChangeStored}
                         value={this.state.max_years}
                       />
                     </label>
                   </li>
 
-                  <DataValue data-type='info' title='Total Months' id='total_months' val='' />
-                  <DataValue data-type='info' title='End Date' id='enddate' val='' />
+                  <DataValue data-type="info" title="Total Months" id="total_months" val="" />
+                  <DataValue data-type="info" title="End Date" id="enddate" val="" />
                 </div>
 
-                <div className='panelitem'>
+                <div className="panelitem">
                   <h3>Events</h3>
 
                   <ul className={classes.event_list}>
@@ -1050,7 +1050,7 @@ class PlannerForm extends React.Component {
                             <b>{item.msgdate}</b>
                             &nbsp; {item.msg}
                           </li>
-                          <div className='clearfix'></div>
+                          <div className="clearfix"></div>
                         </div>
                       ))
                     ) : (
@@ -1060,47 +1060,47 @@ class PlannerForm extends React.Component {
                 </div>
               </div>
 
-              <div className='panel'>
-                <div className='panelitem' data-help='summary'>
+              <div className="panel">
+                <div className="panelitem" data-help="summary">
                   <h3>Summary</h3>
-                  <DataValue data-type='info' data-prefix='currency' title='Start Total' id='start_total' val='' />
-                  <DataValue data-type='info' data-prefix='currency' title='Final Total' id='final_total' val='' />
-                  <DataValue data-type='info' data-prefix='currency' title='Cash Gain' id='gain_cash' val='' />
-                  <DataValue data-type='info' data-prefix='currency' title='Equity Gain' id='gain_equity' val='' />
-                  <DataValue data-type='info' data-prefix='currency' title='Total Gain' id='gain_total' val='' />
-                  <DataValue data-type='info' data-prefix='currency' title='Gain/Month' id='gain_month' val='' />
-                  <DataValue data-type='info' data-prefix='currency' title='Final Gain/Month' id='gain_final' val='' />
-                  <DataValue data-type='info' title='Result' id='success' val='' />
+                  <DataValue data-type="info" data-prefix="currency" title="Start Total" id="start_total" val="" />
+                  <DataValue data-type="info" data-prefix="currency" title="Final Total" id="final_total" val="" />
+                  <DataValue data-type="info" data-prefix="currency" title="Cash Gain" id="gain_cash" val="" />
+                  <DataValue data-type="info" data-prefix="currency" title="Equity Gain" id="gain_equity" val="" />
+                  <DataValue data-type="info" data-prefix="currency" title="Total Gain" id="gain_total" val="" />
+                  <DataValue data-type="info" data-prefix="currency" title="Gain/Month" id="gain_month" val="" />
+                  <DataValue data-type="info" data-prefix="currency" title="Final Gain/Month" id="gain_final" val="" />
+                  <DataValue data-type="info" title="Result" id="success" val="" />
 
-                  <div className='error_message_container'>
-                    <div id='result_message' className='error_message hide'></div>
+                  <div className="error_message_container">
+                    <div id="result_message" className="error_message hide"></div>
                   </div>
-                  <div className='clearfix' />
+                  <div className="clearfix" />
                 </div>
               </div>
 
-              <div className='panel'>
-                <div className='panelitem' data-help='plan'>
+              <div className="panel">
+                <div className="panelitem" data-help="plan">
                   <h3>Plan</h3>
                   <li>
                     <label>
                       {' '}
                       Plan Name: &nbsp;
                       <input
-                        type='text'
+                        type="text"
                         className={classes.wide}
-                        data-id='scenario_name'
+                        data-id="scenario_name"
                         onChange={this.onChangeStored}
                         value={this.state.scenario_name}
                       />
                     </label>
                   </li>
-                  <div className='hide'>
+                  <div className="hide">
                     <DataValue
-                      cls='wide'
-                      data-type='info'
-                      title='Storage Key'
-                      id='storage_key'
+                      cls="wide"
+                      data-type="info"
+                      title="Storage Key"
+                      id="storage_key"
                       val={this.state.safe_name}
                     />
                   </div>
@@ -1110,39 +1110,39 @@ class PlannerForm extends React.Component {
                       Description &nbsp;
                       <textarea
                         className={classes.wide}
-                        data-id='description'
+                        data-id="description"
                         onChange={this.onChangeStored}
                         value={this.state.description}
-                        placeholder='Enter Description'
+                        placeholder="Enter Description"
                       />
                     </label>
                   </li>
                 </div>
               </div>
 
-              <div className='clearfix'></div>
-              <div className={classes.actions} data-help='plan'>
-                <button data-id='step1_button' data-action='step1'>
+              <div className="clearfix"></div>
+              <div className={classes.actions} data-help="plan">
+                <button data-id="step1_button" data-action="step1">
                   Back
                 </button>
-                <button data-id='save_button' data-requires='name' data-action='calculate'>
+                <button data-id="save_button" data-requires="name" data-action="calculate">
                   Save
                 </button>
-                <button className='hide' data-id='events_button' data-action='advanced'>
+                <button className="hide" data-id="events_button" data-action="advanced">
                   Events
                 </button>
-                <button data-id='results_button' data-action='results'>
+                <button data-id="results_button" data-action="results">
                   Results
                 </button>
-                <button data-id='new_plan_button' type='button' onClick={this.newScenario}>
+                <button data-id="new_plan_button" type="button" onClick={this.newScenario}>
                   New
                 </button>
-                <button data-id='help_button' type='button' data-help='step2' onClick={this.openPopup}>
+                <button data-id="help_button" type="button" data-help="step2" onClick={this.openPopup}>
                   {' '}
                   Help{' '}
                 </button>
               </div>
-              <div className='clearfix'></div>
+              <div className="clearfix"></div>
             </Card>
           )}
         </div>

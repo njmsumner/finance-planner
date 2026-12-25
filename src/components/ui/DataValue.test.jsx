@@ -5,7 +5,7 @@ import DataValue from './DataValue.jsx';
 function renderDataValue(props = {}) {
   return render(
     <main>
-      <DataValue title='Amount' id='amount' {...props} />
+      <DataValue title="Amount" id="amount" {...props} />
     </main>,
   );
 }
@@ -20,7 +20,7 @@ describe('DataValue', () => {
 
     rerender(
       <main>
-        <DataValue title='Amount' id='amount' val='fallback' value='current' />
+        <DataValue title="Amount" id="amount" val="fallback" value="current" />
       </main>,
     );
 
@@ -34,7 +34,7 @@ describe('DataValue', () => {
 
     rerender(
       <main>
-        <DataValue title='Amount' value={Number.POSITIVE_INFINITY} />
+        <DataValue title="Amount" value={Number.POSITIVE_INFINITY} />
       </main>,
     );
     input = screen.getByRole('textbox', { name: /amount/i });
@@ -42,7 +42,7 @@ describe('DataValue', () => {
 
     rerender(
       <main>
-        <DataValue title='Amount' value={{ amount: 10 }} />
+        <DataValue title="Amount" value={{ amount: 10 }} />
       </main>,
     );
     expect(screen.getByRole('textbox', { name: /amount/i })).toHaveValue('');

@@ -157,10 +157,10 @@ class Loan extends React.Component {
     const accountNames = getAccountNames(this.props.account_names);
 
     return (
-      <div className='panelitem highlight' data-id={this.loanId} data-help='loan'>
+      <div className="panelitem highlight" data-id={this.loanId} data-help="loan">
         <div className={classes.actions}>
           <button
-            type='button'
+            type="button"
             data-id={this.props.num}
             aria-label={`Delete loan ${this.props.num}`}
             onClick={this.props.removeLoan}
@@ -171,30 +171,30 @@ class Loan extends React.Component {
         </div>
 
         <input
-          type='text'
-          data-inline='true'
-          data-id='loan_name'
-          placeholder='Enter Name'
+          type="text"
+          data-inline="true"
+          data-id="loan_name"
+          placeholder="Enter Name"
           aria-label={`Loan ${this.props.num} name`}
           className={classes.inline_edit}
           onChange={this.onChangeStored}
           value={this.state.loan_name}
         />
-        <div className='clearfix'></div>
+        <div className="clearfix"></div>
 
         <SelectFromList
-          data-id='account_from'
-          title='Account From'
+          data-id="account_from"
+          title="Account From"
           ariaLabel={`Loan ${this.props.num} account from`}
           names={accountNames}
           inputChangeHandler={this.inputChangeHandler}
           val={this.state.account_from}
         />
         <NumberInput
-          data-id='monthly_payment'
-          title='Monthly Payment'
+          data-id="monthly_payment"
+          title="Monthly Payment"
           ariaLabel={`Loan ${this.props.num} monthly payment`}
-          required='required'
+          required="required"
           inputChangeHandler={this.inputChangeHandler}
           val={this.state.monthly_payment}
         />
@@ -204,13 +204,13 @@ class Loan extends React.Component {
             {' '}
             Number of Months: &nbsp;
             <input
-              type='number'
-              data-id='num_months'
+              type="number"
+              data-id="num_months"
               aria-label={`Loan ${this.props.num} number of months`}
-              required='required'
-              min='0'
-              max='999'
-              step='1'
+              required="required"
+              min="0"
+              max="999"
+              step="1"
               onChange={this.onChangeStored}
               value={this.state.num_months}
             />
@@ -219,10 +219,10 @@ class Loan extends React.Component {
 
         <NumberInput
           data-key={this.loanId}
-          data-id='loan_amount'
-          title='Total Loan Amount'
+          data-id="loan_amount"
+          title="Total Loan Amount"
           ariaLabel={`Loan ${this.props.num} total loan amount`}
-          required='required'
+          required="required"
           inputChangeHandler={this.inputChangeHandler}
           val={this.state.loan_amount}
         />

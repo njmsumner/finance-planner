@@ -8,7 +8,7 @@ beforeEach(() => {
 });
 
 function renderPopup() {
-  return render(<Popup title='My Popup Title' />);
+  return render(<Popup title="My Popup Title" />);
 }
 
 describe('Popup', () => {

@@ -61,45 +61,45 @@ function ResultsPage() {
 
   return (
     <div>
-      <section id='results_section'>
+      <section id="results_section">
         <h1>{scenarioName}</h1>
         <Card>
-          <div className='panelWide'>
-            <div id='results' className={classes.article} dangerouslySetInnerHTML={{ __html: html }} />
+          <div className="panelWide">
+            <div id="results" className={classes.article} dangerouslySetInnerHTML={{ __html: html }} />
 
-            <div className='spacer_50'></div>
+            <div className="spacer_50"></div>
             <div className={classes.actions}>
-              <button type='button' onClick={gotoPlanner}>
+              <button type="button" onClick={gotoPlanner}>
                 Edit
               </button>
-              <button type='button' onClick={PlannerUtils().viewDetails}>
+              <button type="button" onClick={PlannerUtils().viewDetails}>
                 Details
               </button>
-              <button type='button' onClick={Utils().exportCsv}>
+              <button type="button" onClick={Utils().exportCsv}>
                 CSV
               </button>
-              <button type='button' onClick={exportStoredResults}>
+              <button type="button" onClick={exportStoredResults}>
                 JSON
               </button>
-              <button type='button' onClick={PlannerUtils().exportHtml}>
+              <button type="button" onClick={PlannerUtils().exportHtml}>
                 HTML
               </button>
             </div>
 
-            <div className='clearfix'></div>
+            <div className="clearfix"></div>
           </div>
         </Card>
       </section>
 
       <div className={statusClassName}>
         <Card>
-          <div id='statusbar' role={isFailure ? 'alert' : 'status'} aria-live={isFailure ? 'assertive' : 'polite'}>
+          <div id="statusbar" role={isFailure ? 'alert' : 'status'} aria-live={isFailure ? 'assertive' : 'polite'}>
             {statusText}
           </div>
         </Card>
       </div>
 
-      <div className='spacer_50'></div>
+      <div className="spacer_50"></div>
     </div>
   );
 }

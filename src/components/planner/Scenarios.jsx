@@ -367,37 +367,37 @@ class Scenarios extends React.Component {
           onClick={this.loadPlan}
         >
           <div className={classes.actions}>
-            <button className='hide' type='button' data-action='edit' data-id={item.safe_name}>
+            <button className="hide" type="button" data-action="edit" data-id={item.safe_name}>
               {' '}
               Edit{' '}
             </button>
             <button
-              type='button'
-              data-action='export'
+              type="button"
+              data-action="export"
               data-id={item.user.safe_name}
               aria-label={`Export plan ${item.user.scenario_name || item.user.safe_name}`}
-              title='Export plan'
+              title="Export plan"
               onClick={this.exportPlan}
             >
               <svg
                 className={classes.exportIcon}
-                aria-hidden='true'
-                focusable='false'
-                width='18'
-                height='18'
-                viewBox='0 0 24 24'
+                aria-hidden="true"
+                focusable="false"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
               >
                 <path
-                  d='M12 3v12m0 0 4-4m-4 4-4-4M5 20h14'
-                  fill='none'
-                  stroke='currentColor'
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                  strokeWidth='3'
+                  d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="3"
                 />
               </svg>
             </button>
-            <button type='button' data-action='del' data-id={item.user.safe_name} onClick={this.removePlan}>
+            <button type="button" data-action="del" data-id={item.user.safe_name} onClick={this.removePlan}>
               {' '}
               X{' '}
             </button>
@@ -435,63 +435,63 @@ class Scenarios extends React.Component {
           )}
           <p> {item.user.description}</p>
           {item.result_data?.failedMsg !== undefined && item.result_data.failedMsg !== '' && (
-            <div className='error_message_container'>
-              <div className='error_message' role='alert' aria-live='assertive'>
+            <div className="error_message_container">
+              <div className="error_message" role="alert" aria-live="assertive">
                 {item.result_data.failedMsg}
               </div>
             </div>
           )}
-          <div className='clearfix' />
+          <div className="clearfix" />
         </div>,
       );
 
       // force wrap to next row every 3 columns
       if ((idx + 1) % 3 === 0) {
-        columns.push(<div key={idxClr} className='clearfix'></div>);
+        columns.push(<div key={idxClr} className="clearfix"></div>);
       }
     });
 
     return (
       <div>
         <form className={classes.form}>
-          <div className='panelWide'>
-            <div className='panelitem search'>
+          <div className="panelWide">
+            <div className="panelitem search">
               <label>
                 Sort:{' '}
                 <select onChange={this.sortHandler} value={this.state.sortOrder}>
-                  <option value='scenario_name'> Plan Name </option>
-                  <option value='startdate'> Start Date </option>
-                  <option value='final_total'> Final Total </option>
-                  <option value='gain_total'> Total Gain </option>
-                  <option value='gain_month'> Gain/Month </option>
+                  <option value="scenario_name"> Plan Name </option>
+                  <option value="startdate"> Start Date </option>
+                  <option value="final_total"> Final Total </option>
+                  <option value="gain_total"> Total Gain </option>
+                  <option value="gain_month"> Gain/Month </option>
                 </select>
               </label>
             </div>
           </div>
         </form>
 
-        <div className='panelWide'>
+        <div className="panelWide">
           <div>{columns}</div>
 
           {this.state.plans.length === 0 && <div className={classes.article}>There are no saved plans</div>}
 
-          <div className='clearfix'></div>
-          <div className='spacer_50'></div>
+          <div className="clearfix"></div>
+          <div className="spacer_50"></div>
           <div className={classes.actions}>
-            <button type='button' onClick={this.newPlan}>
+            <button type="button" onClick={this.newPlan}>
               New
             </button>
-            <button type='button' onClick={this.exportAll}>
+            <button type="button" onClick={this.exportAll}>
               Export
             </button>
-            <button type='button' onClick={this.import}>
+            <button type="button" onClick={this.import}>
               Import
             </button>
-            <button type='button' onClick={this.removeAll}>
+            <button type="button" onClick={this.removeAll}>
               Clear
             </button>
           </div>
-          <div className='clearfix'></div>
+          <div className="clearfix"></div>
         </div>
       </div>
     );

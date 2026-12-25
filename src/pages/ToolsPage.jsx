@@ -25,7 +25,7 @@ function ToolsPage() {
           <ToolsPanel />
 
           <div className={classes.actions}>
-            <button data-id={HELP_BUTTON_ID} type='button' data-help={HELP_TOPIC} onClick={openToolsHelp}>
+            <button data-id={HELP_BUTTON_ID} type="button" data-help={HELP_TOPIC} onClick={openToolsHelp}>
               {HELP_BUTTON_LABEL}
             </button>
           </div>

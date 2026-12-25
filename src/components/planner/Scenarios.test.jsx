@@ -44,7 +44,7 @@ describe('Saved plans', () => {
     render(
       <main>
         <Scenarios />
-        <div id='statusbar' />
+        <div id="statusbar" />
       </main>,
     );
 
@@ -67,7 +67,7 @@ describe('Saved plans', () => {
     render(
       <main>
         <Scenarios />
-        <div id='statusbar' />
+        <div id="statusbar" />
       </main>,
     );
 
@@ -88,8 +88,8 @@ describe('Saved plans', () => {
     render(
       <main>
         <Scenarios />
-        <button id='menu_planner' type='button' aria-label='Planner navigation' onClick={plannerNavigation} />
-        <div id='statusbar' />
+        <button id="menu_planner" type="button" aria-label="Planner navigation" onClick={plannerNavigation} />
+        <div id="statusbar" />
       </main>,
     );
 
@@ -120,7 +120,7 @@ describe('Saved plans', () => {
     render(
       <main>
         <Scenarios />
-        <div id='statusbar' />
+        <div id="statusbar" />
       </main>,
     );
 
@@ -158,7 +158,7 @@ describe('Saved plans', () => {
     render(
       <main>
         <Scenarios />
-        <div id='statusbar' />
+        <div id="statusbar" />
       </main>,
     );
 
@@ -185,8 +185,8 @@ describe('Saved plans', () => {
     render(
       <main>
         <Scenarios />
-        <button id='menu_planner' type='button' aria-label='Planner navigation' />
-        <div id='statusbar' />
+        <button id="menu_planner" type="button" aria-label="Planner navigation" />
+        <div id="statusbar" />
       </main>,
     );
 

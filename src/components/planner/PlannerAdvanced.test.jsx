@@ -85,7 +85,7 @@ describe('PlannerAdvanced', () => {
     render(
       <main>
         <PlannerAdvanced togglePaneEdit={() => {}} />
-        <div id='statusbar' />
+        <div id="statusbar" />
       </main>,
     );
 
@@ -111,7 +111,7 @@ describe('PlannerAdvanced', () => {
     render(
       <main>
         <PlannerAdvanced togglePaneEdit={() => {}} />
-        <div id='statusbar' />
+        <div id="statusbar" />
       </main>,
     );
 
@@ -148,7 +148,7 @@ describe('PlannerAdvanced', () => {
     render(
       <main>
         <PlannerAdvanced togglePaneEdit={() => {}} />
-        <div id='statusbar' />
+        <div id="statusbar" />
       </main>,
     );
 

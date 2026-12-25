@@ -193,7 +193,7 @@ function AmortizationTool({ sharedData, handleChange }) {
   }
 
   return (
-    <div className='panelitem'>
+    <div className="panelitem">
       <form className={classes.form} onSubmit={(event) => event.preventDefault()}>
         <h2>{CALCULATOR_TITLE}</h2>
         <NumberInput
@@ -207,7 +207,7 @@ function AmortizationTool({ sharedData, handleChange }) {
           <label>
             {INTEREST_RATE_TITLE}: &nbsp;
             <input
-              type='number'
+              type="number"
               data-id={INTEREST_RATE_FIELD}
               required
               min={MIN_RATE}
@@ -229,7 +229,7 @@ function AmortizationTool({ sharedData, handleChange }) {
           <label>
             {START_DATE_TITLE}: &nbsp;
             <input
-              type='date'
+              type="date"
               required
               data-id={START_DATE_FIELD}
               min={MIN_DATE}
@@ -243,7 +243,7 @@ function AmortizationTool({ sharedData, handleChange }) {
           <label>
             {YEARS_REMAINING_TITLE}: &nbsp;
             <input
-              type='number'
+              type="number"
               data-id={YEAR_FIELD}
               min={MIN_YEARS}
               max={MAX_YEARS}
@@ -257,7 +257,7 @@ function AmortizationTool({ sharedData, handleChange }) {
           <label>
             {MONTHS_REMAINING_TITLE}: &nbsp;
             <input
-              type='number'
+              type="number"
               data-id={PAYMENT_FIELD}
               required
               min={MIN_MONTHS}
@@ -281,11 +281,11 @@ function AmortizationTool({ sharedData, handleChange }) {
           value={result ? formatResult(result.amountRemaining) : EMPTY_VALUE}
         />
         <div className={classes.actions}>
-          <button className='hide' type='submit'>
+          <button className="hide" type="submit">
             {SUBMIT_LABEL}
           </button>
         </div>
-        <div className='clearfix' />
+        <div className="clearfix" />
       </form>
     </div>
   );

@@ -477,15 +477,15 @@ class PlannerAdvanced extends React.Component {
       // force wrap to next row every 3 columns
       const key = 'item' + item;
       if ((idx + 1) % 3 === 0) {
-        columns.push(<div key={key} className='clearfix'></div>);
+        columns.push(<div key={key} className="clearfix"></div>);
       }
     });
 
     return (
       <Card>
         <form className={classes.form} onSubmit={this.submitHandler} onChange={this.formChangeHandler}>
-          <div className='panelWide'>
-            <div className='panel_filter'>
+          <div className="panelWide">
+            <div className="panel_filter">
               <label>
                 Event Group: &nbsp;
                 <select onChange={this.filterChangeHandler} value={this.state.event_filter_type}>
@@ -498,10 +498,10 @@ class PlannerAdvanced extends React.Component {
               </label>
             </div>
 
-            <div className='panel_filter'>
+            <div className="panel_filter">
               <SelectFromList
-                data-id='account_filter'
-                title='Account Filter'
+                data-id="account_filter"
+                title="Account Filter"
                 names={this.account_names}
                 inputChangeHandler={this.inputChangeHandler}
                 val={this.state.account_filter}
@@ -509,10 +509,10 @@ class PlannerAdvanced extends React.Component {
               />
             </div>
 
-            <div className='panel_filter'>
+            <div className="panel_filter">
               <SelectFromList
-                data-id='property_filter'
-                title='Property Filter'
+                data-id="property_filter"
+                title="Property Filter"
                 names={this.property_names}
                 inputChangeHandler={this.inputChangeHandler}
                 val={this.state.property_filter}
@@ -523,8 +523,8 @@ class PlannerAdvanced extends React.Component {
             <div className={classes.quickAddFilter}>
               <label>
                 Quick Add Event: &nbsp;
-                <select aria-label='Quick Add Event' defaultValue='' onChange={this.quickAddEvent}>
-                  <option value=''>Choose an event</option>
+                <select aria-label="Quick Add Event" defaultValue="" onChange={this.quickAddEvent}>
+                  <option value="">Choose an event</option>
                   {['account', 'property', 'target'].map((group) => (
                     <optgroup
                       key={group}
@@ -541,26 +541,26 @@ class PlannerAdvanced extends React.Component {
               </label>
             </div>
           </div>
-          <div className='clearfix'></div>
+          <div className="clearfix"></div>
 
-          <div className='panelWide'>
+          <div className="panelWide">
             <div>{columns}</div>
             {this.state.events.length === 0 && (
               <div>
                 <div className={classes.article}>There are no saved events</div>
-                <div className='spacer_50'></div>
+                <div className="spacer_50"></div>
               </div>
             )}
           </div>
-          <div className='clearfix'></div>
+          <div className="clearfix"></div>
 
-          <div className='panel'>
-            <div className='panelitem hide' id='help_panel' data-help='help'>
+          <div className="panel">
+            <div className="panelitem hide" id="help_panel" data-help="help">
               <div className={classes.actions}>
                 <button
-                  data-id='close_button'
-                  type='button'
-                  aria-label='Close event types help'
+                  data-id="close_button"
+                  type="button"
+                  aria-label="Close event types help"
                   onClick={PlannerUtils().closeHelp}
                 >
                   {' '}
@@ -569,34 +569,34 @@ class PlannerAdvanced extends React.Component {
               </div>
               <h2>Event Types</h2>
               <div className={classes.context_help_container}>
-                <ShowHtml filename='events1' />
+                <ShowHtml filename="events1" />
               </div>
             </div>
           </div>
 
-          <div className='clearfix'></div>
+          <div className="clearfix"></div>
 
-          <div className={classes.actions} data-help='advanced'>
-            <button data-id='ok_button' data-action='planner'>
+          <div className={classes.actions} data-help="advanced">
+            <button data-id="ok_button" data-action="planner">
               OK
             </button>
-            <button className='hide' data-id='check_button' data-action='dosort'>
+            <button className="hide" data-id="check_button" data-action="dosort">
               Check
             </button>
-            <button data-id='add_event_button' type='button' onClick={() => this.addEvent()}>
+            <button data-id="add_event_button" type="button" onClick={() => this.addEvent()}>
               {' '}
               Add{' '}
             </button>
-            <button data-id='clear_button' type='button' onClick={this.removeAll}>
+            <button data-id="clear_button" type="button" onClick={this.removeAll}>
               {' '}
               Clear{' '}
             </button>
-            <button data-id='help_button' type='button' data-help='events' onClick={this.openPopup}>
+            <button data-id="help_button" type="button" data-help="events" onClick={this.openPopup}>
               {' '}
               Help{' '}
             </button>
           </div>
-          <div className='clearfix'></div>
+          <div className="clearfix"></div>
         </form>
       </Card>
     );

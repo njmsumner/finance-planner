@@ -361,12 +361,7 @@
             "required": ["event_type"]
           },
           "then": {
-            "required": [
-              "event_account_from",
-              "event_account_to",
-              "event_amount",
-              "event_transfer_type"
-            ]
+            "required": ["event_account_from", "event_account_to", "event_amount", "event_transfer_type"]
           }
         },
         {
