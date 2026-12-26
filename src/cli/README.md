@@ -65,6 +65,12 @@ To save one row per calculated month as CSV:
 python src/cli/plan-api.py tests/cli/fixtures/input_plan.json --fields "monthlyResults.date,monthlyResults.totals.cashBalance" --output results.csv
 ```
 
+Selecting an object such as `monthlyResults.totals` expands its properties into separate dotted columns rather than writing a JSON object in one cell:
+
+```sh
+python src/cli/plan-api.py tests/cli/fixtures/input_plan.json --fields "monthlyResults.date,monthlyResults.totals" --output results.csv
+```
+
 The result keeps the selected structure (the summary fields and monthly entries are abbreviated here):
 
 ```json

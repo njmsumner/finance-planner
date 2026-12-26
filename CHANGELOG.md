@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Node CLI bridge. The Python wrapper supports positional and named plan,
   field-selection, and output arguments, and can print its CLI guide or the
   saved-plan input schema. Added a Python integration test for the API.
+- Added CSV output to the Python CLI for selected result arrays, with dotted
+  field columns and recursive flattening of selected objects.
 - Added single-plan and all-plans JSON exports without cached `result_data`.
 - Added versioned calculated-results JSON export alongside CSV and HTML, with
   documentation distinguishing result exports from saved-plan backups.
