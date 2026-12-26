@@ -61,6 +61,12 @@ Omit the field selector to return the complete results object. For example, this
 python src/cli/plan-api.py --plan tests/cli/fixtures/input_plan.json --fields "summary,monthlyResults.date" --output results.json
 ```
 
+For CSV output, use a `.csv` filename and select a single array of objects, such as the monthly results. Each monthly result becomes a row; dotted paths through that array become columns with the full paths as headers. Selected objects are flattened recursively into columns, while selected arrays are JSON-encoded in their cells. The full results object cannot be converted directly:
+
+```sh
+python src/cli/plan-api.py tests/cli/fixtures/input_plan.json --fields "monthlyResults.date,monthlyResults.totals.cashBalance" --output results.csv
+```
+
 The wrapper invokes the [Node bridge](../src/cli/plan-bridge.mjs), which accepts serialized saved-plan JSON as its first command-line argument and writes a JSON object with the results under `result` to standard output. Both scripts resolve the bridge relative to their own location, so the wrapper can be run from another working directory.
 
 Invalid input is reported on standard error and exits with a non-zero status. A plan must include a non-empty `user.safe_name`; `{}` is not a valid plan.

@@ -1,12 +1,19 @@
 import argparse
+import csv
+import io
 import json
 import subprocess
 import sys
+
 from pathlib import Path
 
 
 CLI_DESCRIPTION = "Calculate results for one saved plan."
 JSON_ENCODING = "utf-8"
+CSV_EXTENSION = ".csv"
+CSV_OUTPUT_ERROR = (
+    "cannot convert result to CSV; expected a selected list of dictionaries"
+)
 README_PATH = Path(__file__).resolve().with_name("README.md")
 SCHEMA_PATH = (
     Path(__file__).resolve().parents[2]
@@ -90,16 +97,9 @@ def resolve_argument(parser, name, option_value, positional_value):
     return option_value if option_value is not None else positional_value
 
 
-def build_field_selection(fields):
-    if not fields:
-        raise FieldSelectionError(FIELD_PATH_ERROR)
-
+def build_field_selection(field_paths):
     selection = {}
-    for field in fields.split(","):
-        path = [part.strip() for part in field.split(".")]
-        if any(not part for part in path):
-            raise FieldSelectionError(FIELD_PATH_ERROR)
-
+    for path in field_paths:
         current = selection
         for index, key in enumerate(path):
             if key not in current:
@@ -111,6 +111,19 @@ def build_field_selection(fields):
             else:
                 current = current[key]
     return selection
+
+
+def parse_field_paths(fields):
+    if not fields:
+        raise FieldSelectionError(FIELD_PATH_ERROR)
+
+    paths = []
+    for field in fields.split(","):
+        path = [part.strip() for part in field.split(".")]
+        if any(not part for part in path):
+            raise FieldSelectionError(FIELD_PATH_ERROR)
+        paths.append(path)
+    return paths
 
 
 def select_fields(value, selection, parent_path=""):
@@ -132,13 +145,90 @@ def select_fields(value, selection, parent_path=""):
     return selected
 
 
+def get_csv_field_value(value, path):
+    if not path:
+        return value
+    if isinstance(value, list):
+        return [get_csv_field_value(item, path) for item in value]
+    return get_csv_field_value(value[path[0]], path[1:])
+
+
+def flatten_csv_field(value, field_path):
+    if isinstance(value, dict) and value:
+        flattened = {}
+        for key, nested_value in value.items():
+            flattened.update(
+                flatten_csv_field(nested_value, f"{field_path}.{key}")
+            )
+        return flattened
+    return {field_path: value}
+
+
+def serialize_csv(result, field_paths):
+    csv_rows = result
+    csv_fieldnames = None
+    if isinstance(result, dict) and len(result) == 1:
+        selected_key, selected_rows = next(iter(result.items()))
+        if isinstance(selected_rows, list):
+            if not all(isinstance(row, dict) for row in selected_rows):
+                raise ValueError(CSV_OUTPUT_ERROR)
+            csv_rows = selected_rows
+            if field_paths and all(
+                len(path) > 1 and path[0] == selected_key
+                for path in field_paths
+            ):
+                csv_rows = []
+                csv_fieldnames = []
+                for row in selected_rows:
+                    csv_row = {}
+                    for path in field_paths:
+                        fieldname = ".".join(path)
+                        value = get_csv_field_value(row, path[1:])
+                        csv_row.update(flatten_csv_field(value, fieldname))
+                    for fieldname in csv_row:
+                        if fieldname not in csv_fieldnames:
+                            csv_fieldnames.append(fieldname)
+                    csv_rows.append(csv_row)
+
+    if (
+        not isinstance(csv_rows, list)
+        or not csv_rows
+        or not all(isinstance(row, dict) for row in csv_rows)
+    ):
+        raise ValueError(CSV_OUTPUT_ERROR)
+
+    if csv_fieldnames is None:
+        csv_fieldnames = []
+        for row in csv_rows:
+            for fieldname in row:
+                if fieldname not in csv_fieldnames:
+                    csv_fieldnames.append(fieldname)
+
+    output = io.StringIO(newline="")
+    writer = csv.DictWriter(output, fieldnames=csv_fieldnames)
+    writer.writeheader()
+    writer.writerows(
+        {
+            key: json.dumps(value, ensure_ascii=False)
+            if isinstance(value, (dict, list))
+            else value
+            for key, value in row.items()
+        }
+        for row in csv_rows
+    )
+    return output.getvalue()
+
+
 def print_documentation(parser, args):
     if args.plan_pos is not None:
-        parser.error("--readme and --schema cannot be used with a positional plan")
+        parser.error(
+            "--readme and --schema cannot be used with a positional plan")
     if args.fields_pos is not None or args.output_pos is not None:
-        parser.error("--fields and --output cannot be used with --readme or --schema")
+        parser.error(
+            "--fields and --output cannot be used with --readme or --schema")
     if args.fields_option is not None or args.output_option is not None:
-        parser.error("--fields and --output cannot be used with --readme or --schema")
+        parser.error(
+            "--fields and --output cannot be used with --readme or --schema")
 
     content_path = README_PATH if args.readme else SCHEMA_PATH
     try:
@@ -158,7 +248,8 @@ def load_plan_json(parser, plan_argument):
         except FileNotFoundError:
             pass
         except OSError as error:
-            parser.error(f"could not read plan file '{candidate_path}': {error}")
+            parser.error(
+                f"could not read plan file '{candidate_path}': {error}")
 
     try:
         json.loads(plan_json)
@@ -203,7 +294,8 @@ def main(argv=None):
         return 0
 
     plan = resolve_argument(parser, "plan", args.plan_option, args.plan_pos)
-    fields = resolve_argument(parser, "fields", args.fields_option, args.fields_pos)
+    fields = resolve_argument(
+        parser, "fields", args.fields_option, args.fields_pos)
     output_path = resolve_argument(
         parser, "output", args.output_option, args.output_pos
     )
@@ -214,21 +306,40 @@ def main(argv=None):
 
     plan_json = load_plan_json(parser, plan)
     result = run_calculation(parser, plan_json)
+    field_paths = None
     if fields is not None:
         try:
-            result = select_fields(result, build_field_selection(fields))
+            field_paths = parse_field_paths(fields)
+            selection = build_field_selection(field_paths)
+            result = select_fields(result, selection)
         except FieldSelectionError as error:
             parser.error(str(error))
 
     serialized_result = json.dumps(result, indent=2)
     if output_path is not None:
+        output_path_contains_csv = output_path.lower().endswith(CSV_EXTENSION)
+        if output_path_contains_csv:
+            try:
+                serialized_result = serialize_csv(result, field_paths)
+            except ValueError as error:
+                parser.error(str(error))
+
         try:
-            Path(output_path).write_text(
-                serialized_result + "\n",
-                encoding=JSON_ENCODING,
-            )
+            if output_path_contains_csv:
+                with Path(output_path).open(
+                    "w",
+                    encoding=JSON_ENCODING,
+                    newline="",
+                ) as output_file:
+                    output_file.write(serialized_result)
+            else:
+                Path(output_path).write_text(
+                    serialized_result + "\n",
+                    encoding=JSON_ENCODING,
+                )
         except OSError as error:
-            parser.error(f"could not write output file '{output_path}': {error}")
+            parser.error(
+                f"could not write output file '{output_path}': {error}")
     else:
         print(serialized_result)
     return 0

@@ -1,3 +1,4 @@
+import csv
 import json
 import subprocess
 import sys
@@ -89,6 +90,111 @@ class PlanApiTest(unittest.TestCase):
                 json.loads(output_path.read_text(encoding="utf-8")),
                 self.result,
             )
+
+    def test_writes_selected_monthly_results_to_csv(self):
+        project_root = Path(__file__).resolve().parents[2]
+        api_path = project_root / "src" / "cli" / "plan-api.py"
+        input_path = Path(__file__).resolve().parent / "fixtures" / "input_plan.json"
+        with tempfile.TemporaryDirectory() as output_dir:
+            output_path = Path(output_dir) / "monthly-results.csv"
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(api_path),
+                    str(input_path),
+                    "--fields",
+                    "monthlyResults.date,monthlyResults.totals.cashBalance",
+                    "--output",
+                    str(output_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+                cwd=Path(__file__).resolve().parent,
+            )
+
+            with output_path.open(encoding="utf-8", newline="") as output_file:
+                contents = output_file.read()
+            lines = contents.splitlines()
+            rows = list(csv.DictReader(lines))
+
+            self.assertEqual(len(lines), 5)
+            self.assertTrue(all(lines))
+            self.assertNotIn("\r\r\n", contents)
+            self.assertEqual(
+                lines[0],
+                "monthlyResults.date,monthlyResults.totals.cashBalance",
+            )
+            self.assertEqual(len(rows), 4)
+            self.assertEqual(
+                [
+                    row["monthlyResults.totals.cashBalance"]
+                    for row in rows
+                ],
+                ["6000", "8812", "9226", "9640"],
+            )
+            self.assertEqual(rows[0]["monthlyResults.date"], "01/01/2027")
+            self.assertEqual(rows[-1]["monthlyResults.date"], "01/04/2027")
+
+    def test_flattens_selected_objects_into_csv_columns(self):
+        project_root = Path(__file__).resolve().parents[2]
+        api_path = project_root / "src" / "cli" / "plan-api.py"
+        input_path = Path(__file__).resolve().parent / "fixtures" / "input_plan.json"
+        with tempfile.TemporaryDirectory() as output_dir:
+            output_path = Path(output_dir) / "monthly-totals.csv"
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(api_path),
+                    str(input_path),
+                    "--fields",
+                    "monthlyResults.date,monthlyResults.totals",
+                    "--output",
+                    str(output_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+                cwd=Path(__file__).resolve().parent,
+            )
+
+            with output_path.open(encoding="utf-8", newline="") as output_file:
+                rows = list(csv.DictReader(output_file))
+
+            self.assertEqual(len(rows), 4)
+            self.assertIn("monthlyResults.totals.cashBalance", rows[0])
+            self.assertIn("monthlyResults.totals.netWorth", rows[0])
+            self.assertNotIn("monthlyResults.totals", rows[0])
+            self.assertEqual(
+                [row["monthlyResults.totals.cashBalance"] for row in rows],
+                ["6000", "8812", "9226", "9640"],
+            )
+
+    def test_requires_selected_list_for_csv_output(self):
+        project_root = Path(__file__).resolve().parents[2]
+        api_path = project_root / "src" / "cli" / "plan-api.py"
+        input_path = Path(__file__).resolve().parent / "fixtures" / "input_plan.json"
+        with tempfile.TemporaryDirectory() as output_dir:
+            output_path = Path(output_dir) / "results.csv"
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(api_path),
+                    str(input_path),
+                    "--output",
+                    str(output_path),
+                ],
+                capture_output=True,
+                text=True,
+                cwd=Path(__file__).resolve().parent,
+            )
+
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertIn(
+                "cannot convert result to CSV; expected a selected list of dictionaries",
+                proc.stderr,
+            )
+            self.assertFalse(output_path.exists())
 
     def test_accepts_short_and_long_options_for_all_arguments(self):
         project_root = Path(__file__).resolve().parents[2]

@@ -39,7 +39,7 @@ At the top level, `user` contains the plan metadata and ID lists, while each ent
 The CLI accepts the inline JSON text for one plan or a path to a JSON file. The schema is documentation and can be used by editors or external validators; the CLI does not currently run JSON Schema validation.
 
 If `fields` is omitted, the complete versioned results object is returned. Otherwise, provide a comma-separated list of dotted field paths. Paths can continue through arrays; each array item is projected using the remaining path.
-Use `--output <file>` to write the result as JSON to a UTF-8 file instead of standard output.
+Use `--output <file>` to write the result as JSON to a UTF-8 file instead of standard output. If the output filename ends in `.csv`, `fields` must select one array of objects, such as `monthlyResults`; each array item becomes a CSV row. Dotted paths through the selected array become columns with the full paths as headers, and selected objects are flattened into columns recursively. Selected arrays are JSON-encoded in their cells. A full results object or selection of multiple top-level fields cannot be written as CSV.
 
 For example:
 
@@ -57,6 +57,12 @@ To save the result to a file:
 
 ```sh
 python src/cli/plan-api.py -p tests/cli/fixtures/input_plan.json -o results.json
+```
+
+To save one row per calculated month as CSV:
+
+```sh
+python src/cli/plan-api.py tests/cli/fixtures/input_plan.json --fields "monthlyResults.date,monthlyResults.totals.cashBalance" --output results.csv
 ```
 
 The result keeps the selected structure (the summary fields and monthly entries are abbreviated here):

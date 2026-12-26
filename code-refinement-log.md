@@ -7,3 +7,8 @@
 
 - Refined `src/components/planner/Scenarios.jsx` `normalizeSavedPlan` by extracting saved collection, user, and result-data normalization helpers. Whitespace-only saved-plan names are now rejected, and malformed result data remains excluded.
 - Validation: `npm test -- src/components/planner/Scenarios.test.jsx` (6 tests passed).
+
+## 2026-12-26
+
+- Refined `src/cli/plan-api.py` by separating field-path parsing and CSV serialization, reusing validated paths, and validating selected CSV rows before field extraction.
+- Validation: `python -m unittest discover -s tests/cli -v` (21 tests passed).

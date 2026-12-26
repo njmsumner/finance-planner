@@ -146,6 +146,177 @@ describe('saved-plan calculation API', () => {
     });
   });
 
+  it('defaults missing legacy account amounts and rates while discovering numbered accounts', () => {
+    const plan = structuredClone(savedPlan);
+    delete plan.user.accounts;
+    delete plan.account1.balance;
+    plan.account1.save_rate = '';
+    plan.account1.interest_rate = null;
+
+    const { monthlyData } = calculatePlanWithDetails(plan, 0);
+
+    expect(monthlyData[0].accounts[0]).toMatchObject({
+      balance: 0,
+      save_rate: 0,
+      interest_rate: 0,
+    });
+    expect(monthlyData[0].total_balance).toBe(0);
+  });
+
+  it('transfers cash from one account and preserves the remaining balance for keep transfers', () => {
+    const plan = structuredClone(savedPlan);
+    plan.user.accounts = [1, 2];
+    plan.account2 = {
+      account_name: 'Reserve',
+      balance: '500',
+      save_rate: '0',
+      interest_rate: '0',
+    };
+    plan.user.events = [1];
+    plan.event1 = {
+      event_num: 1,
+      event_date: '2025-01-02',
+      event_type: 'cash_transfer',
+      event_account_to: '1',
+      event_account_from: '2',
+      event_transfer_type: 'keep',
+      event_amount: '100',
+    };
+
+    const { monthlyData } = calculatePlanWithDetails(plan, 1);
+
+    expect(monthlyData[1].accounts.map(({ balance }) => balance)).toEqual([1500, 100]);
+  });
+
+  it('transfers a fixed amount between accounts', () => {
+    const plan = structuredClone(savedPlan);
+    plan.user.accounts = [1, 2];
+    plan.account2 = {
+      account_name: 'Reserve',
+      balance: '500',
+      save_rate: '0',
+      interest_rate: '0',
+    };
+    plan.user.events = [1];
+    plan.event1 = {
+      event_num: 1,
+      event_date: '2025-01-02',
+      event_type: 'cash_transfer',
+      event_account_to: '1',
+      event_account_from: '2',
+      event_amount: '200',
+    };
+
+    const { monthlyData } = calculatePlanWithDetails(plan, 1);
+
+    expect(monthlyData[1].accounts.map(({ balance }) => balance)).toEqual([1300, 300]);
+  });
+
+  it('transfers cash from all other accounts into the selected account', () => {
+    const plan = structuredClone(savedPlan);
+    plan.user.accounts = [1, 2, 3];
+    plan.account2 = {
+      account_name: 'Reserve',
+      balance: '500',
+      save_rate: '0',
+      interest_rate: '0',
+    };
+    plan.account3 = {
+      account_name: 'Savings',
+      balance: '300',
+      save_rate: '0',
+      interest_rate: '0',
+    };
+    plan.user.events = [1];
+    plan.event1 = {
+      event_num: 1,
+      event_date: '2025-01-02',
+      event_type: 'cash_transfer',
+      event_account_to: '1',
+      event_account_from: 'All',
+      event_transfer_type: 'keep',
+      event_amount: '100',
+    };
+
+    const { monthlyData } = calculatePlanWithDetails(plan, 1);
+
+    expect(monthlyData[1].accounts.map(({ balance }) => balance)).toEqual([1700, 100, 100]);
+  });
+
+  it('completes a loan when scheduled repayments clear the balance', () => {
+    const plan = structuredClone(savedPlan);
+    plan.user.loans = [1];
+    plan.loan1 = {
+      loan_name: 'Car loan',
+      account_from: '1',
+      monthly_payment: '50',
+      num_months: '1',
+      loan_amount: '50',
+    };
+
+    const { monthlyData } = calculatePlanWithDetails(plan, 1);
+
+    expect(monthlyData[0].loans[0].loan_amount).toBe(50);
+    expect(monthlyData[1].loans[0]).toMatchObject({
+      loan_amount: 0,
+      monthly_payment: 0,
+      loan_complete: true,
+    });
+    expect(monthlyData[1].accounts[0].save_rate).toBe(150);
+    expect(monthlyData[1].messages).toContainEqual(
+      expect.objectContaining({ msgType: 'info', msg: 'Loan Complete Car loan' }),
+    );
+  });
+
+  it('completes a mortgage after scheduled and additional repayments', () => {
+    const plan = structuredClone(savedPlan);
+    plan.user.properties = [1];
+    plan.property1 = {
+      enabled: true,
+      property_name: 'Home',
+      property_value: '10000',
+      loan_amount: '100',
+      monthly_payment: '100',
+      interest_rate: '12',
+      appreciation_rate: '0',
+      monthly_overpayment: '20',
+    };
+
+    const { monthlyData } = calculatePlanWithDetails(plan, 2);
+
+    expect(monthlyData[1].properties[0]).toMatchObject({
+      loan_amount: 0,
+      monthly_payment: 0,
+      monthly_overpayment: 0,
+      months_to_0: 1,
+    });
+    expect(monthlyData[1].accounts[0].save_rate).toBe(220);
+    expect(monthlyData[1].messages).toContainEqual(
+      expect.objectContaining({ msgType: 'info', msg: 'Mortgage Complete Home' }),
+    );
+  });
+
+  it.each([
+    ['monetary', (plan) => { plan.account1.balance = 'not money'; }, /monetary and duration values/],
+    ['rate', (plan) => { plan.account1.interest_rate = 'not a rate'; }, /interest and appreciation rates/],
+  ])('rejects non-numeric saved-plan %s values', (_field, updatePlan, expectedMessage) => {
+    const plan = structuredClone(savedPlan);
+    updatePlan(plan);
+
+    expect(() => calculatePlan(plan)).toThrow(expectedMessage);
+  });
+
+  it('rejects negative plan durations', () => {
+    const plan = structuredClone(savedPlan);
+    plan.user.max_months = -1;
+
+    expect(() => calculatePlan(plan)).toThrow(/Plan durations must be non-negative whole numbers/);
+  });
+
+  it.each([-1, 0.5])('rejects invalid calculation month limit %s', (monthLimit) => {
+    expect(() => calculatePlanWithDetails(savedPlan, monthLimit)).toThrow(/monthLimit must be a non-negative integer/);
+  });
+
   it.each([
     ['target_total', 'Target Total amount must be greater than 0'],
     ['target_total_balance', 'Target Total Balance amount must be greater than 0'],
