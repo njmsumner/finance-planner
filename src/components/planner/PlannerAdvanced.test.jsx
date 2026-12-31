@@ -156,4 +156,24 @@ describe('PlannerAdvanced', () => {
     expect(warning).toHaveBeenCalled();
     warning.mockRestore();
   });
+
+  it.each([
+    ['invalid JSON', '{'],
+    ['a non-object value', '[]'],
+  ])('falls back safely when saved user data is %s', (_description, savedUserData) => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    localStorage.setItem('advanced', JSON.stringify({ events: [] }));
+    localStorage.setItem('user', savedUserData);
+
+    render(
+      <main>
+        <PlannerAdvanced togglePaneEdit={() => {}} />
+        <div id="statusbar" />
+      </main>,
+    );
+
+    expect(screen.getByText('There are no saved events')).toBeInTheDocument();
+    expect(warning).toHaveBeenCalled();
+    warning.mockRestore();
+  });
 });

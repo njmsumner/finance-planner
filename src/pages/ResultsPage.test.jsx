@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ResultsPage from './ResultsPage.jsx';
 
@@ -31,6 +31,55 @@ describe('ResultsPage', () => {
 
     expect(screen.getByRole('status')).toHaveTextContent('Success');
     expect(screen.getByRole('status')).toHaveAttribute('aria-live', 'polite');
+  });
+
+  it('compares the last saved financial snapshot in each calendar year', () => {
+    localStorage.setItem('results_html', '<p>Calculated result</p>');
+    localStorage.setItem('data_end', JSON.stringify({ failedMsg: '' }));
+    localStorage.setItem(
+      'results_json',
+      JSON.stringify({
+        format: 'finance-planner-results',
+        version: 1,
+        status: { state: 'success', message: null },
+        monthlyResults: [
+          { date: '01/01/2024', totals: { cashBalance: 1000, debtBalance: 500, propertyEquity: 250, netWorth: 750 } },
+          { date: '01/12/2024', totals: { cashBalance: 1200, debtBalance: 400, propertyEquity: 300, netWorth: 1100 } },
+          { date: '01/01/2025', totals: { cashBalance: 1300, debtBalance: 300, propertyEquity: 350, netWorth: 1350 } },
+          { date: '01/11/2025', totals: { cashBalance: 1450, debtBalance: 250, propertyEquity: 400, netWorth: 1600 } },
+        ],
+      }),
+    );
+
+    renderResultsPage();
+
+    const table = screen.getByRole('table', { name: 'Year-over-year comparison' });
+    expect(table.querySelector('caption')).not.toBeInTheDocument();
+    const year2024 = within(table).getByRole('row', { name: /2024/ });
+    const year2025 = within(table).getByRole('row', { name: /2025/ });
+    expect(year2024).toHaveTextContent('£1,100.00');
+    expect(year2025).toHaveTextContent('£1,600.00');
+    expect(year2025).toHaveTextContent('£500.00');
+    expect(screen.getByText(/last available result in each calendar year/i)).toBeInTheDocument();
+  });
+
+  it.each([
+    ['malformed JSON', '{'],
+    [
+      'failed calculation',
+      JSON.stringify({
+        format: 'finance-planner-results',
+        version: 1,
+        status: { state: 'failed', message: 'Insufficient balance' },
+        monthlyResults: [{ date: '01/01/2025', totals: { netWorth: 1000 } }],
+      }),
+    ],
+  ])('omits the comparison for %s', (_description, serializedResults) => {
+    localStorage.setItem('results_json', serializedResults);
+
+    renderResultsPage();
+
+    expect(screen.queryByRole('table', { name: 'Year-over-year comparison' })).not.toBeInTheDocument();
   });
 
   it('downloads the saved structured result as versioned JSON', () => {

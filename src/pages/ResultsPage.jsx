@@ -18,6 +18,130 @@ const PLANNER_MENU_ID = 'menu_planner';
 const INVALID_RESULTS_STATUS_WARNING = 'Calculation result status is missing or invalid.';
 const INVALID_RESULTS_JSON_WARNING = 'Could not parse calculation result status.';
 const MISSING_PLANNER_MENU_WARNING = 'Could not find the planner menu item.';
+const RESULTS_JSON_KEY = 'results_json';
+const RESULTS_JSON_FORMAT = 'finance-planner-results';
+const RESULTS_JSON_VERSION = 1;
+const CURRENCY_FORMATTER = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
+
+function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function parseResultDate(value) {
+  if (typeof value !== 'string') return null;
+  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value);
+  if (!match) return null;
+
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
+  const timestamp = Date.UTC(year, month - 1, day);
+  const parsedDate = new Date(timestamp);
+  if (
+    !Number.isFinite(timestamp) ||
+    parsedDate.getUTCFullYear() !== year ||
+    parsedDate.getUTCMonth() !== month - 1 ||
+    parsedDate.getUTCDate() !== day
+  ) {
+    return null;
+  }
+
+  return { year, timestamp };
+}
+
+function getYearEndResults() {
+  const serializedResults = localStorage.getItem(RESULTS_JSON_KEY);
+  if (serializedResults === null) return [];
+
+  let results;
+  try {
+    results = JSON.parse(serializedResults);
+  } catch {
+    return [];
+  }
+
+  if (
+    !isRecord(results) ||
+    results.format !== RESULTS_JSON_FORMAT ||
+    results.version !== RESULTS_JSON_VERSION ||
+    !isRecord(results.status) ||
+    results.status.state !== 'success' ||
+    !Array.isArray(results.monthlyResults)
+  ) {
+    return [];
+  }
+
+  const resultsByYear = new Map();
+  for (const monthlyResult of results.monthlyResults) {
+    if (!isRecord(monthlyResult) || !isRecord(monthlyResult.totals)) continue;
+    const date = parseResultDate(monthlyResult.date);
+    if (!date || !Number.isFinite(monthlyResult.totals.netWorth)) continue;
+
+    const current = resultsByYear.get(date.year);
+    if (!current || date.timestamp >= current.timestamp) {
+      resultsByYear.set(date.year, {
+        year: date.year,
+        timestamp: date.timestamp,
+        cashBalance: monthlyResult.totals.cashBalance,
+        debtBalance: monthlyResult.totals.debtBalance,
+        propertyEquity: monthlyResult.totals.propertyEquity,
+        netWorth: monthlyResult.totals.netWorth,
+      });
+    }
+  }
+
+  const annualResults = [...resultsByYear.values()].sort((left, right) => left.year - right.year);
+  return annualResults.map((result, index) => {
+    const previous = annualResults[index - 1];
+    const hasPreviousYear = previous?.year === result.year - 1 && Number.isFinite(previous.netWorth);
+    return {
+      ...result,
+      netWorthChange: hasPreviousYear ? result.netWorth - previous.netWorth : null,
+    };
+  });
+}
+
+function formatCurrency(value) {
+  return Number.isFinite(value) ? CURRENCY_FORMATTER.format(value) : '—';
+}
+
+function YearOverYearComparison() {
+  const yearlyResults = getYearEndResults();
+  if (yearlyResults.length === 0) return null;
+
+  return (
+    <Card>
+      <section className={classes.article} aria-labelledby="yearly-comparison-heading">
+        <h2 id="yearly-comparison-heading">Year-over-year comparison</h2>
+        <p>Uses the last available result in each calendar year; the first and final calendar years may be partial.</p>
+        <table aria-label="Year-over-year comparison">
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Cash balance</th>
+              <th scope="col">Debt balance</th>
+              <th scope="col">Property equity</th>
+              <th scope="col">Net worth</th>
+              <th scope="col">Net worth change vs previous year</th>
+            </tr>
+          </thead>
+          <tbody>
+            {yearlyResults.map((result) => (
+              <tr key={result.year}>
+                <th scope="row">{result.year}</th>
+                <td>{formatCurrency(result.cashBalance)}</td>
+                <td>{formatCurrency(result.debtBalance)}</td>
+                <td>{formatCurrency(result.propertyEquity)}</td>
+                <td>{formatCurrency(result.netWorth)}</td>
+                <td>{formatCurrency(result.netWorthChange)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </Card>
+  );
+}
 
 function getResultsStatus(dataEndJson) {
   if (typeof dataEndJson !== 'string' || dataEndJson.length === 0) {
@@ -89,6 +213,7 @@ function ResultsPage() {
             <div className="clearfix"></div>
           </div>
         </Card>
+        <YearOverYearComparison />
       </section>
 
       <div className={statusClassName}>
