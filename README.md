@@ -75,4 +75,6 @@ Implemented the migrated app. The staging-to-target comparison is clean, and the
 
 ## e2e Testing - Playwright
 
+For a repeatable localStorage baseline for browser-agent runs, see the [browser automation setup and cleanup guide](docs/browser-automation.md).
+
 In this repository, npm test runs Vitest only; it won’t run the Playwright spec. package.json doesn’t currently declare a Playwright script or @playwright/test dependency. To run smoke-test.spec.ts: install it with npm install --save-dev @playwright/test, install the browser with npx playwright install chromium, start the app in one terminal using npm run dev, then in another run npx playwright test e2e/smoke-test.spec.ts. The spec expects the app at http://localhost:5173/finance-planner/.

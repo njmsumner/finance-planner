@@ -1,0 +1,101 @@
+{
+  "user": {
+    "scenario_name": "Automation Demo Plan",
+    "safe_name": "AutomationDemoPlan",
+    "description": "Stable sample plan for repeatable browser automation.",
+    "startdate": "2027-02-01",
+    "max_months": 12,
+    "max_years": 5,
+    "accounts": [1, 2],
+    "loans": [1],
+    "properties": [1],
+    "events": [],
+    "step": "step1",
+    "total_months": 0
+  },
+  "account1": {
+    "account_name": "Everyday Account",
+    "balance": "12500",
+    "save_rate": "400",
+    "interest_rate": "1.5"
+  },
+  "account2": {
+    "account_name": "Savings Account",
+    "balance": "8000",
+    "save_rate": "150",
+    "interest_rate": "3.25"
+  },
+  "loan1": {
+    "loan_name": "Demo Loan",
+    "account_from": "1",
+    "monthly_payment": "250",
+    "num_months": "36",
+    "loan_amount": "8000"
+  },
+  "property1": {
+    "enabled": true,
+    "property_name": "Demo Home",
+    "property_value": "240000",
+    "loan_amount": "160000",
+    "monthly_payment": "850",
+    "interest_rate": "4.25",
+    "appreciation_rate": "2",
+    "monthly_overpayment": 0,
+    "cost": 0
+  },
+  "advanced": {
+    "scenario_name": "Automation Demo Plan",
+    "events": []
+  },
+  "current_plan": {
+    "modified": false
+  },
+  "sortOrder": "scenario_name",
+  "cfg_AutomationDemoPlan": {
+    "user": {
+      "scenario_name": "Automation Demo Plan",
+      "safe_name": "AutomationDemoPlan",
+      "description": "Stable sample plan for repeatable browser automation.",
+      "startdate": "2027-02-01",
+      "max_months": 12,
+      "max_years": 5,
+      "accounts": [1, 2],
+      "loans": [1],
+      "properties": [1],
+      "events": [],
+      "step": "step1",
+      "total_months": 0
+    },
+    "account1": {
+      "account_name": "Everyday Account",
+      "balance": "12500",
+      "save_rate": "400",
+      "interest_rate": "1.5"
+    },
+    "account2": {
+      "account_name": "Savings Account",
+      "balance": "8000",
+      "save_rate": "150",
+      "interest_rate": "3.25"
+    },
+    "loan1": {
+      "loan_name": "Demo Loan",
+      "account_from": "1",
+      "monthly_payment": "250",
+      "num_months": "36",
+      "loan_amount": "8000"
+    },
+    "property1": {
+      "enabled": true,
+      "property_name": "Demo Home",
+      "property_value": "240000",
+      "loan_amount": "160000",
+      "monthly_payment": "850",
+      "interest_rate": "4.25",
+      "appreciation_rate": "2",
+      "monthly_overpayment": 0,
+      "cost": 0
+    },
+    "result_data": null
+  }
+}
