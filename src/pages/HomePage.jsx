@@ -4,40 +4,7 @@ import Version from '../components/ui/Version';
 import { DateUtils } from '../utils/date-utils.js';
 import classes from './HomePage.module.css';
 
-function getCurrentPlan() {
-  try {
-    const storedUser = localStorage.getItem('user');
-    if (!storedUser) return null;
-    const user = JSON.parse(storedUser);
-    if (!user || typeof user !== 'object' || Array.isArray(user)) return null;
-    if (typeof user.scenario_name !== 'string' || !user.scenario_name) return null;
-    if (typeof user.startdate !== 'string' || !user.startdate) return null;
-
-    let totalMonths =
-      Number.isInteger(user.total_months) && user.total_months > 0 ? user.total_months : 0;
-    if (totalMonths === 0) {
-      const parsedMaxMonths = Number.parseInt(user.max_months, 10);
-      const parsedMaxYears = Number.parseInt(user.max_years, 10);
-      const maxMonths = Number.isFinite(parsedMaxMonths) ? parsedMaxMonths : 0;
-      const maxYears = Number.isFinite(parsedMaxYears) ? parsedMaxYears : 0;
-      totalMonths = Math.max(maxMonths, maxYears * 12);
-    }
-    if (!Number.isInteger(totalMonths) || totalMonths <= 0) return null;
-
-    const enddate = DateUtils().monthsFromDate(user.startdate, totalMonths);
-    const enddateInput = DateUtils().formatDateFromString(enddate);
-
-    return {
-      scenario_name: user.scenario_name,
-      startdate: user.startdate,
-      enddate: enddateInput,
-      totalMonths,
-    };
-  } catch {
-    return null;
-  }
-}
-
+const USER_STORAGE_KEY = 'user';
 const WELCOME_HEADING = 'Welcome to Finance Planner';
 const WELCOME_INTRO = 'Predict your finances based on your current balances, rate of savings, loans and mortgages.';
 
@@ -115,6 +82,47 @@ const ACTIONS = [
     ),
   },
 ];
+
+function parseNonNegativeInteger(value) {
+  if (typeof value === 'number') {
+    return Number.isSafeInteger(value) && value >= 0 ? value : 0;
+  }
+  if (typeof value !== 'string' || !/^\d+$/.test(value.trim())) return 0;
+
+  const parsedValue = Number(value.trim());
+  return Number.isSafeInteger(parsedValue) ? parsedValue : 0;
+}
+
+function getCurrentPlan() {
+  try {
+    const storedUser = localStorage.getItem(USER_STORAGE_KEY);
+    if (!storedUser) return null;
+    const user = JSON.parse(storedUser);
+    if (!user || typeof user !== 'object' || Array.isArray(user)) return null;
+    if (typeof user.scenario_name !== 'string' || !user.scenario_name) return null;
+    if (typeof user.startdate !== 'string' || !user.startdate) return null;
+
+    let totalMonths = Number.isSafeInteger(user.total_months) && user.total_months > 0 ? user.total_months : 0;
+    if (totalMonths === 0) {
+      const maxMonths = parseNonNegativeInteger(user.max_months);
+      const maxYears = parseNonNegativeInteger(user.max_years);
+      totalMonths = Math.max(maxMonths, maxYears * 12);
+    }
+    if (!Number.isSafeInteger(totalMonths) || totalMonths <= 0) return null;
+
+    const enddate = DateUtils().monthsFromDate(user.startdate, totalMonths);
+    const enddateInput = DateUtils().formatDateFromString(enddate);
+
+    return {
+      scenario_name: user.scenario_name,
+      startdate: user.startdate,
+      enddate: enddateInput,
+      totalMonths,
+    };
+  } catch {
+    return null;
+  }
+}
 
 function HomePage() {
   const currentPlan = getCurrentPlan();

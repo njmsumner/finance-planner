@@ -136,6 +136,24 @@ describe('HomePage', () => {
     ],
     ['missing start date', JSON.stringify({ scenario_name: 'Plan', total_months: 12 })],
     ['missing duration', JSON.stringify({ scenario_name: 'Plan', startdate: '2027-01-01' })],
+    [
+      'partially numeric duration',
+      JSON.stringify({
+        scenario_name: 'Plan',
+        startdate: '2027-01-01',
+        max_months: '12months',
+        max_years: 0,
+      }),
+    ],
+    [
+      'fractional duration',
+      JSON.stringify({
+        scenario_name: 'Plan',
+        startdate: '2027-01-01',
+        max_months: 0,
+        max_years: 1.5,
+      }),
+    ],
   ])('shows an onboarding prompt when plan data is malformed (%s)', (_label, storedUser) => {
     localStorage.setItem('user', storedUser);
 

@@ -17,3 +17,5 @@
 
 - Fixed `src/pages/HomePage.jsx` to derive the plan duration from `max_months` and `max_years` when the stored `total_months` is zero or otherwise invalid. Added a regression test for a saved 12-month plan with `total_months: 0`.
 - Validation: `npm test -- src/pages/HomePage.test.jsx` (15 tests passed); `npm test` (277 tests passed); `npm run build` succeeded.
+- Refined `src/pages/HomePage.jsx` by centralizing the storage key, extracting strict duration parsing, and rejecting malformed, fractional, or unsafe fallback durations.
+- Validation: `npm test -- --run src/pages/HomePage.test.jsx` (17 tests passed); `npm run build` succeeded.
