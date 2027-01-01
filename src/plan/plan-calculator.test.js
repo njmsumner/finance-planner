@@ -297,8 +297,20 @@ describe('saved-plan calculation API', () => {
   });
 
   it.each([
-    ['monetary', (plan) => { plan.account1.balance = 'not money'; }, /monetary and duration values/],
-    ['rate', (plan) => { plan.account1.interest_rate = 'not a rate'; }, /interest and appreciation rates/],
+    [
+      'monetary',
+      (plan) => {
+        plan.account1.balance = 'not money';
+      },
+      /monetary and duration values/,
+    ],
+    [
+      'rate',
+      (plan) => {
+        plan.account1.interest_rate = 'not a rate';
+      },
+      /interest and appreciation rates/,
+    ],
   ])('rejects non-numeric saved-plan %s values', (_field, updatePlan, expectedMessage) => {
     const plan = structuredClone(savedPlan);
     updatePlan(plan);
