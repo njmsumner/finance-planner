@@ -14,6 +14,7 @@ npm run dev
 ```
 
 Open the app at `http://localhost:5173/finance-planner/`.
+Run `npm run list:vite` in another terminal to list this project's Vite processes; pass `-- --kill` to stop all matches.
 
 ## Static files and production build
 
