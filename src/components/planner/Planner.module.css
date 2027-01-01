@@ -161,6 +161,54 @@
   cursor: pointer;
 }
 
+.fieldHelpContainer {
+  position: relative;
+}
+
+.inlineHelp {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin: 0.15rem 0 0.5rem;
+  color: #444;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.helpMarker {
+  display: inline-flex;
+  flex: 0 0 1rem;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.tooltipContent {
+  position: absolute;
+  z-index: 10;
+  inset-inline-end: 0;
+  top: 100%;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 2rem));
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #77002e;
+  border-radius: 4px;
+  background: #fff8d8;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+  color: #211d1f;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+}
+
 .form input[id=scenario_name] {
   font-family: 'Open Sans', sans-serif;
   font-size: 1.6rem;

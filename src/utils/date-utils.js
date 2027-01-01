@@ -34,7 +34,7 @@ export function DateUtils() {
       const result = new Date(
         targetMonth.getFullYear(),
         targetMonth.getMonth(),
-        Math.min(baseDate.getDate(), finalDayOfMonth)
+        Math.min(baseDate.getDate(), finalDayOfMonth),
       );
       return toLocale(result, this.locale);
     },

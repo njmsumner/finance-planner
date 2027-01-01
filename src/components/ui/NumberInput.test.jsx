@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import NumberInput from './NumberInput.jsx';
@@ -75,5 +76,34 @@ describe('NumberInput', () => {
 
     const input = screen.getByRole('textbox', { name: 'Account 2 balance' });
     expect(input.closest('label')).toHaveTextContent('Balance');
+  });
+
+  it('shows inline help and a focusable tooltip that Escape can dismiss', async () => {
+    const user = userEvent.setup();
+    const { container } = renderNumberInput({
+      id: 'account-1-balance',
+      ariaLabel: 'Account 1 balance',
+      helpText: 'Starting balance on the plan start date.',
+      tooltipText: 'This is before projected savings, interest, and scheduled events.',
+    });
+    const input = screen.getByRole('textbox', { name: 'Account 1 balance' });
+    const tooltip = container.querySelector('[role="tooltip"]');
+
+    expect(input).toHaveAttribute('aria-describedby', 'account-1-balance-help account-1-balance-tooltip');
+    expect(screen.getByText('Starting balance on the plan start date.')).toBeVisible();
+    expect(tooltip).not.toBeVisible();
+
+    await user.tab();
+    expect(input).toHaveFocus();
+    expect(tooltip).toBeVisible();
+
+    await user.keyboard('{Escape}');
+    expect(tooltip).not.toBeVisible();
+
+    input.blur();
+    await user.hover(input);
+    expect(tooltip).toBeVisible();
+    await user.unhover(input);
+    expect(tooltip).not.toBeVisible();
   });
 });

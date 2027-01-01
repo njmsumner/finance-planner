@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { forwardRef, useState } from 'react';
 import classes from '../planner/Planner.module.css';
 
 const EMPTY_VALUE = '';
@@ -12,6 +12,55 @@ const COMMA_PATTERN = /,/g;
 const INVALID_CURRENCY_CHARACTER_PATTERN = /[^\d.]/g;
 const EXTRA_DECIMAL_PATTERN = /\./g;
 const WHOLE_NUMBER_GROUP_PATTERN = /\B(?=(\d{3})+(?!\d))/g;
+
+export function FieldHelp({ id, helpText, tooltipText, children }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const helpEnabled = Boolean(id && helpText && tooltipText);
+
+  function handleMouseLeave(event) {
+    setIsHovered(false);
+    if (!event.currentTarget.contains(document.activeElement)) setIsOpen(false);
+  }
+
+  return (
+    <div
+      className={[classes.form_item, helpEnabled && classes.fieldHelpContainer].filter(Boolean).join(' ')}
+      onFocusCapture={() => helpEnabled && setIsOpen(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget) && !isHovered) setIsOpen(false);
+      }}
+      onMouseEnter={() => {
+        if (helpEnabled) {
+          setIsHovered(true);
+          setIsOpen(true);
+        }
+      }}
+      onMouseLeave={handleMouseLeave}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && isOpen) {
+          event.stopPropagation();
+          setIsOpen(false);
+        }
+      }}
+    >
+      {children}
+      {helpEnabled && (
+        <>
+          <div id={`${id}-help`} className={classes.inlineHelp}>
+            <span className={classes.helpMarker} aria-hidden="true">
+              i
+            </span>
+            {helpText}
+          </div>
+          <span id={`${id}-tooltip`} className={classes.tooltipContent} role="tooltip" hidden={!isOpen}>
+            {tooltipText}
+          </span>
+        </>
+      )}
+    </div>
+  );
+}
 
 function formatCurrencyInput(value, blur = false) {
   if (value == null || value === EMPTY_VALUE) return EMPTY_VALUE;
@@ -60,6 +109,8 @@ const NumberInput = forwardRef(function NumberInput(
     inputChangeHandler,
     id,
     innerRef,
+    helpText,
+    tooltipText,
   },
   forwardedRef,
 ) {
@@ -82,26 +133,35 @@ const NumberInput = forwardRef(function NumberInput(
     if (typeof inputChangeHandler === 'function') inputChangeHandler(dataId, formatted);
   }
 
+  const helpEnabled = Boolean(id && helpText && tooltipText);
+
   return (
-    <div className={classes.form_item} data-help={dataHelp}>
-      <label>
-        <span>{title}</span>: &nbsp;
-        <input
-          id={id}
-          aria-label={ariaLabel}
-          ref={setInputRef}
-          type="text"
-          data-id={dataId}
-          data-type="currency"
-          data-title={title}
-          value={val ?? ''}
-          placeholder=""
-          required={required}
-          onChange={(event) => handleValueChange(event)}
-          onBlur={(event) => handleValueChange(event, true)}
-        />
-      </label>
-    </div>
+    <FieldHelp
+      id={id}
+      helpText={helpEnabled ? helpText : undefined}
+      tooltipText={helpEnabled ? tooltipText : undefined}
+    >
+      <div data-help={dataHelp}>
+        <label>
+          <span>{title}</span>: &nbsp;
+          <input
+            id={id}
+            aria-label={ariaLabel}
+            aria-describedby={helpEnabled ? `${id}-help ${id}-tooltip` : undefined}
+            ref={setInputRef}
+            type="text"
+            data-id={dataId}
+            data-type="currency"
+            data-title={title}
+            value={val ?? ''}
+            placeholder=""
+            required={required}
+            onChange={(event) => handleValueChange(event)}
+            onBlur={(event) => handleValueChange(event, true)}
+          />
+        </label>
+      </div>
+    </FieldHelp>
   );
 });
 

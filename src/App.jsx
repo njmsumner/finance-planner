@@ -18,6 +18,11 @@ const ROUTE_PATHS = {
   FALLBACK: '*',
 };
 
+/**
+ * Top-level application shell. It accepts no props and renders the route table
+ * inside the shared layout.
+ * @returns {JSX.Element} The application layout and configured routes.
+ */
 function App() {
   return (
     <Layout>

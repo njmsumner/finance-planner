@@ -1,5 +1,5 @@
 import React from 'react';
-import NumberInput from '../ui/NumberInput';
+import NumberInput, { FieldHelp } from '../ui/NumberInput';
 import classes from './Planner.module.css';
 
 const ACCOUNT_ID_PREFIX = 'account';
@@ -121,29 +121,41 @@ class Account extends React.Component {
 
         <NumberInput
           data-id="balance"
+          id={`${this.accountId}-balance`}
           title="Balance"
           ariaLabel={`Account ${this.props.num} balance`}
+          helpText="Balance on the plan start date."
+          tooltipText="Starting cash in this account before projected savings, interest, and scheduled events."
           required="required"
           inputChangeHandler={this.inputChangeHandler}
           val={this.state.balance}
         />
         <NumberInput
           data-id="save_rate"
+          id={`${this.accountId}-save_rate`}
           title="Save Rate"
           ariaLabel={`Account ${this.props.num} save rate`}
+          helpText="Amount added to this account each month."
+          tooltipText="Enter 0 if you do not plan to make regular monthly contributions to this account."
           required="required"
           inputChangeHandler={this.inputChangeHandler}
           val={this.state.save_rate}
         />
 
-        <div className={classes.form_item}>
+        <FieldHelp
+          id={`${this.accountId}-interest_rate`}
+          helpText="Annual interest rate for this account."
+          tooltipText="Leave at 0 for accounts that do not earn interest; the annual rate is used in the monthly projection."
+        >
           <label>
             {' '}
             Interest Rate: &nbsp;
             <input
+              id={`${this.accountId}-interest_rate`}
               type="number"
               data-id="interest_rate"
               aria-label={`Account ${this.props.num} interest rate`}
+              aria-describedby={`${this.accountId}-interest_rate-help ${this.accountId}-interest_rate-tooltip`}
               required="required"
               min="0"
               max="100"
@@ -153,7 +165,7 @@ class Account extends React.Component {
               value={this.state.interest_rate}
             />
           </label>
-        </div>
+        </FieldHelp>
       </div>
     );
   }

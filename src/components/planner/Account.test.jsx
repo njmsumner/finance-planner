@@ -56,4 +56,22 @@ describe('Account', () => {
     expect(screen.getByRole('textbox', { name: 'Account 1 save rate' })).toHaveValue('0');
     expect(screen.getByRole('spinbutton', { name: 'Account 1 interest rate' })).toHaveValue(4.5);
   });
+
+  it('explains the starting balance, monthly saving, and interest assumptions', () => {
+    renderAccount();
+
+    const balance = screen.getByRole('textbox', { name: 'Account 1 balance' });
+    const saveRate = screen.getByRole('textbox', { name: 'Account 1 save rate' });
+    const interestRate = screen.getByRole('spinbutton', { name: 'Account 1 interest rate' });
+
+    expect(balance).toHaveAttribute('aria-describedby', 'account1-balance-help account1-balance-tooltip');
+    expect(saveRate).toHaveAttribute('aria-describedby', 'account1-save_rate-help account1-save_rate-tooltip');
+    expect(interestRate).toHaveAttribute(
+      'aria-describedby',
+      'account1-interest_rate-help account1-interest_rate-tooltip',
+    );
+    expect(screen.getByText('Balance on the plan start date.')).toBeVisible();
+    expect(screen.getByText('Amount added to this account each month.')).toBeVisible();
+    expect(screen.getByText('Annual interest rate for this account.')).toBeVisible();
+  });
 });
