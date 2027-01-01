@@ -29,12 +29,7 @@ async function runDocumentedScript(script) {
     table: (...args) => logCalls.push(args),
   };
 
-  await new AsyncFunction(
-    'location',
-    'console',
-    'importHelper',
-    runnableScript,
-  )(
+  await new AsyncFunction('location', 'console', 'importHelper', runnableScript)(
     { reload: () => reloads.push(true) },
     consoleStub,
     async () => ({ setupDemoPlan, resetPlannerState, readPlannerState }),

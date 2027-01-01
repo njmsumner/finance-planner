@@ -9,6 +9,8 @@
     "build": "vite build",
     "build:help": "node scripts/build-help.mjs",
     "prebuild": "npm run build:help",
+    "postbuild": "node scripts/create-pages-fallback.mjs",
+    "check:pages-build": "node scripts/check-pages-build.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",

@@ -43,10 +43,13 @@
 }
 
 .form label {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
   font-weight: 600;
   margin-bottom: 0.4rem;
-  width: 90%;
+  width: 100%;
 }
 
 .form li {
@@ -56,7 +59,7 @@
 .form li,
 .form_item {
   text-align: right;
-  width: 99%;
+  width: 100%;
 }
 
 .form input,
@@ -67,13 +70,11 @@
 
 .form input[type=number] {
   width: 75px;
-  margin-right: 85px;
 }
 
 .form input[type=checkbox] {
   width: 24px;
   margin: 0px;
-  margin-right: 136px;
 
   -ms-transform: scale(1.5); /* IE */
   -moz-transform: scale(1.5); /* FF */
@@ -84,12 +85,10 @@
 
 .form input[data-type=currency] {
   width: 100px;
-  margin-right: 60px;
 }
 
 .form input[data-type=info] {
   width: 75px;
-  margin-right: 85px;
   border: none;
   background: none;
 }
@@ -192,4 +191,42 @@ div.msgIcon {
   float: left;
   margin: 1px;
   margin-right: 6px;
+}
+
+@media (max-width: 600px) {
+  .form :global(div.panel) {
+    float: none;
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .form li,
+  .form_item {
+    text-align: left;
+    width: 100%;
+  }
+
+  .form label {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    text-align: left;
+    width: 100%;
+  }
+
+  .form input,
+  .form select,
+  .form textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .form input.wide,
+  .form textarea.wide {
+    width: 100%;
+  }
+
+  .form input[id=scenario_name] {
+    font-size: 1.3rem;
+    max-width: 100%;
+  }
 }
