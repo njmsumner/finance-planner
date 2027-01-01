@@ -6,7 +6,7 @@ import {
   readPlannerState,
   resetPlannerState,
   setupDemoPlan,
-} from '../../e2e/browser-automation-state.js';
+} from '../../../e2e/browser-automation-state.js';
 
 const browserAutomationDocs = readFileSync(resolve(process.cwd(), 'docs/browser-automation.md'), 'utf8');
 

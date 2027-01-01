@@ -1,55 +1,99 @@
+const SCROLL_WIDTH = 24;
+const POPUP_ELEMENT_ID = 'popup';
+const POPUP_TITLE_ID = 'popup_title';
+const POPUP_CONTENT_ID = 'popup_content';
+const DATA_HREF_ATTRIBUTE = 'data-href';
+const HREF_PREFIX = '#';
+const HELP_BASE_PATH = `${import.meta.env.BASE_URL}html/help/`;
+
 export function PopupUtils() {
   const popupUtils = {
-    SCROLL_WIDTH: 24,
+    // Constants
+    SCROLL_WIDTH,
+
+    // State
     contents: '',
     categories: {},
     titles: { contents: 'Contents' },
 
-    openPopup: function (id) {
-      const popup = document.getElementById('popup');
+    // Current opener reference
+    currentOpener: null,
 
+    openPopup(id) {
+      if (!id || typeof id !== 'string') {
+        console.warn('openPopup called with invalid id');
+        return;
+      }
+
+      const popup = document.getElementById(POPUP_ELEMENT_ID);
       if (!popup) {
         console.warn('Popup does not exist');
         return;
       }
 
-      this.currentOpener = document.activeElement;
+      // Store the element that triggered the popup
+      this.currentOpener = document.activeElement || null;
+
+      // Position and size
       popup.style.top = '4px';
       popup.style.left = '4px';
-      popup.style.width = window.innerWidth - PopupUtils().SCROLL_WIDTH + 'px';
-      popup.style.height = window.innerHeight - PopupUtils().SCROLL_WIDTH + 'px';
+      popup.style.width = `${window.innerWidth - this.SCROLL_WIDTH}px`;
+      popup.style.height = `${window.innerHeight - this.SCROLL_WIDTH}px`;
 
       this.getHtml(id, true);
     },
 
-    handleErrors: function (response) {
+    handleErrors(response) {
+      if (!response || typeof response.ok !== 'boolean') {
+        console.warn('Invalid response object', response);
+        throw new Error('Invalid network response');
+      }
       if (!response.ok) {
-        throw Error(response.statusText);
+        throw new Error(response.statusText);
       }
       return response;
     },
 
-    getHtml: function (id, display) {
+    getHtml(id, display) {
+      if (typeof id !== 'string') {
+        console.warn('getHtml called with invalid id');
+        return;
+      }
+      // Ensure categories are loaded before fetching non-content pages
       if (id !== 'contents' && this.contents === '') {
-        this.getHtml('contents', false); // to load the categories
+        this.getHtml('contents', false);
       }
 
-      const fileName = `${import.meta.env.BASE_URL}html/help/${id}.html`;
+      const fileName = `${HELP_BASE_PATH}${id}.html`;
       fetch(fileName)
         .then(this.handleErrors)
-        .then((responseText) => responseText.text())
-        .then((html) => this.loadHtml(id, html, display));
+        .then((response) => response.text())
+        .then((html) => this.loadHtml(id, html, display))
+        .catch((err) => {
+          console.warn('Failed to load help content:', err);
+        });
     },
 
-    loadHtml: function (id, html, display) {
-      const popup_title = document.getElementById('popup_title');
-      const popup_content = document.getElementById('popup_content');
+    loadHtml(id, html, display) {
+      if (!html || typeof html !== 'string') {
+        console.warn('loadHtml received invalid html');
+        return;
+      }
+
+      const popupTitle = document.getElementById(POPUP_TITLE_ID);
+      const popupContent = document.getElementById(POPUP_CONTENT_ID);
+      if (!popupTitle || !popupContent) {
+        console.warn('Popup title/content elements missing');
+        return;
+      }
 
       let body = this.getBody(html);
-      if (!body) return;
+      if (!body) {
+        return;
+      }
 
       body = body.trim();
-      if (body.indexOf('<noscript>') > -1) {
+      if (body.includes('<noscript>')) {
         body = '<h3>File not found</h3>';
       }
 
@@ -58,103 +102,133 @@ export function PopupUtils() {
         this.loadCategories(body);
       }
 
-      if (!display) return;
+      if (!display) {
+        return;
+      }
 
-      // create breadcrumbs
+      // Create breadcrumbs
       const breadcrumbs = this.getBreadcrumbs(id);
       let breadcrumbHtml = breadcrumbs.join(' | ');
-      breadcrumbHtml = '<p><a href="#" data-href="contents">Contents</a>' + breadcrumbHtml + '</p><hr>';
+      breadcrumbHtml = `<p><a href="#" ${DATA_HREF_ATTRIBUTE}="contents">Contents</a>${breadcrumbHtml}</p><hr>`;
 
-      popup_title.innerHTML = 'Help';
-      popup_content.innerHTML = breadcrumbHtml + body;
+      popupTitle.innerHTML = 'Help';
+      popupContent.innerHTML = breadcrumbHtml + body;
 
       this.addEventToLinks();
       window.dispatchEvent(
         new CustomEvent('planner:help-popup-open', {
-          detail: { opener: this.currentOpener, title: 'Help', content: popup_content.innerHTML },
+          detail: {
+            opener: this.currentOpener,
+            title: 'Help',
+            content: popupContent.innerHTML,
+          },
         }),
       );
     },
 
-    getBreadcrumbs: function (id) {
+    getBreadcrumbs(id) {
       const breadcrumbs = [''];
-
       if (id !== 'contents') {
-        if (this.categories[id] !== '') {
-          const cat = this.categories[id];
+        const cat = this.categories[id];
+        if (cat) {
           const txt = this.titles[cat];
           if (!txt) {
-            console.warn('txt not found ' + id + ' - ' + cat);
+            console.warn(`txt not found ${id} - ${cat}`);
           }
-          const link = '<a href="#" data-href="' + cat + '">' + this.titles[cat] + '</a>';
+          const link = `<a href="#" ${DATA_HREF_ATTRIBUTE}="${cat}">${txt}</a>`;
           breadcrumbs.push(link);
         }
       }
       return breadcrumbs;
     },
 
-    loadCategories: function (html) {
+    loadCategories(html) {
+      if (!html || typeof html !== 'string') {
+        console.warn('loadCategories received invalid html');
+        return;
+      }
       const parser = new DOMParser();
       const doc = parser.parseFromString(html, 'text/html');
       const list = doc.querySelectorAll('a');
 
       list.forEach((item) => {
         let id = item.getAttribute('href');
-        id = id.replace('#', '');
-        id = id.replace('.html', '');
+        if (!id) return;
+        id = id.replace('#', '').replace('.html', '');
 
         this.titles[id] = item.innerHTML;
 
-        let parentUL = item.parentElement.parentElement;
-        if (parentUL.nodeName === 'UL') {
+        const parentUL = item.parentElement?.parentElement;
+        if (parentUL && parentUL.nodeName === 'UL') {
           const cat = parentUL.dataset.category;
           this.categories[id] = cat;
         }
       });
     },
 
-    getBody: function (html) {
+    getBody(html) {
+      if (!html || typeof html !== 'string') {
+        console.warn('getBody received invalid html');
+        return null;
+      }
       const parser = new DOMParser();
       const doc = parser.parseFromString(html, 'text/html');
-      let docBody = doc.querySelector('body');
+      const docBody = doc.querySelector('body');
+      if (!docBody) {
+        console.warn('No <body> element found in help HTML');
+        return null;
+      }
 
       this.addDataToLinks(docBody);
-
       return docBody.innerHTML;
     },
 
-    addDataToLinks: function (doc) {
-      let links = doc.querySelectorAll('a');
+    addDataToLinks(doc) {
+      if (!doc) {
+        console.warn('addDataToLinks received null doc');
+        return;
+      }
+      const links = doc.querySelectorAll('a');
       links.forEach((link) => {
-        let href = link.getAttribute('href');
-        if (href && href.indexOf('#') === -1) {
-          link.setAttribute('data-href', href.replace('.html', ''));
-          link.setAttribute('href', '#' + href);
+        const href = link.getAttribute('href');
+        if (href && !href.includes('#')) {
+          link.setAttribute(DATA_HREF_ATTRIBUTE, href.replace('.html', ''));
+          link.setAttribute('href', `${HREF_PREFIX}${href}`);
         }
       });
     },
 
-    addEventToLinks: function () {
-      let links = document.querySelectorAll('a[data-href]');
+    addEventToLinks() {
+      const links = document.querySelectorAll(`a[${DATA_HREF_ATTRIBUTE}]`);
       links.forEach((link) => {
         link.onclick = this.clickLink;
       });
 
-      let anchors = document.querySelectorAll('a[href="#popup_top"]');
+      const anchors = document.querySelectorAll(`a[href="${HREF_PREFIX}popup_top"]`);
       anchors.forEach((anchor) => {
         anchor.onclick = this.goTop;
       });
     },
 
-    goTop: function () {
-      let popup_content = document.getElementById('popup_content');
-      popup_content.scrollTop = 0;
+    goTop() {
+      const popupContent = document.getElementById(POPUP_CONTENT_ID);
+      if (popupContent) {
+        popupContent.scrollTop = 0;
+      }
     },
 
-    clickLink: function (e) {
+    clickLink(e) {
+      if (!e || !e.preventDefault) {
+        console.warn('clickLink received invalid event');
+        return;
+      }
       e.preventDefault();
 
-      let id = e.target.dataset.href;
+      const target = e.target.closest(`[${DATA_HREF_ATTRIBUTE}]`);
+      if (!target) {
+        return;
+      }
+      const id = target.dataset.href;
       if (!id) return;
 
       popupUtils.getHtml(id, true);
