@@ -2,6 +2,7 @@ import React from 'react';
 import { DateUtils } from '../../utils/date-utils.js';
 import { PlannerUtils } from '../../utils/planner-utils.js';
 import { clearSavedPlans } from '../../utils/storage.js';
+import { requestConfirmation } from '../../utils/confirmation.js';
 import { Utils } from '../../utils/utils.js';
 import classes from './Planner.module.css';
 
@@ -255,14 +256,19 @@ class Scenarios extends React.Component {
     );
   };
 
-  removeAll = () => {
-    if (!window.confirm('Delete All Plans?')) return;
+  removeAll = async () => {
+    const confirmed = await requestConfirmation({
+      title: 'Delete all saved plans?',
+      message: 'This will permanently delete every saved plan.',
+      confirmLabel: 'Delete all plans',
+    });
+    if (!confirmed) return;
 
     clearSavedPlans();
     this.setState({ plans: [] });
   };
 
-  removePlan = (e) => {
+  removePlan = async (e) => {
     const key = e.currentTarget.dataset.id;
 
     const objs = [];
@@ -276,7 +282,12 @@ class Scenarios extends React.Component {
       }
     }
 
-    if (!window.confirm('Delete Plan: ' + scenario_name + '?')) return;
+    const confirmed = await requestConfirmation({
+      title: 'Delete saved plan?',
+      message: `Permanently delete “${scenario_name}”?`,
+      confirmLabel: 'Delete plan',
+    });
+    if (!confirmed) return;
 
     this.setState({ plans: objs });
 

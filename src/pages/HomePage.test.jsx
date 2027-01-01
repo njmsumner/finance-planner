@@ -103,6 +103,24 @@ describe('HomePage', () => {
     expect(screen.getByText(/Planning horizon for/)).toHaveTextContent('12 months');
   });
 
+  it('derives total_months from max_months when the stored total_months is zero', () => {
+    localStorage.setItem(
+      'user',
+      JSON.stringify({
+        scenario_name: 'Saved plan',
+        startdate: '2027-01-01',
+        max_months: 12,
+        max_years: 0,
+        total_months: 0,
+      }),
+    );
+
+    renderHomePage();
+
+    expect(screen.getByText(/Planning horizon for/)).toHaveTextContent('12 months');
+    expect(screen.getByRole('heading', { name: 'Continue planning' })).toBeInTheDocument();
+  });
+
   it.each([
     ['invalid JSON', '{invalid'],
     ['non-object JSON', '42'],

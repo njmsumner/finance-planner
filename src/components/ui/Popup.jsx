@@ -1,83 +1,125 @@
 import { useEffect, useRef } from 'react';
 import classes from './Popup.module.css';
 
-const POPUP_ID = 'popup';
-const POPUP_BAR_ID = 'popup_bar';
-const POPUP_TITLE_ID = 'popup_title';
-const POPUP_CONTENT_ID = 'popup_content';
-const CLOSE_BUTTON_ID = 'btn_close';
 const ESCAPE_KEY = 'Escape';
-const DISPLAY_NONE = 'none';
-const POSITION_ABSOLUTE = 'absolute';
+const OPEN_EVENT = 'planner:help-popup-open';
 
 function Popup({ title }) {
   const popupRef = useRef(null);
-  const barRef = useRef(null);
   const titleRef = useRef(null);
   const contentRef = useRef(null);
   const closeButtonRef = useRef(null);
-  const offsetRef = useRef({ x: 0, y: 0 });
+  const openerRef = useRef(null);
+  const dragStateRef = useRef({ isDragging: false, startX: 0, startY: 0 });
 
   useEffect(() => {
     const popup = popupRef.current;
-    const bar = barRef.current;
-    const popupTitle = titleRef.current;
-    const content = contentRef.current;
+    const titleElement = titleRef.current;
+    const contentElement = contentRef.current;
     const closeButton = closeButtonRef.current;
-    if (!popup || !bar || !popupTitle || !content || !closeButton) return undefined;
+    if (!popup || !titleElement || !contentElement || !closeButton) return undefined;
 
-    function closePopup() {
-      popup.style.display = DISPLAY_NONE;
-      popupTitle.textContent = '';
-      content.textContent = '';
+    function finishClose() {
+      titleElement.textContent = '';
+      contentElement.textContent = '';
+      const opener = openerRef.current;
+      openerRef.current = null;
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
     }
 
-    function startDrag(event) {
-      if (!Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
+    function closePopup() {
+      if (popup.open && typeof popup.close === 'function') popup.close();
+      else popup.removeAttribute('open');
+      finishClose();
+    }
 
-      offsetRef.current = {
-        x: event.clientX - popup.offsetLeft,
-        y: event.clientY - popup.offsetTop,
+    function openPopup(event) {
+      const { opener, title: popupTitle, content } = event.detail ?? {};
+      if (!popup.open) openerRef.current = opener instanceof HTMLElement ? opener : document.activeElement;
+      titleElement.textContent = popupTitle || title;
+      contentElement.innerHTML = typeof content === 'string' ? content : '';
+      if (!popup.open) {
+        if (typeof popup.showModal === 'function') popup.showModal();
+        else popup.setAttribute('open', '');
+      }
+      closeButton.focus();
+    }
+
+    function cancelPopup(event) {
+      event.preventDefault();
+      closePopup();
+    }
+
+    function onClose() {
+      finishClose();
+    }
+
+    function startDragging(event) {
+      if (!Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
+      dragStateRef.current = {
+        isDragging: true,
+        startX: event.clientX - popup.offsetLeft,
+        startY: event.clientY - popup.offsetTop,
       };
     }
 
     function movePopup(event) {
-      if (event.buttons !== 1 || !Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
-
-      popup.style.position = POSITION_ABSOLUTE;
-      popup.style.left = `${event.clientX - offsetRef.current.x}px`;
-      popup.style.top = `${event.clientY - offsetRef.current.y}px`;
+      const { isDragging, startX, startY } = dragStateRef.current;
+      if (!isDragging || event.buttons !== 1) return;
+      if (!Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
+      popup.style.position = 'absolute';
+      popup.style.left = `${event.clientX - startX}px`;
+      popup.style.top = `${event.clientY - startY}px`;
     }
 
-    function closeOnEscape(event) {
-      if (event.key === ESCAPE_KEY && popup.style.display !== DISPLAY_NONE) closePopup();
+    function stopDragging() {
+      dragStateRef.current.isDragging = false;
     }
 
-    bar.addEventListener('mousedown', startDrag);
+    window.addEventListener(OPEN_EVENT, openPopup);
     window.addEventListener('mousemove', movePopup);
+    window.addEventListener('mouseup', stopDragging);
+    popup.addEventListener('cancel', cancelPopup);
+    popup.addEventListener('close', onClose);
     closeButton.addEventListener('click', closePopup);
-    window.addEventListener('keydown', closeOnEscape);
+    popup.querySelector('#popup_bar')?.addEventListener('mousedown', startDragging);
 
     return () => {
-      bar.removeEventListener('mousedown', startDrag);
+      window.removeEventListener(OPEN_EVENT, openPopup);
       window.removeEventListener('mousemove', movePopup);
+      window.removeEventListener('mouseup', stopDragging);
+      popup.removeEventListener('cancel', cancelPopup);
+      popup.removeEventListener('close', onClose);
       closeButton.removeEventListener('click', closePopup);
-      window.removeEventListener('keydown', closeOnEscape);
+      popup.querySelector('#popup_bar')?.removeEventListener('mousedown', startDragging);
     };
-  }, []);
+  }, [title]);
 
   return (
-    <div ref={popupRef} className={classes.popup} id={POPUP_ID} role="dialog" aria-labelledby={POPUP_TITLE_ID}>
-      <div ref={barRef} id={POPUP_BAR_ID} className={classes.popup_bar}>
-        <span ref={titleRef} id={POPUP_TITLE_ID}>
+    <dialog
+      ref={popupRef}
+      className={classes.popup}
+      id="popup"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="popup_title"
+      onKeyDown={(event) => {
+        if (event.key === ESCAPE_KEY) {
+          event.preventDefault();
+          event.currentTarget.dispatchEvent(new Event('cancel', { cancelable: true }));
+        }
+      }}
+    >
+      <div className={classes.popup_bar} id="popup_bar">
+        <span id="popup_title" ref={titleRef}>
           {title}
         </span>
-        <button ref={closeButtonRef} id={CLOSE_BUTTON_ID} className={classes.btn_close} type="button">
+        <button className={classes.btn_close} id="btn_close" ref={closeButtonRef} type="button" aria-label="Close help">
           Close
         </button>
       </div>
-      <div ref={contentRef} className={classes.popup_content} id={POPUP_CONTENT_ID} />
-    </div>
+      <div className={classes.popup_content} id="popup_content" ref={contentRef} />
+    </dialog>
   );
 }
 

@@ -12,3 +12,8 @@
 
 - Refined `src/cli/plan-api.py` by separating field-path parsing and CSV serialization, reusing validated paths, and validating selected CSV rows before field extraction.
 - Validation: `python -m unittest discover -s tests/cli -v` (21 tests passed).
+
+## 2027-01-01
+
+- Fixed `src/pages/HomePage.jsx` to derive the plan duration from `max_months` and `max_years` when the stored `total_months` is zero or otherwise invalid. Added a regression test for a saved 12-month plan with `total_months: 0`.
+- Validation: `npm test -- src/pages/HomePage.test.jsx` (15 tests passed); `npm test` (277 tests passed); `npm run build` succeeded.

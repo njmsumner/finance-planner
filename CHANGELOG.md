@@ -15,8 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   calculators, including a one-time migration for previously blank inputs.
 - Added a grouped Quick Add menu for creating account, property, and target
   events with the event type preselected.
-- Replaced the homepage instruction list with a four-step guide and planner
-  link covering financial setup, events, reports, exports, and saved-plan comparisons.
+- Added homepage action cards for Planner, Events, Results, Plans, and Tools,
+  plus the current plan horizon and a Continue planning link when a valid plan
+  is available.
+- Added accessible confirmation dialogs for deleting saved plans, events,
+  accounts, loans, and properties.
 - Added a preview-first saved-plan import flow with sample JSON and validation
   for plan names, duplicates, and existing saved-plan keys.
 - Added a standalone single-plan calculation API shared by the planner UI and
@@ -36,8 +39,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Improved validation and recovery for saved planner data, accounts, loans,
   properties, events, plans, and calculator inputs.
-- Scoped popup interactions to their own elements and improved handling of
-  currency input, report URLs, and import or fetch errors.
+- Converted the help popup to a modal dialog with keyboard dismissal and focus
+  restoration. Improved handling of currency input, report URLs, and import or
+  fetch errors.
 - Expanded regression coverage for malformed data, invalid inputs, and date
   boundaries.
 
@@ -46,6 +50,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Corrected Target Total events to check current net worth, including property equity
   and loan balances, rather than account balances alone.
 - Corrected month-offset handling for invalid dates and non-integer values.
+- Kept the current plan horizon visible when saved `total_months` is zero or
+  invalid by deriving it from the configured month and year limits.
 - Prevented invalid or incomplete saved data from disrupting planner and
   calculator workflows.
 - Showed account-removal validation inline when deleting the last account or

@@ -4,6 +4,7 @@ import { calculatePlanWithDetails } from '../../plan/plan-calculator.js';
 import { DateUtils } from '../../utils/date-utils.js';
 import { PlannerUtils } from '../../utils/planner-utils.js';
 import { PopupUtils } from '../../utils/popup-utils.js';
+import { requestConfirmation } from '../../utils/confirmation.js';
 import { createResultsExport } from '../../utils/results-export.js';
 import { Utils } from '../../utils/utils.js';
 import Card from '../ui/Card';
@@ -360,8 +361,14 @@ class PlannerForm extends React.Component {
     );
   };
 
-  removeItem = (itemsList, itemType, key) => {
-    if (!window.confirm('Delete ' + Utils().toTitleCase(itemType) + '?')) return;
+  removeItem = async (itemsList, itemType, key) => {
+    const entityName = Utils().toTitleCase(itemType);
+    const confirmed = await requestConfirmation({
+      title: `Delete ${entityName.toLowerCase()}?`,
+      message: `Permanently delete this ${entityName.toLowerCase()}?`,
+      confirmLabel: `Delete ${entityName.toLowerCase()}`,
+    });
+    if (!confirmed) return;
 
     // delete stored
     PlannerUtils().deleteStorageItem(itemType + key);

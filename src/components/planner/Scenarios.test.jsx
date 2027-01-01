@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { DateUtils } from '../../utils/date-utils.js';
+import ConfirmationDialog from '../ui/ConfirmationDialog.jsx';
 import Scenarios from './Scenarios.jsx';
 
 const savedPlan = {
@@ -38,18 +39,25 @@ beforeEach(() => {
 });
 
 describe('Saved plans', () => {
-  it('clears saved plans without erasing current plan or calculator data', async () => {
+  it('clears saved plans only after an explicit accessible confirmation', async () => {
     const user = userEvent.setup();
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
     render(
       <main>
         <Scenarios />
+        <ConfirmationDialog />
         <div id="statusbar" />
       </main>,
     );
 
     expect(await screen.findByText('Saved plan')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Clear' }));
+
+    const dialog = await screen.findByRole('dialog', { name: 'Delete all saved plans?' });
+    expect(dialog).toHaveTextContent('This will permanently delete every saved plan.');
+    expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus();
+    expect(localStorage.getItem('cfg_SavedPlan')).not.toBeNull();
+
+    await user.click(screen.getByRole('button', { name: 'Delete all plans' }));
 
     expect(localStorage.getItem('cfg_SavedPlan')).toBeNull();
     expect(localStorage.getItem('user')).toBe('{"scenario_name":"Current plan"}');

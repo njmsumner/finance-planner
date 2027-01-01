@@ -13,14 +13,11 @@ export function PopupUtils() {
         return;
       }
 
-      if (popup.style.display !== 'block') {
-        // reset div position
-        popup.style.top = '4px';
-        popup.style.left = '4px';
-        popup.style.width = window.innerWidth - PopupUtils().SCROLL_WIDTH + 'px';
-        popup.style.height = window.innerHeight - PopupUtils().SCROLL_WIDTH + 'px';
-        popup.style.display = 'block';
-      }
+      this.currentOpener = document.activeElement;
+      popup.style.top = '4px';
+      popup.style.left = '4px';
+      popup.style.width = window.innerWidth - PopupUtils().SCROLL_WIDTH + 'px';
+      popup.style.height = window.innerHeight - PopupUtils().SCROLL_WIDTH + 'px';
 
       this.getHtml(id, true);
     },
@@ -72,6 +69,11 @@ export function PopupUtils() {
       popup_content.innerHTML = breadcrumbHtml + body;
 
       this.addEventToLinks();
+      window.dispatchEvent(
+        new CustomEvent('planner:help-popup-open', {
+          detail: { opener: this.currentOpener, title: 'Help', content: popup_content.innerHTML },
+        }),
+      );
     },
 
     getBreadcrumbs: function (id) {

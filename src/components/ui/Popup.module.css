@@ -1,8 +1,8 @@
 .popup {
   background-color: white;
-  display: none;
-  position: absolute;
-  top: 0px;
+  position: fixed;
+  top: 4px;
+  left: 4px;
   z-index: 9999;
   box-shadow: 6px 6px 5px #888888;
   border-radius: 6px;

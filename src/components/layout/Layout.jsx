@@ -1,3 +1,4 @@
+import ConfirmationDialog from '../ui/ConfirmationDialog';
 import Popup from '../ui/Popup';
 import classes from './Layout.module.css';
 import MainNavigation from './MainNavigation';
@@ -10,6 +11,7 @@ function Layout({ children = null }) {
       <MainNavigation />
       <main className={classes.main}>{children}</main>
       <Popup title={POPUP_TITLE} />
+      <ConfirmationDialog />
     </div>
   );
 }

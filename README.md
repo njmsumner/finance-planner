@@ -42,6 +42,7 @@ The Python unittest exercises the Python CLI wrapper and Node plan bridge; it re
 
 ## Main workflows
 
+- Review the current plan horizon on the homepage and use its cards to open Planner, Events, Results, Plans, or Tools.
 - Enter accounts, loans and property in the Planner.
 - Schedule account, property and target events; use Quick Add to start an event with its type selected.
 - Calculate monthly results, inspect detailed rows, and export CSV, HTML, or structured JSON.

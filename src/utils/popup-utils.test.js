@@ -25,7 +25,6 @@ describe('PopupUtils', () => {
     const pu = PopupUtils();
     const mockGetHtml = vi.spyOn(pu, 'getHtml').mockImplementation(() => {});
     pu.openPopup('foo');
-    expect(popup.style.display).toBe('block');
     expect(popup.style.top).toBe('4px');
     expect(popup.style.left).toBe('4px');
     expect(popup.style.width).toBe(String(window.innerWidth - pu.SCROLL_WIDTH) + 'px');

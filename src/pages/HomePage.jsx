@@ -13,12 +13,13 @@ function getCurrentPlan() {
     if (typeof user.scenario_name !== 'string' || !user.scenario_name) return null;
     if (typeof user.startdate !== 'string' || !user.startdate) return null;
 
-    let totalMonths = 0;
-    if (typeof user.total_months === 'number' && Number.isFinite(user.total_months)) {
-      totalMonths = user.total_months;
-    } else {
-      const maxMonths = Number.parseInt(user.max_months, 10);
-      const maxYears = Number.parseInt(user.max_years, 10);
+    let totalMonths =
+      Number.isInteger(user.total_months) && user.total_months > 0 ? user.total_months : 0;
+    if (totalMonths === 0) {
+      const parsedMaxMonths = Number.parseInt(user.max_months, 10);
+      const parsedMaxYears = Number.parseInt(user.max_years, 10);
+      const maxMonths = Number.isFinite(parsedMaxMonths) ? parsedMaxMonths : 0;
+      const maxYears = Number.isFinite(parsedMaxYears) ? parsedMaxYears : 0;
       totalMonths = Math.max(maxMonths, maxYears * 12);
     }
     if (!Number.isInteger(totalMonths) || totalMonths <= 0) return null;

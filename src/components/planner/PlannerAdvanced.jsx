@@ -3,6 +3,7 @@ import React from 'react';
 import { DateUtils } from '../../utils/date-utils.js';
 import { PlannerUtils } from '../../utils/planner-utils.js';
 import { PopupUtils } from '../../utils/popup-utils.js';
+import { requestConfirmation } from '../../utils/confirmation.js';
 import { Utils } from '../../utils/utils.js';
 import Card from '../ui/Card';
 import SelectFromList from '../ui/SelectFromList';
@@ -397,7 +398,7 @@ class PlannerAdvanced extends React.Component {
     }
   };
 
-  removeEvent = (e) => {
+  removeEvent = async (e) => {
     const key = e.currentTarget.dataset.id;
 
     let evt = Utils().findObjectWithKey(this.eventData, 'event_num', key);
@@ -412,13 +413,23 @@ class PlannerAdvanced extends React.Component {
     if (!str) str = evt.event_type_name;
     if (!str) str = key;
 
-    if (!window.confirm('Delete Event: ' + str + '?')) return;
+    const confirmed = await requestConfirmation({
+      title: 'Delete event?',
+      message: `Permanently delete “${str}”?`,
+      confirmLabel: 'Delete event',
+    });
+    if (!confirmed) return;
     this.removeEventKey(key, true);
   };
 
-  removeAll = () => {
+  removeAll = async () => {
     const events = Array.isArray(this.state.events) ? this.state.events : [];
-    if (!window.confirm('Delete All Events? ' + events.length)) return;
+    const confirmed = await requestConfirmation({
+      title: 'Delete all events?',
+      message: `Permanently delete all ${events.length} events?`,
+      confirmLabel: 'Delete all events',
+    });
+    if (!confirmed) return;
     for (const element of events) {
       const evt = element;
       this.removeEventKey(evt, false);

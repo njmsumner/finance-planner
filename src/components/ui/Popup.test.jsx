@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import Popup from './Popup.jsx';
 
@@ -11,46 +12,60 @@ function renderPopup() {
   return render(<Popup title="My Popup Title" />);
 }
 
+function openPopup(opener = document.activeElement) {
+  window.dispatchEvent(
+    new CustomEvent('planner:help-popup-open', {
+      detail: { opener, title: 'My Popup Title', content: '<p>Help content</p>' },
+    }),
+  );
+  return document.getElementById('popup');
+}
+
 describe('Popup', () => {
-  it('renders popup container with id and role dialog', () => {
+  it('opens as a named modal, focuses its close control, and restores focus on close', async () => {
+    const user = userEvent.setup();
+    const opener = document.createElement('button');
+    opener.textContent = 'Open help';
+    document.body.appendChild(opener);
+    opener.focus();
     renderPopup();
 
-    const popupDiv = screen.getByRole('dialog');
-    expect(popupDiv).toBeInTheDocument();
-    expect(popupDiv).toHaveAttribute('id', 'popup');
-    expect(popupDiv).toHaveAttribute('aria-labelledby', 'popup_title');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    const dialog = openPopup(opener);
+
+    expect(screen.getByRole('dialog', { name: 'My Popup Title' })).toHaveAttribute('aria-modal', 'true');
+    expect(screen.getByRole('button', { name: 'Close help' })).toHaveFocus();
+
+    await user.click(screen.getByRole('button', { name: 'Close help' }));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(dialog).not.toHaveAttribute('open');
+    expect(opener).toHaveFocus();
   });
 
-  it('renders title in popup_title span', () => {
+  it('exposes the popup title as its accessible name while open', () => {
     renderPopup();
+    openPopup();
 
-    const title = document.getElementById('popup_title');
-    expect(title).toBeInTheDocument();
-    expect(title.textContent).toBe('My Popup Title');
+    const dialog = screen.getByRole('dialog', { name: 'My Popup Title' });
+    expect(dialog).toHaveAttribute('id', 'popup');
+    expect(dialog).toHaveAttribute('aria-labelledby', 'popup_title');
+    expect(document.getElementById('popup_content')).toHaveTextContent('Help content');
   });
 
-  it('renders close button inside popup bar', () => {
+  it('closes popup and clears title/content when close button is clicked', async () => {
+    const user = userEvent.setup();
     renderPopup();
+    openPopup();
 
-    const closeButton = screen.getByRole('button', { name: /close/i });
-    expect(closeButton).toBeInTheDocument();
-    expect(closeButton).toHaveAttribute('id', 'btn_close');
-  });
+    await user.click(screen.getByRole('button', { name: 'Close help' }));
 
-  it('closes popup and clears title/content when close button is clicked', () => {
-    renderPopup();
-
-    expect(document.getElementById('popup').style.display).not.toBe('none');
-    expect(document.getElementById('popup_title').textContent).toBe('My Popup Title');
-
-    fireEvent.click(screen.getByRole('button', { name: /close/i }));
-
-    expect(document.getElementById('popup').style.display).toBe('none');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(document.getElementById('popup_title').textContent).toBe('');
     expect(document.getElementById('popup_content').textContent).toBe('');
   });
 
-  it('binds interactions to its own elements when matching ids already exist', () => {
+  it('binds interactions to its own elements when matching ids already exist', async () => {
     const externalElements = document.createElement('main');
     externalElements.innerHTML = `
       <div id="popup_bar"></div>
@@ -61,28 +76,24 @@ describe('Popup', () => {
     document.body.appendChild(externalElements);
 
     const { container } = renderPopup();
+    openPopup();
     const popup = container.querySelector('#popup');
 
-    fireEvent.click(container.querySelector('#btn_close'));
+    await userEvent.click(container.querySelector('#btn_close'));
 
-    expect(popup.style.display).toBe('none');
+    expect(popup).not.toHaveAttribute('open');
     expect(externalElements.querySelector('#popup_title').textContent).toBe('External title');
     expect(externalElements.querySelector('#popup_content').textContent).toBe('External content');
   });
 
   it('moves popup when dragging the bar', () => {
     renderPopup();
+    openPopup();
 
     const popup = document.getElementById('popup');
     const bar = document.getElementById('popup_bar');
-
     fireEvent.mouseDown(bar, { clientX: 100, clientY: 100 });
-    const moveEvent = new MouseEvent('mousemove', {
-      clientX: 150,
-      clientY: 200,
-      buttons: 1,
-    });
-    window.dispatchEvent(moveEvent);
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX: 150, clientY: 200, buttons: 1 }));
 
     expect(popup.style.position).toBe('absolute');
     expect(popup.style.left).toBe('50px');
@@ -91,39 +102,25 @@ describe('Popup', () => {
 
   it('ignores mousemove when buttons is not 1', () => {
     renderPopup();
+    openPopup();
 
     const popup = document.getElementById('popup');
-    const bar = document.getElementById('popup_bar');
-
-    fireEvent.mouseDown(bar, { clientX: 100, clientY: 100 });
-    const moveEvent = new MouseEvent('mousemove', {
-      clientX: 150,
-      clientY: 200,
-      buttons: 0,
-    });
-    window.dispatchEvent(moveEvent);
+    fireEvent.mouseDown(document.getElementById('popup_bar'), { clientX: 100, clientY: 100 });
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX: 150, clientY: 200, buttons: 0 }));
 
     expect(popup.style.position).toBe('');
   });
 
   it('ignores drag events with invalid pointer coordinates', () => {
     renderPopup();
+    openPopup();
 
     const popup = document.getElementById('popup');
-    const bar = document.getElementById('popup_bar');
-
-    const mouseDownEvent = new MouseEvent('mousedown', {
-      clientX: 0,
-      clientY: 100,
-    });
+    const mouseDownEvent = new MouseEvent('mousedown', { clientX: 0, clientY: 100 });
     Object.defineProperty(mouseDownEvent, 'clientX', { value: Number.NaN });
-    bar.dispatchEvent(mouseDownEvent);
+    document.getElementById('popup_bar').dispatchEvent(mouseDownEvent);
 
-    const mouseMoveEvent = new MouseEvent('mousemove', {
-      clientX: 0,
-      clientY: 200,
-      buttons: 1,
-    });
+    const mouseMoveEvent = new MouseEvent('mousemove', { clientX: 0, clientY: 200, buttons: 1 });
     Object.defineProperty(mouseMoveEvent, 'clientX', { value: Number.NaN });
     window.dispatchEvent(mouseMoveEvent);
 
@@ -131,28 +128,21 @@ describe('Popup', () => {
     expect(popup.style.top).toBe('');
   });
 
-  it('closes popup on Escape key', () => {
+  it('closes popup on Escape and restores focus', () => {
+    const opener = document.createElement('button');
+    opener.textContent = 'Open help';
+    document.body.appendChild(opener);
+    opener.focus();
     renderPopup();
+    openPopup(opener);
 
-    expect(document.getElementById('popup').style.display).not.toBe('none');
+    fireEvent.keyDown(document.getElementById('popup'), { key: 'Escape' });
 
-    fireEvent.keyDown(window, { key: 'Escape' });
-
-    expect(document.getElementById('popup').style.display).toBe('none');
-  });
-
-  it('does not close on Escape when display is none', () => {
-    renderPopup();
-
-    fireEvent.click(screen.getByRole('button', { name: /close/i }));
-    expect(document.getElementById('popup').style.display).toBe('none');
-
-    fireEvent.keyDown(window, { key: 'Escape' });
-    expect(document.getElementById('popup').style.display).toBe('none');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
   });
 
   it('does not throw when required elements are missing during effect setup', () => {
-    // The useEffect checks for presence of popupRef.current etc.
     expect(() => renderPopup()).not.toThrow();
   });
 });

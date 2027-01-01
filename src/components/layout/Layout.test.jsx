@@ -17,7 +17,7 @@ describe('Layout', () => {
 
     expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
     expect(screen.getByRole('main')).toContainElement(screen.getByRole('heading', { name: 'Planner content' }));
-    expect(screen.getByRole('dialog')).toHaveAccessibleName('Popup Title');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('renders an empty main region when page content is absent', () => {
