@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Event from './Event.jsx';
 
@@ -95,6 +95,25 @@ describe('Event', () => {
       const accountSelect = container.querySelector(`select[data-id="${dataId}"]`);
       expect(Array.from(accountSelect.options, (option) => option.value)).toEqual(expectedAccountIds);
     });
+  });
+
+  it('saves the monthly repeat option for cash payments only', async () => {
+    const { container } = renderEvent();
+    const repeatControl = container.querySelector('input[data-id="event_repeat_monthly"]');
+
+    expect(repeatControl).toBeInTheDocument();
+    await waitFor(() => expect(repeatControl.closest('li')).not.toHaveClass('hide'));
+
+    fireEvent.click(repeatControl);
+    await waitFor(() => {
+      expect(JSON.parse(localStorage.getItem(EVENT_STORAGE_KEY))).toMatchObject({ event_repeat_monthly: true });
+    });
+
+    fireEvent.change(container.querySelector('select[data-id="event_type"]'), {
+      target: { value: 'cash_receipt' },
+    });
+
+    expect(repeatControl.closest('li')).toHaveClass('hide');
   });
 
   it('calls removeEvent when the delete button is clicked', () => {

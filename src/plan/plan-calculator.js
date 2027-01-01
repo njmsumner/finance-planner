@@ -170,6 +170,38 @@ function normalizePlan(plan) {
   };
 }
 
+function getMonthlyOccurrenceDate(eventDate, monthOffset) {
+  const dateUtils = DateUtils();
+  const eventDateAsLocalDate = dateUtils.parseYMD(eventDate);
+  const occurrenceDate = dateUtils.monthsFromDate(eventDateAsLocalDate, monthOffset);
+  return dateUtils.formatDateForInput(dateUtils.parseDMY(occurrenceDate));
+}
+
+function expandMonthlyCashPayments(events, startDate, totalMonths) {
+  const dateUtils = DateUtils();
+  const horizonEndDate = dateUtils.formatDateForInput(
+    dateUtils.parseDMY(dateUtils.monthsFromDate(dateUtils.parseYMD(startDate), totalMonths)),
+  );
+  const expandedEvents = [];
+
+  for (const event of events) {
+    if (event.event_type !== 'cash_payment' || event.event_repeat_monthly !== true) {
+      expandedEvents.push(event);
+      continue;
+    }
+
+    for (let monthOffset = 0; ; monthOffset += 1) {
+      const occurrenceDate = getMonthlyOccurrenceDate(event.event_date, monthOffset);
+      if (occurrenceDate >= horizonEndDate) break;
+      if (occurrenceDate < startDate) continue;
+
+      expandedEvents.push({ ...event, event_date: occurrenceDate, complete: false });
+    }
+  }
+
+  return expandedEvents.sort((left, right) => new Date(left.event_date) - new Date(right.event_date));
+}
+
 function transferCash(transferType, accountTo, account, amount) {
   if (transferType === 'keep') {
     accountTo.balance += account.balance - amount;
@@ -182,7 +214,7 @@ function transferCash(transferType, accountTo, account, amount) {
 
 class PlanCalculation {
   constructor(planData) {
-    this.events = planData.events;
+    this.events = expandMonthlyCashPayments(planData.events, planData.user.startdate, planData.totalMonths);
     this.propertiesToBuy = planData.originalProperties;
     this.monthlyResults = [];
     this.user = planData.user;

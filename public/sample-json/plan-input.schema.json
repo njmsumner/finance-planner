@@ -238,6 +238,10 @@
           "format": "date",
           "description": "Event date in YYYY-MM-DD form."
         },
+        "event_repeat_monthly": {
+          "type": "boolean",
+          "description": "Repeat this cash_payment monthly from event_date through the plan horizon."
+        },
         "event_group": {
           "type": "string",
           "enum": ["", "account", "property", "target"]

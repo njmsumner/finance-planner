@@ -24,6 +24,7 @@ const EVENT_TEXT_FIELDS = new Set([
   'num_years',
   'num_months',
 ]);
+const EVENT_BOOLEAN_FIELDS = new Set(['enabled', 'event_repeat_monthly']);
 
 function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -60,6 +61,8 @@ function normalizeEventData(value, defaultState) {
     eventData.event_transfer_type = defaultState.event_transfer_type;
   }
   eventData.enabled = typeof value.enabled === 'boolean' ? value.enabled : defaultState.enabled;
+  eventData.event_repeat_monthly =
+    typeof value.event_repeat_monthly === 'boolean' ? value.event_repeat_monthly : defaultState.event_repeat_monthly;
 
   return eventData;
 }
@@ -166,6 +169,7 @@ class Event extends React.Component {
       event_interest: EMPTY_VALUE,
       num_years: EMPTY_VALUE,
       num_months: EMPTY_VALUE,
+      event_repeat_monthly: false,
     };
     this.state = { ...this.defaultState };
 
@@ -181,6 +185,7 @@ class Event extends React.Component {
     this.elInterest = React.createRef();
     this.elNumYears = React.createRef();
     this.elNumMonths = React.createRef();
+    this.elRepeatMonthly = React.createRef();
   }
 
   // React Life Cycle
@@ -228,11 +233,11 @@ class Event extends React.Component {
   onChangeStored = (e) => {
     const target = e?.target;
     const id = target?.dataset?.id;
-    if (!EVENT_TEXT_FIELDS.has(id) && id !== 'enabled') return;
+    if (!EVENT_TEXT_FIELDS.has(id) && !EVENT_BOOLEAN_FIELDS.has(id)) return;
 
-    if (id === 'enabled') {
+    if (EVENT_BOOLEAN_FIELDS.has(id)) {
       if (typeof target.checked !== 'boolean') return;
-      this.setState({ enabled: target.checked });
+      this.setState({ [id]: target.checked });
     } else {
       if (typeof target.value !== 'string') return;
 
@@ -311,6 +316,7 @@ class Event extends React.Component {
       this.elInterest,
       this.elNumYears,
       this.elNumMonths,
+      this.elRepeatMonthly,
     ];
     allElements.forEach((el) => el.current?.classList.add('hide'));
 
@@ -336,6 +342,8 @@ class Event extends React.Component {
         if (amountInput) amountInput.dataset.title = config.amountDesc;
       }
     }
+
+    if (event_type === 'cash_payment') this.elRepeatMonthly.current?.classList.remove('hide');
 
     elContainer.classList.remove('hide');
   };
@@ -601,6 +609,20 @@ class Event extends React.Component {
                   inputChangeHandler={this.inputChangeHandler}
                   val={this.state.event_amount}
                 />
+              </li>
+
+              <li ref={this.elRepeatMonthly} className="hide">
+                <label>
+                  Repeat monthly: &nbsp;
+                  <input
+                    type="checkbox"
+                    data-key="event"
+                    data-id="event_repeat_monthly"
+                    aria-label={`Event ${this.props.num} repeat monthly through the plan`}
+                    onChange={this.onChangeStored}
+                    checked={this.state.event_repeat_monthly}
+                  />
+                </label>
               </li>
 
               <li ref={this.elTransferType} className="hide">

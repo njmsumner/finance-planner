@@ -91,6 +91,46 @@ describe('saved-plan calculation API', () => {
     );
   });
 
+  it('repeats monthly cash payments through the plan horizon using the original day of month', () => {
+    const plan = structuredClone(savedPlan);
+    plan.user.max_months = 3;
+    plan.user.events = [1];
+    plan.event1 = {
+      event_num: 1,
+      event_name: 'Subscription',
+      event_date: '2025-01-31',
+      event_type: 'cash_payment',
+      event_account_from: '1',
+      event_amount: '200',
+      event_repeat_monthly: true,
+    };
+
+    const result = calculatePlan(plan);
+
+    expect(result.monthlyResults.map(({ accounts }) => accounts[0].balance)).toEqual([1000, 900, 800, 700]);
+    expect(
+      result.monthlyResults.slice(1).map(({ messages }) => messages.find(({ type }) => type === 'event')?.date),
+    ).toEqual(['31/01/2025', '28/02/2025', '31/03/2025']);
+  });
+
+  it('does not repeat other event types even when monthly repeat metadata is present', () => {
+    const plan = structuredClone(savedPlan);
+    plan.user.max_months = 3;
+    plan.user.events = [1];
+    plan.event1 = {
+      event_num: 1,
+      event_date: '2025-01-02',
+      event_type: 'cash_receipt',
+      event_account_to: '1',
+      event_amount: '250',
+      event_repeat_monthly: true,
+    };
+
+    const result = calculatePlan(plan);
+
+    expect(result.monthlyResults.map(({ accounts }) => accounts[0].balance)).toEqual([1000, 1350, 1450, 1550]);
+  });
+
   it('updates property value, equity, loan-to-value, and mortgage repayment per month', () => {
     const plan = structuredClone(savedPlan);
     plan.user.properties = [1];
